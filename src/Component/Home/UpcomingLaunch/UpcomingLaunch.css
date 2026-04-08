@@ -1,0 +1,47 @@
+.slider-contain{
+    margin-top: 30px;
+    margin-bottom: 60px;
+    margin-left: 145px;
+    margin-right: 145px;
+}
+
+.launch{
+    padding-bottom: 30px;
+    font-size: 30px;
+    font-weight: 600;
+    text-align: center;
+    text-shadow:
+        2px 3px 0px rgba(0,0,0,0.20),
+        6px 8px 20px rgba(0,0,0,0.35);
+}
+
+.launch1 {
+   width: 1210px;
+   height: 600px;
+   border-radius: 20px;
+}
+
+.slick-arrow.slick-prev,
+.slick-arrow.slick-next{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slick-prev{
+    left: -30px;
+}
+
+.slick-next{
+    right: -20px;
+}
+
+.slick-prev::before,
+.slick-next::before{
+    display: none;
+}
+
+
+.launch1:hover{
+    border: 2px solid gray;
+}

@@ -1,0 +1,40 @@
+.services{
+    display: flex;
+    gap: 180px;
+    margin-left: 200px;
+    margin-right: 200px;
+    margin-top: 80px;
+    margin-bottom: 50px;
+}
+
+.sb1{
+    margin-bottom: 20px;
+    font-size: 50px;
+    position: relative;
+    left: 100px;
+}
+
+.sb4{
+    margin-bottom: 20px;
+    font-size: 50px;
+    position: relative;
+    left: 90px;
+}
+
+.sb5{
+    margin-bottom: 20px;
+    font-size: 50px;
+    position: relative;
+    left: 95px;
+}
+
+.sb2{
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.sb3{
+  text-align: center;
+  color: #767676;
+}

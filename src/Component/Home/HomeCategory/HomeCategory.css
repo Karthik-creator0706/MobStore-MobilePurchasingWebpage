@@ -1,0 +1,25 @@
+.slider{
+    margin-left: 150px;
+    margin-right: 150px;
+    margin-top: 30px;
+    margin-bottom: 60px;
+}
+.cat{
+    width: 280px;
+    height: 180px;
+     border-radius: 10px;
+}
+
+.cat1{
+    font-size: 30px;
+    font-weight: 600;
+    padding-bottom: 30px;
+    text-align: center;
+    text-shadow:
+        2px 3px 0px rgba(0,0,0,0.20),
+        6px 8px 20px rgba(0,0,0,0.35);
+}
+
+.cat:hover{
+    border: 2px solid gray;
+}

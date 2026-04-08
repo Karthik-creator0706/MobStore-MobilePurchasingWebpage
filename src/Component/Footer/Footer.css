@@ -1,0 +1,245 @@
+.footer {
+    margin-top: 30px;
+    position: relative;
+    padding-left: 200px;
+    background-color: #E0E0E0;
+    width: 100%;
+}
+
+.footer1 {
+    padding-top: 20px;
+    list-style-type: none;
+}
+
+.footimg1 {
+    width: 220px;
+    height: 150px;
+    position: relative;
+    left: -46px;
+}
+
+.rel {
+    position: relative;
+    top: -25px;
+}
+
+.footcol2,
+.footcol3,
+.footcol4,
+.footcol5 {
+    font-size: 15px;
+}
+
+.footcol3 {
+    padding-bottom: 20px;
+}
+
+.footcol4,
+.footcol5 {
+    font-weight: bold;
+}
+
+.footcol5 {
+    padding-bottom: 35px;
+}
+
+.footrow1 {
+    display: flex;
+}
+
+.footimg2,
+.footimg3,
+.footimg4,
+.footimg5,
+.footimg6 {
+    color: black;
+    font-size: 22px;
+    padding: 10px;
+    position: relative;
+    left: -9px;
+}
+
+.footimg2:hover {
+    color: dodgerblue;
+}
+
+.footimg3:hover {
+    color: dodgerblue;
+}
+
+.footimg4:hover {
+    color: #DD2A7B;
+}
+
+.footimg5:hover {
+    color: red;
+}
+
+.footimg6:hover {
+    color: red;
+}
+
+.footer2 {
+    position: absolute;
+    left: 490px;
+    top: 90px;
+    list-style-type: none;
+    font-size: 19px;
+}
+
+.foothead1 {
+    padding-bottom: 25px;
+}
+
+.footcol6 {
+    color: black;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.col {
+    padding-bottom: 15px;
+}
+
+.footer3 {
+    position: absolute;
+    left: 680px;
+    top: 90px;
+    list-style-type: none;
+    font-size: 19px;
+}
+
+.foothead2 {
+    padding-bottom: 25px;
+}
+
+.footer4 {
+    position: absolute;
+    top: 90px;
+    left: 860px;
+    list-style-type: none;
+    font-size: 19px;
+}
+
+.foothead3 {
+    padding-bottom: 25px;
+}
+
+.footer5 {
+    position: absolute;
+    right: 200px;
+    list-style-type: none;
+    top: 90px;
+    font-size: 19px;
+}
+
+.foothead4 {
+    padding-bottom: 25px;
+}
+
+.footcol7,
+.footcol8 {
+    font-size: 15px;
+}
+
+.footcol8 {
+    padding-bottom: 15px;
+}
+
+.footcol9 {
+    padding: 15px;
+    border: 1px solid white;
+}
+
+.footcol10 {
+    padding: 12.3px;
+    position: relative;
+    top: 1px;
+    border: 1px solid white;
+    background-color: white;
+    font-weight: 600;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.footcol11 {
+    font-size: 15px;
+    padding-bottom: 15px;
+    padding-top: 15px;
+}
+
+.footimg7 {
+    width: 250px;
+}
+
+.footer6 {
+    padding-top: 120px;
+    list-style-type: none;
+    padding-bottom: 30px;
+}
+
+.footcol12 {
+    border-top: 1px solid grey;
+    position: absolute;
+    left: 200px;
+    right: 200px;
+}
+
+.footcol13 {
+    padding-top: 25px;
+    padding-left: 20px;
+}
+
+.footcol14 {
+    position: absolute;
+    top: 499px;
+}
+
+.footrow3 {
+    display: flex;
+    position: absolute;
+    bottom: 30px;
+    right: 200px;
+}
+
+#lan {
+    margin-left: 25px;
+    background-color: #E0E0E0;
+    border: 1px solid #E0E0E0;
+    font-size: 15px;
+}
+
+.footcol16{
+    padding-left: 25px;
+}
+
+#cur {
+    margin-left: 25px;
+    background-color: #E0E0E0;
+    border: 1px solid #E0E0E0;
+    font-size: 15px;
+}
+
+.footer .col .footcol6{
+  position: relative;
+}
+
+/* Underline animation */
+.footer .col .footcol6::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  height: 2px;
+  width: 0;
+  background: #222;
+  transition: width 0.3s ease;
+}
+
+.footer .col .footcol6:hover::after {
+  width: 100%;
+}
+
+.color{
+    color: tomato;
+}

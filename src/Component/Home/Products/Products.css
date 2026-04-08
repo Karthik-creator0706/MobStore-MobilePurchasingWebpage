@@ -1,0 +1,227 @@
+.tp {
+    margin-top: 30px;
+    margin-bottom: 60px;
+    margin-left: 150px;
+    margin-right: 150px;
+}
+
+.tp-a {
+    display: flex;
+    gap: 50px;
+}
+
+.tp1{
+    font-size: 30px;
+    font-weight: 600;
+    padding-bottom: 30px;
+    text-align: center;
+    text-shadow:
+        2px 3px 0px rgba(0,0,0,0.20),
+        6px 8px 20px rgba(0,0,0,0.35);
+}
+
+.tp-b {
+    border: 1px solid rgba(0, 0, 0, .1);
+    padding: 10px;
+    border-radius: 20px;
+    height: 380px;
+    width: 600px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    transition: 0.3s ease;
+}
+
+.tp-b:hover{
+    transform: scale(1.1);
+}
+
+.tp2 {
+    width: 250px;
+    height: 250px;
+    position: absolute;
+    top: -15px;
+}
+
+.content{
+    width: 100%;
+    height: 220px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    opacity: 0;
+    transition: 0.6s;
+}
+
+.content:hover{
+    opacity: 1;
+}
+
+.content button{
+    border: 1px solid white;
+    padding: 10px;
+    position: absolute;
+    bottom: 10px;
+    font-weight: 500;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.tp-c {
+    position: absolute;
+    bottom: 22px;
+    padding-left: 10px;
+}
+
+.tp3 {
+    color: black;
+    font-size: 22px;
+    text-decoration: none;
+    padding-bottom: 3px;
+}
+
+.tp8 {
+    padding-left: 135px;
+    text-decoration: none;
+}
+
+.tp8:hover {
+    color: red;
+}
+
+.tp4 {
+    color: black;
+    font-weight: 600;
+    padding-bottom: 3px;
+    font-size: 17px;
+}
+
+.tp5 {
+    color: black;
+    font-size: 15px;
+}
+
+.tp6 {
+    color: black;
+    font-size: 24px;
+    font-weight: 500;
+    padding-bottom: 6px;
+}
+
+.tp6 span{
+    font-size: 20px;
+}
+
+.tp-d {
+    display: flex;
+    gap: 10px;
+}
+
+.tp-e {
+    color: orange;
+    padding-top: 1px;
+}
+
+.tp-f {
+    text-decoration: none;
+}
+
+.tpr-a {
+    display: flex;
+    gap: 50px;
+    padding-top: 40px;
+}
+
+.tpr1{
+    font-size: 30px;
+    font-weight: 600;
+    padding-bottom: 30px;
+    text-align: center;
+}
+
+.tpr-b {
+    border: 1px solid rgba(0, 0, 0, .1);
+    padding: 10px;
+    border-radius: 20px;
+    height: 380px;
+    width: 600px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    transition: 0.3s ease;
+}
+
+.tpr-b:hover{
+    transform: scale(1.1);
+}
+
+.tpr2 {
+    width: 200px;
+    height: 200px;
+    position: absolute;
+    top: 20px;
+    left: 30px;
+}
+
+.tpr-c {
+    position: absolute;
+    bottom: 22px;
+    padding-left: 10px;
+}
+
+.tpr3 {
+    color: black;
+    font-size: 22px;
+    text-decoration: none;
+    padding-bottom: 3px;
+}
+
+.tpr8 {
+    padding-left: 105px;
+    text-decoration: none;
+}
+
+.tpr8:hover {
+    color: red;
+}
+
+.tpr4 {
+    color: black;
+    font-weight: 600;
+    padding-bottom: 3px;
+    font-size: 17px;
+}
+
+.tpr5 {
+    color: black;
+    font-size: 15px;
+}
+
+.tpr6 {
+    color: black;
+    font-size: 24px;
+    font-weight: 500;
+    padding-bottom: 6px;
+}
+
+.tpr6 span{
+    font-size: 20px;
+}
+
+.tpr-d {
+    display: flex;
+    gap: 10px;
+}
+
+.tpr-e {
+    color: orange;
+    padding-top: 1px;
+}
+
+.tpr-f {
+    text-decoration: none;
+}

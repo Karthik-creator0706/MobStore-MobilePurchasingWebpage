@@ -1,0 +1,31 @@
+.fresharrivals{
+    margin-top: 30px;
+    margin-bottom: 60px;
+    margin-left: 180px;
+    margin-right: 180px;
+}
+
+.fresharrivals1{
+    font-size: 30px;
+    font-weight: 600;
+    padding-bottom: 40px;
+    text-align: center;
+    text-shadow:
+        2px 3px 0px rgba(0,0,0,0.20),
+        6px 8px 20px rgba(0,0,0,0.35);
+}
+
+.fresharrivals2{
+    display: flex;
+    gap: 25px;
+}
+
+.fresharrivals3{
+    width: 270px;
+    height: 300px;
+    border-radius: 20px;
+}
+
+.fresharrivals3:hover{
+    border: 2px solid gray;
+}

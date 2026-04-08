@@ -1,0 +1,47 @@
+.slider-container{
+    margin-top: 30px;
+    margin-bottom: 60px;
+    margin-left: 150px;
+    margin-right: 150px;
+}
+
+.offer{
+    padding-bottom: 30px;
+    font-size: 30px;
+    font-weight: 600;
+    text-align: center;
+    text-shadow:
+        2px 3px 0px rgba(0,0,0,0.20),
+        6px 8px 20px rgba(0,0,0,0.35);
+}
+
+.offer1 {
+   width: 1200px;
+   height: 600px;
+   border-radius: 20px;
+}
+
+.slick-arrow.slick-prev,
+.slick-arrow.slick-next{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slick-prev{
+    left: -30px;
+}
+
+.slick-next{
+    right: -35px;
+}
+
+.slick-prev::before,
+.slick-next::before{
+    display: none;
+}
+
+
+.offer1:hover{
+    border: 2px solid gray;
+}

@@ -1,0 +1,200 @@
+.nav {
+    display: flex;
+    list-style-type: none;
+    border-bottom: 1px solid white;
+    height: 100px;
+    box-shadow: 0 10px 33px rgba(0, 0, 0, 0.1);
+    padding-top: 38px;
+   
+}
+
+nav{
+   position: sticky;
+    top: 0;
+     background-color: white;
+    z-index: 2;
+}
+
+.navimg {
+    width: 200px;
+    height: 140px;
+    position: relative;
+    top: -60px;
+}
+
+.bar1 {
+    padding-left: 140px;
+}
+
+.bar3,
+.bar4,
+.bar5,
+.bar6 {
+    padding-left: 45px;
+}
+
+.bar7 {
+    padding-left: 270px;
+}
+
+.bar8,
+.bar9,
+.bar10,
+.bar11 {
+    padding-left: 28px;
+}
+
+.bar2,
+.bar3,
+.bar3,
+.bar4,
+.bar5,
+.bar6 {
+    text-decoration: none;
+    color: black;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.bar7,
+.bar8,
+.bar9,
+.bar10,
+.bar11 {
+    color: black;
+}
+
+.bar7,
+.bar8,
+.bar9,
+.bar10 {
+    font-size: 24px;
+    position: relative;
+    top: -4px;
+}
+
+.bar11 {
+    font-size: 33px;
+    position: relative;
+    top: -7px;
+}
+
+.bar10:hover {
+    color: red;
+}
+
+.bar2:hover{
+    color: #F8B500;
+}
+
+.bar3:hover{
+    color: #F8B500;
+}
+
+.bar4:hover{
+    color: #F8B500;
+}
+
+.bar5:hover{
+    color: #F8B500;
+}
+
+.bar6:hover{
+    color: #F8B500;
+}
+
+.nav li a {
+  position: relative;
+}
+
+/* Underline animation */
+.nav li .bar2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  height: 2px;
+  width: 0;
+  background: #222;
+  transition: width 0.3s ease;
+}
+
+.nav li .bar2:hover::after {
+  width: 100%;
+}
+
+.nav li .bar3::after {
+  content: "";
+  position: absolute;
+  left: 45px;
+  bottom: -5px;
+  height: 2px;
+  width: 0;
+  background: #222;
+  transition: width 0.3s ease;
+}
+
+.nav li .bar3:hover::after {
+  width: 40px;
+}
+
+.nav li .bar4::after {
+  content: "";
+  position: absolute;
+  left: 45px;
+  bottom: -5px;
+  height: 2px;
+  width: 0;
+  background: #222;
+  transition: width 0.3s ease;
+}
+
+.nav li .bar4:hover::after {
+  width: 88px;
+}
+
+.nav li .bar5::after {
+  content: "";
+  position: absolute;
+  left: 45px;
+  bottom: -5px;
+  height: 2px;
+  width: 0;
+  background: #222;
+  transition: width 0.3s ease;
+}
+
+.nav li .bar5:hover::after {
+  width: 48px;
+}
+
+.nav li .bar6::after {
+  content: "";
+  position: absolute;
+  left: 45px;
+  bottom: -5px;
+  height: 2px;
+  width: 0;
+  background: #222;
+  transition: width 0.3s ease;
+}
+
+.nav li .bar6:hover::after {
+  width: 65px;
+}
+
+.add1{
+  position: relative;
+}
+
+.add2{
+  position: absolute;
+  font-size: 10px;
+  border: 1px solid white;
+  width: 15px;
+  height: 15px;
+  border-radius:30px ;
+  text-align: center;
+  background-color: dodgerblue;
+  color: white;
+}

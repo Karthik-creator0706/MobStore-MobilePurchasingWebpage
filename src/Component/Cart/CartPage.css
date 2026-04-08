@@ -1,0 +1,208 @@
+.cart2{
+    width: 400px;
+    height: 400px; 
+}
+
+.cart1{
+    display: flex;
+    justify-content: center;
+}
+
+.cart-1{
+    margin-top: 80px;
+    margin-bottom: 170px;
+    margin-left: 150px;
+    margin-right: 150px;
+}
+
+.carta{
+    font-size: 28px;
+    font-weight: 600;
+    padding-bottom: 50px;
+}
+
+.cart-3{
+    display: flex;
+    gap: 55px;
+    border-bottom: 2px solid black;
+    width: 750px;
+}
+
+.cart-3 p{
+    font-size: 20px;
+    font-weight: 500;
+    padding-bottom: 20px;
+}
+
+.cartc{
+    padding-left: 180px;
+}
+
+.cart-4{
+    margin-top: 20px;
+}
+
+.cart-5{
+    display: flex;
+    gap: 50px;
+    padding-bottom: 20px;
+}
+
+.cart-6{
+    display: flex;
+}
+
+.cartg{
+    width: 100px;
+    height: 120px;
+    position: relative;
+    left: -30px;    
+}
+
+.carth{
+    padding-top: 40px;
+    position: relative;
+    left: -60px;
+    font-size: 18px;
+}
+
+.carti{
+    padding-top: 55px;
+    font-size: 18px;
+}
+
+.cartj{
+    padding-top: 55px;
+    font-size: 18px;
+}
+
+.cartk{
+    padding-top: 55px
+}
+
+.carti,.cartj{
+    position: relative;
+    left: -20px;
+}
+
+.cartk{
+    position: relative;
+    left: -5px;
+}
+
+.cart-6{
+    position: relative;
+    left: -20px;
+    padding-top: 55px;
+}
+
+.cart-6 button{
+    padding: 5px;
+    width: 20px;
+    height: 35px;
+    cursor: pointer;
+}
+
+.cart-6 p{
+    position: relative;
+    top: 8px;
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+.cartk {
+    cursor: pointer;
+    padding-top: 55px;
+}
+
+.cart-row2{
+    position: relative;
+}
+
+.cart-7{
+    position: absolute;
+    top: -80px;
+    right: 20px;
+    border: 1px solid black;
+    width: 400px;
+    height: 430px;
+}
+
+.cart-7{
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+.cart-7 h3{
+    padding-top: 20px;
+    padding-bottom: 20px;
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.cart-8{
+    border-bottom: 1px solid black;
+    padding-bottom: 20px;
+}
+
+.cart-8 span{
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.cart-8s{
+    padding-left: 120px;
+}
+
+.cart-9{
+    padding-top: 20px;
+    border-bottom: 1px solid black;
+    padding-bottom: 20px;
+}
+
+.cart-9 span{
+    font-size: 20px;
+    font-weight: 500;
+    display: flex;
+}
+
+.cart-9 p{
+    font-size: 18px;
+    font-weight: 400;
+    padding-bottom: 5px;
+}
+
+.cart-9 button{
+    border: none;
+    font-size: 18px;
+    color: dodgerblue;
+    background-color: white;
+    cursor: pointer;
+}
+
+.cart-10{
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.cart-10 span{
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.cart-10s{
+    padding-left: 80px;
+}
+
+.cart-7s{
+    padding: 10px;
+    background-color: tomato;
+    font-size: 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cart-7s:hover{
+    color: white;
+}
