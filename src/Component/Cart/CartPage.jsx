@@ -10,7 +10,7 @@ import { decreaseQuantity } from "../../Features/cartSlice";
 
 function CartPage() {
   const cart = useSelector((state) => state.cart);
-  const [address,setAddress] = useState('Main Street, 000123')
+  const [address] = useState('Main Street, 000123')
   const dispatch = useDispatch();
   return (
     <>
