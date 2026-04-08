@@ -1,13 +1,11 @@
 import './App.css';
-import Router from './App/Router/Routing';
+import Routering from '../src/App/Router/Routing.jsx';
 
 function App() {
   return (
-    <div className="App">
-      
-      <Router/>
-      
-    </div>
+    <>
+    <Routering />
+    </>
   );
 }
 

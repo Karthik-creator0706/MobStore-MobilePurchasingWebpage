@@ -33,26 +33,26 @@ function Routing() {
       <BrowserRouter>
         <Header />
         <Routes>
-          <Route path="/" element={<Home />}></Route>
-          <Route path="/Shop" element={<Shop />}></Route>
-          <Route path="/Categories" element={<Categories />}></Route>
-          <Route path="/About" element={<About />}></Route>
-          <Route path="/Contact" element={<Contact />}></Route>
-          <Route path="/Search" element={<Search />}></Route>
-          <Route path="/Login" element={<Login />}></Route>
-          <Route path="/Cart" element={<Cart />}></Route>
-          <Route path="/WhishList" element={<WhishList />}></Route>
+          <Route path="/" element={<Home />}/>
+          <Route path="/Shop" element={<Shop />}/>
+          <Route path="/Categories" element={<Categories />}/>
+          <Route path="/About" element={<About />}/>
+          <Route path="/Contact" element={<Contact />}/>
+          <Route path="/Search" element={<Search />}/>
+          <Route path="/Login" element={<Login />}/>
+          <Route path="/Cart" element={<Cart />}/>
+          <Route path="/WhishList" element={<WhishList />}/>
 
-          <Route path="/Shop1" element={<Shop1 />}></Route>
-          <Route path="/Shop2" element={<Shop2 />}></Route>
-          <Route path="/Shop3" element={<Shop3 />}></Route>
-          <Route path="/Shop4" element={<Shop4 />}></Route>
-          <Route path="/Shop5" element={<Shop5 />}></Route>
-          <Route path="/Shop6" element={<Shop6 />}></Route>
-          <Route path="/Shop7" element={<Shop7 />}></Route>
+          <Route path="/Shop1" element={<Shop1 />}/>
+          <Route path="/Shop2" element={<Shop2 />}/>
+          <Route path="/Shop3" element={<Shop3 />}/>
+          <Route path="/Shop4" element={<Shop4 />}/>
+          <Route path="/Shop5" element={<Shop5 />}/>
+          <Route path="/Shop6" element={<Shop6 />}/>
+          <Route path="/Shop7" element={<Shop7 />}/>
 
-          <Route path="/ResetPage" element={<ResetPage />}></Route>
-          <Route path="/LoginPage" element={<LoginPage />}></Route>   
+          <Route path="/ResetPage" element={<ResetPage />}/>
+          <Route path="/LoginPage" element={<LoginPage />}/>   
         </Routes>
         <Footer />
       </BrowserRouter>
