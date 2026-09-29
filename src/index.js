@@ -2,9 +2,14 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
+import './dark.css';
 import reportWebVitals from './reportWebVitals';
 import store from './App/store';
 import { Provider } from 'react-redux';
+import { getInitialTheme, applyTheme } from './theme';
+
+// set the theme before the first paint so there is no light flash
+applyTheme(getInitialTheme(), false);
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(

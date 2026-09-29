@@ -1,0 +1,716 @@
+/* Compare: the bottom tray + the compare page — same tokens as the other store pages */
+.cmpTray,
+.cmpPage {
+  --cp-text: #14161f;
+  --cp-muted: #6b6f80;
+  --cp-border: #e6e7ee;
+  --cp-surface: #fff;
+  --cp-soft: #f4f5fa;
+  --cp-purple: #8b5cf6;
+  --cp-green: #16a34a;
+  --cp-best: rgba(22, 163, 74, 0.08);
+  --cp-gradient: linear-gradient(135deg, #4a8cff, #8b5cf6 50%, #ff4d4d);
+}
+
+html[data-theme="dark"] :is(.cmpTray, .cmpPage) {
+  --cp-text: #eceef7;
+  --cp-muted: #a3a8c3;
+  --cp-border: rgba(255, 255, 255, 0.1);
+  --cp-surface: #151827;
+  --cp-soft: #1c2033;
+  --cp-green: #4ade80;
+  --cp-best: rgba(74, 222, 128, 0.08);
+}
+
+.cmpPage button,
+.cmpPage select,
+.cmpTray button {
+  font-family: inherit;
+}
+
+.cmpBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border: 1px solid var(--cp-border);
+  border-radius: 12px;
+  background: var(--cp-surface);
+  color: var(--cp-text);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.2s ease;
+}
+
+.cmpBtn:hover {
+  border-color: var(--cp-purple);
+  color: var(--cp-text);
+}
+
+.cmpBtnPrimary,
+.cmpBtnPrimary:hover {
+  border-color: transparent;
+  background: var(--cp-gradient);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+}
+
+.cmpBtnDark,
+.cmpBtnDark:hover {
+  border-color: transparent;
+  background: var(--cp-text);
+  color: var(--cp-surface);
+}
+
+/* ================= tray ================= */
+
+.cmpTray {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 150;
+  width: min(900px, calc(100% - 24px));
+  transform: translateX(-50%);
+  animation: cmpTrayIn 0.3s ease;
+}
+
+@keyframes cmpTrayIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+}
+
+.cmpTrayInner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--cp-border);
+  border-radius: 18px;
+  background: var(--cp-surface);
+  color: var(--cp-text);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+}
+
+.cmpTrayNote {
+  margin-bottom: 8px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: #14161f;
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+}
+
+.cmpTrayTitle {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.cmpTrayTitle svg {
+  color: var(--cp-purple);
+}
+
+.cmpTrayTitle small {
+  color: var(--cp-muted);
+  font-weight: 500;
+}
+
+.cmpTrayList {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cmpTrayList li {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 6px 6px 8px;
+  border: 1px solid var(--cp-border);
+  border-radius: 12px;
+  background: var(--cp-soft);
+}
+
+.cmpTrayList img {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  padding: 2px;
+  border-radius: 8px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.cmpTrayName {
+  flex: 1;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cmpTrayList button {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cp-muted);
+  cursor: pointer;
+}
+
+.cmpTrayList button:hover {
+  background: var(--cp-surface);
+  color: var(--cp-text);
+}
+
+.cmpTrayList .cmpTrayEmpty {
+  justify-content: center;
+  min-height: 48px;
+  border-style: dashed;
+  background: transparent;
+  color: var(--cp-muted);
+}
+
+.cmpTrayActions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+}
+
+.cmpTrayClear {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--cp-muted);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.cmpTrayClear:hover {
+  color: var(--cp-text);
+}
+
+.cmpTrayHint {
+  color: var(--cp-muted);
+  font-size: 13px;
+}
+
+/* keep other bottom elements clear of the tray */
+body:has(.cmpTray) {
+  padding-bottom: 96px;
+}
+
+body:has(.cmpTray) .cartToast {
+  bottom: 110px;
+}
+
+/* ================= page ================= */
+
+.cmpPage {
+  max-width: 1240px;
+  min-height: 70vh;
+  margin: 0 auto;
+  padding: 28px 24px 70px;
+  color: var(--cp-text);
+}
+
+.cmpHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--cp-border);
+}
+
+.cmpCrumbs {
+  display: flex;
+  gap: 6px;
+  color: var(--cp-muted);
+  font-size: 14px;
+}
+
+.cmpCrumbs a {
+  color: var(--cp-muted);
+  text-decoration: none;
+}
+
+.cmpCrumbs a:hover {
+  color: var(--cp-purple);
+}
+
+.cmpHead h1 {
+  margin-top: 6px;
+  font-size: clamp(28px, 3.4vw, 38px);
+  font-weight: 700;
+}
+
+.cmpHead p {
+  margin-top: 2px;
+  color: var(--cp-muted);
+}
+
+.cmpHeadActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+/* toggle switch */
+.cmpSwitch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.cmpSwitch input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cmpSwitch span {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--cp-border);
+  transition: background 0.2s ease;
+}
+
+.cmpSwitch span::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease;
+}
+
+.cmpSwitch input:checked + span {
+  background: var(--cp-purple);
+}
+
+.cmpSwitch input:checked + span::after {
+  transform: translateX(18px);
+}
+
+.cmpSwitch input:focus-visible + span {
+  outline: 2px solid var(--cp-purple);
+  outline-offset: 2px;
+}
+
+/* ---------- comparison grid ---------- */
+
+.cmpTable {
+  margin-top: 24px;
+  border: 1px solid var(--cp-border);
+  border-radius: 22px;
+  background: var(--cp-surface);
+  overflow: hidden;
+}
+
+.cmpRow {
+  display: grid;
+  grid-template-columns: 170px repeat(var(--cols), minmax(0, 1fr));
+}
+
+.cmpRow + .cmpRow,
+.cmpSection + .cmpRow {
+  border-top: 1px solid var(--cp-border);
+}
+
+.cmpLabel {
+  padding: 14px 18px;
+  background: var(--cp-soft);
+  color: var(--cp-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cmpCell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px 16px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.cmpCell + .cmpCell {
+  border-left: 1px solid var(--cp-border);
+}
+
+.cmpCell.best {
+  background: var(--cp-best);
+}
+
+.cmpBest {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--cp-green);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+html[data-theme="dark"] .cmpBest {
+  color: #0d0f1a;
+}
+
+.cmpYes,
+.cmpNo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.cmpYes {
+  color: var(--cp-green);
+}
+
+.cmpNo {
+  color: var(--cp-muted);
+}
+
+.cmpSection {
+  padding: 12px 18px;
+  border-top: 1px solid var(--cp-border);
+  background: var(--cp-soft);
+  color: var(--cp-text);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* phone headers */
+.cmpPhones .cmpLabel {
+  background: var(--cp-soft);
+}
+
+.cmpPhone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 18px 14px;
+  text-align: center;
+}
+
+.cmpPhone + .cmpPhone {
+  border-left: 1px solid var(--cp-border);
+}
+
+.cmpPhoneImg {
+  display: block;
+  width: 100%;
+  max-width: 170px;
+  height: 160px;
+  margin-bottom: 8px;
+  padding: 10px;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.cmpPhoneImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cmpPhone small {
+  color: var(--cp-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.cmpPhoneName {
+  color: var(--cp-text);
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cmpPhoneName:hover {
+  color: var(--cp-purple);
+}
+
+.cmpPhone strong {
+  margin: 2px 0 10px;
+  font-size: 20px;
+}
+
+.cmpRemove {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--cp-border);
+  border-radius: 50%;
+  background: var(--cp-surface);
+  color: var(--cp-muted);
+  cursor: pointer;
+}
+
+.cmpRemove:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+/* empty slot for adding another phone */
+.cmpSlot {
+  justify-content: center;
+  border-left: 1px dashed var(--cp-border);
+  color: var(--cp-muted);
+}
+
+.cmpSlotIcon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--cp-soft);
+  color: var(--cp-purple);
+  font-size: 22px;
+}
+
+.cmpSlot p {
+  margin: 6px 0 8px;
+  font-weight: 600;
+}
+
+.cmpSlotCell {
+  border-left: 1px dashed var(--cp-border);
+}
+
+.cmpPicker {
+  width: 100%;
+  max-width: 240px;
+  padding: 10px 12px;
+  border: 1px solid var(--cp-border);
+  border-radius: 12px;
+  background: var(--cp-surface);
+  color: var(--cp-text);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.cmpAllSame,
+.cmpHint {
+  padding: 18px;
+  color: var(--cp-muted);
+  text-align: center;
+}
+
+/* ---------- empty page ---------- */
+
+.cmpEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 60px 20px;
+  border: 1px dashed var(--cp-border);
+  border-radius: 24px;
+  text-align: center;
+}
+
+.cmpEmptyIcon {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--cp-gradient);
+  color: #fff;
+  font-size: 28px;
+}
+
+.cmpEmpty h2 {
+  font-size: 22px;
+}
+
+.cmpEmpty p {
+  color: var(--cp-muted);
+}
+
+/* ---------- responsive ---------- */
+
+/* tablets: names only fit as "iPh…", so the tray shows just the pictures */
+@media (max-width: 1024px) {
+  .cmpTrayName {
+    display: none;
+  }
+
+  .cmpTrayList li {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .cmpPage {
+    padding: 20px 16px 60px;
+  }
+
+  /* each row: the label on its own line, then the phones side by side — no sideways scrolling */
+  .cmpRow {
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  }
+
+  .cmpLabel {
+    grid-column: 1 / -1;
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+
+  .cmpPhones .cmpLabel {
+    display: none;
+  }
+
+  .cmpCell {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .cmpCell:first-of-type,
+  .cmpLabel + .cmpCell {
+    border-left: none;
+  }
+
+  .cmpPhone {
+    padding: 14px 8px;
+  }
+
+  .cmpPhoneImg {
+    height: 110px;
+  }
+
+  .cmpPhoneName {
+    font-size: 14px;
+  }
+
+  .cmpPhone strong {
+    font-size: 16px;
+  }
+
+  .cmpPhone .cmpBtn {
+    padding: 8px 10px;
+    font-size: 12.5px;
+  }
+
+  .cmpRemove {
+    top: 6px;
+    right: 6px;
+    width: 26px;
+    height: 26px;
+  }
+
+  /* tray: one compact row — small pictures, then the buttons (names hidden from 1024px, below) */
+  .cmpTrayInner {
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .cmpTrayTitle,
+  .cmpTrayName,
+  .cmpTrayHint {
+    display: none;
+  }
+
+  .cmpTrayList {
+    flex: 1;
+    gap: 6px;
+  }
+
+  .cmpTrayList li {
+    position: relative;
+    flex: 0 0 44px;
+    justify-content: center;
+    height: 44px;
+    padding: 0;
+  }
+
+  .cmpTrayList .cmpTrayEmpty {
+    min-height: 0;
+  }
+
+  .cmpTrayList img {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* small remove badge on each picture */
+  .cmpTrayList li button {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--cp-border);
+    background: var(--cp-surface);
+    font-size: 11px;
+  }
+
+  .cmpTrayActions .cmpBtn {
+    padding: 9px 12px;
+  }
+
+  body:has(.cmpTray) {
+    padding-bottom: 84px;
+  }
+
+  body:has(.cmpTray) .cartToast {
+    bottom: 90px;
+  }
+
+  /* on product pages the tray sits above the price bar */
+  body:has(.pdStickyBar) .cmpTray {
+    bottom: 84px;
+  }
+}

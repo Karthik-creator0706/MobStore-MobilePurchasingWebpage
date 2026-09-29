@@ -1,12 +1,8 @@
 import React from 'react'
-import Category from '../Component/Categories/Categorypage'
+import CategoriesPage from '../Component/Categories/CategoriesPage'
 
 function Categories() {
-  return (
-    <div>
-      <Category />
-    </div>
-  )
+  return <CategoriesPage />
 }
 
 export default Categories;

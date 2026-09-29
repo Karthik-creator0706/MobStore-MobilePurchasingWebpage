@@ -1,0 +1,259 @@
+/* Shared styles for the home page sections — colours follow the mob logo (blue → purple → red) */
+.homePage {
+  --hp-text: #14161f;
+  --hp-muted: #6b6f80;
+  --hp-border: #e6e7ee;
+  --hp-surface: #fff;
+  --hp-soft: #f4f5fa;
+  --hp-blue: #4a8cff;
+  --hp-purple: #8b5cf6;
+  --hp-red: #ff4d4d;
+  --hp-gradient: linear-gradient(135deg, var(--hp-blue), var(--hp-purple) 50%, var(--hp-red));
+  --hp-shadow: 0 16px 34px rgba(20, 22, 31, 0.12);
+
+  color: var(--hp-text);
+  padding-bottom: 20px;
+}
+
+html[data-theme="dark"] .homePage {
+  --hp-text: #eceef7;
+  --hp-muted: #a3a8c3;
+  --hp-border: rgba(255, 255, 255, 0.1);
+  --hp-surface: #151827;
+  --hp-soft: #1c2033;
+  --hp-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+}
+
+.homeSection {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 36px 24px;
+}
+
+/* ---------- section header: eyebrow, title, "view all" link ---------- */
+
+.sectionHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.sectionEyebrow {
+  display: inline-block;
+  margin-bottom: 4px;
+  background: var(--hp-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.sectionHead h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.sectionHead p {
+  margin-top: 6px;
+  color: var(--hp-muted);
+}
+
+.sectionLink {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border: 1px solid var(--hp-border);
+  border-radius: 999px;
+  color: var(--hp-text);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.2s ease, gap 0.2s ease;
+}
+
+.sectionLink:hover {
+  gap: 10px;
+  border-color: var(--hp-purple);
+  color: var(--hp-text);
+}
+
+/* ---------- banner sliders (Upcoming Launch, Exclusive Offers) ---------- */
+
+.homeBanner .slick-slider {
+  margin-bottom: 0;
+}
+
+/* a little space around each slide so a sub-pixel sliver of the next slide
+   never shows as a thin line at the slider's edge */
+.homeBanner .slick-slide {
+  padding: 0 4px;
+}
+
+.homeBanner .slick-slide a {
+  display: block;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.homeBanner img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  border-radius: 30px;
+  /* Chrome drops border-radius on images while slick slides the track,
+     so the corners flashed square mid-slide — clip-path is kept while moving */
+  clip-path: inset(0 round 30px);
+}
+
+/* round arrow buttons sitting on the banner */
+.homePage .slick-arrow.homeArrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #14161f;
+  font-size: 22px;
+  line-height: 1;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.homePage .slick-arrow.homeArrow:hover,
+.homePage .slick-arrow.homeArrow:focus-visible {
+  background: #fff;
+  color: #14161f;
+  transform: translate(0, -50%) scale(1.08);
+}
+
+.homePage .slick-arrow.homeArrow::before {
+  display: none;
+}
+
+.homePage .slick-prev.homeArrow {
+  left: 18px;
+}
+
+.homePage .slick-next.homeArrow {
+  right: 18px;
+}
+
+/* pill dots on the banner */
+.homeBanner .slick-dots {
+  bottom: 18px;
+}
+
+.homeBanner .slick-dots li {
+  width: auto;
+  height: auto;
+  margin: 0 4px;
+}
+
+.homeBanner .slick-dots li button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.homeBanner .slick-dots li button::before {
+  display: none;
+}
+
+.homeBanner .slick-dots li.slick-active button {
+  width: 26px;
+  background: #fff;
+}
+
+/* ---------- poster grids (Fresh Arrivals, Apple at Mob) ---------- */
+
+.posterGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.posterCard {
+  display: block;
+  border: 1px solid var(--hp-border);
+  border-radius: 22px;
+  background: var(--hp-surface);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.posterCard img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.posterCard:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--hp-shadow);
+}
+
+.posterCard:hover img {
+  transform: scale(1.05);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 900px) {
+  .posterGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .homePage .slick-arrow.homeArrow {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .homeSection {
+    padding: 26px 16px;
+  }
+
+  .sectionHead {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .posterGrid {
+    gap: 12px;
+  }
+
+  .homeBanner img,
+  .homeBanner .slick-slide a {
+    border-radius: 18px;
+  }
+
+  .homeBanner img {
+    clip-path: inset(0 round 18px);
+  }
+
+  .homePage .slick-arrow.homeArrow {
+    display: none !important;
+  }
+}

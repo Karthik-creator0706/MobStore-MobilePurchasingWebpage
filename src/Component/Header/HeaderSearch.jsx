@@ -1,0 +1,137 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom';
+import { FiSearch, FiX, FiArrowRight } from "react-icons/fi";
+import productsData from '../../Data/Products/products';
+import { productUrl } from '../../Data/Products/productUrl';
+
+// every typed word must appear in "brand series"
+export const searchProducts = (query) => {
+  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  return productsData.filter((product) => {
+    const text = `${product.brand} ${product.series}`.toLowerCase();
+    return words.every((word) => text.includes(word));
+  });
+};
+
+function HeaderSearch({ autoFocus = false, onDone }) {
+  const navigate = useNavigate()
+  const location = useLocation()
+  const [query, setQuery] = useState('')
+  const [open, setOpen] = useState(false)
+  const [active, setActive] = useState(-1)
+  const boxRef = useRef(null)
+
+  // keep the box in sync with /Search?q=…
+  useEffect(() => {
+    if (location.pathname === '/Search') {
+      setQuery(new URLSearchParams(location.search).get('q') || '')
+    }
+  }, [location.pathname, location.search])
+
+  const matches = useMemo(() => searchProducts(query).slice(0, 6), [query])
+
+  useEffect(() => setActive(-1), [query])
+
+  useEffect(() => {
+    if (!open) return
+    const onClick = (e) => boxRef.current && !boxRef.current.contains(e.target) && setOpen(false)
+    document.addEventListener('mousedown', onClick)
+    return () => document.removeEventListener('mousedown', onClick)
+  }, [open])
+
+  const go = (text) => {
+    const q = text.trim()
+    if (!q) return
+    setOpen(false)
+    navigate(`/Search?q=${encodeURIComponent(q)}`)
+    onDone?.()
+  }
+
+  const onKeyDown = (e) => {
+    if (e.key === 'ArrowDown' && matches.length) {
+      e.preventDefault()
+      setOpen(true)
+      setActive((i) => (i + 1) % matches.length)
+    } else if (e.key === 'ArrowUp' && matches.length) {
+      e.preventDefault()
+      setActive((i) => (i <= 0 ? matches.length - 1 : i - 1))
+    } else if (e.key === 'Escape') {
+      setOpen(false)
+      e.currentTarget.blur()
+    }
+  }
+
+  // a picked suggestion opens that phone's page
+  const openProduct = (product) => {
+    setOpen(false)
+    setQuery('')
+    navigate(productUrl(product))
+    onDone?.()
+  }
+
+  const onSubmit = (e) => {
+    e.preventDefault()
+    const picked = matches[active]
+    if (picked) openProduct(picked)
+    else go(query)
+  }
+
+  return (
+    <form className='navSearch' role='search' onSubmit={onSubmit} ref={boxRef}>
+      <FiSearch className='navSearchIcon' />
+      <input
+        type='text'
+        placeholder='Search phones, brands…'
+        value={query}
+        autoFocus={autoFocus}
+        onChange={(e) => { setQuery(e.target.value); setOpen(true) }}
+        onFocus={() => setOpen(true)}
+        onKeyDown={onKeyDown}
+        aria-label='Search phones'
+        role='combobox'
+        aria-controls='navSuggestList'
+        aria-autocomplete='list'
+        aria-expanded={open && query.trim() !== ''}
+      />
+      {query && (
+        <button type='button' className='navSearchClear' onClick={() => setQuery('')} aria-label='Clear search'>
+          <FiX />
+        </button>
+      )}
+      <kbd className='navSearchKey'>Enter</kbd>
+
+      {open && query.trim() && (
+        <div className='navSuggest' role='listbox' id='navSuggestList'>
+          {matches.length === 0 ? (
+            <p className='navSuggestEmpty'>No phones match “{query.trim()}”</p>
+          ) : (
+            matches.map((product, i) => (
+              <button
+                type='button'
+                key={`${product.id}-${product.series}`}
+                role='option'
+                aria-selected={i === active}
+                className={`navSuggestItem ${i === active ? 'active' : ''}`}
+                onMouseEnter={() => setActive(i)}
+                onClick={() => openProduct(product)}
+              >
+                <img src={product.image} alt='' />
+                <span className='navSuggestText'>
+                  <strong>{product.brand} {product.series}</strong>
+                  <small>{product.releasedYear}</small>
+                </span>
+                <span className='navSuggestPrice'>₹{product.price.toLocaleString('en-IN')}</span>
+              </button>
+            ))
+          )}
+          <button type='button' className='navSuggestAll' onClick={() => go(query)}>
+            See all results for “{query.trim()}” <FiArrowRight />
+          </button>
+        </div>
+      )}
+    </form>
+  )
+}
+
+export default HeaderSearch;

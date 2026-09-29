@@ -1,9 +1,8 @@
 import React from 'react'
+import WishlistPage from '../Component/Wishlist/WishlistPage'
 
 function WhishList() {
-  return (
-    <div>Whishlist</div>
-  )
+  return <WishlistPage />
 }
 
 export default WhishList;

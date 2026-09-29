@@ -1,0 +1,22 @@
+/* Dark theme — active when <html data-theme="dark">.
+   This file only sets the page background and base colours. Each page and shared
+   component switches its own colours through tokens in its CSS file (Home.css,
+   ShopPage.css, ProductCard.css, CartPage.css, CategoriesPage.css, AboutPage.css,
+   ContactPage.css, …). The login page, header and footer are always dark. */
+
+html[data-theme="dark"] {
+  --dark-bg: #0d0f1a;
+  --dark-surface: #151827;
+  --dark-surface-2: #1c2033;
+  --dark-border: rgba(255, 255, 255, 0.1);
+  --dark-text: #eceef7;
+  --dark-muted: #a3a8c3;
+  --dark-accent: #6ea4ff;
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] body {
+  background-color: var(--dark-bg);
+  color: var(--dark-text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}

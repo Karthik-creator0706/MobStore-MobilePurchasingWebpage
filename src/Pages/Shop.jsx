@@ -1,12 +1,8 @@
 import React from 'react'
-import ShopProducts1 from '../Component/Shop/ShopProducts/ShopProducts1'
+import ShopPage from '../Component/Shop/ShopPage'
 
 function Shop() {
-  return (
-    <>
-    <ShopProducts1/>
-    </>
-  )
+  return <ShopPage />
 }
 
 export default Shop;

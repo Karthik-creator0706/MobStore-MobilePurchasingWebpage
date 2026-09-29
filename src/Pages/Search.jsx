@@ -1,8 +1,9 @@
 import React from 'react'
+import SearchPage from '../Component/Search/SearchPage'
 
 function Search() {
   return (
-    <div>Search</div>
+    <SearchPage />
   )
 }
 

@@ -1,0 +1,448 @@
+/* Admin: customer messages — same tokens and width as the other store pages */
+.msgPage {
+  --mg-text: #14161f;
+  --mg-muted: #6b6f80;
+  --mg-border: #e6e7ee;
+  --mg-surface: #fff;
+  --mg-soft: #f4f5fa;
+  --mg-purple: #8b5cf6;
+  --mg-blue: #4a8cff;
+  --mg-red: #ef4444;
+  --mg-green: #16a34a;
+  --mg-gradient: linear-gradient(135deg, #4a8cff, #8b5cf6 50%, #ff4d4d);
+
+  max-width: 1040px;
+  min-height: 70vh;
+  margin: 0 auto;
+  padding: 28px 24px 70px;
+  color: var(--mg-text);
+}
+
+html[data-theme="dark"] .msgPage {
+  --mg-text: #eceef7;
+  --mg-muted: #a3a8c3;
+  --mg-border: rgba(255, 255, 255, 0.1);
+  --mg-surface: #151827;
+  --mg-soft: #1c2033;
+  --mg-red: #f87171;
+  --mg-green: #4ade80;
+}
+
+.msgPage button,
+.msgPage select,
+.msgPage input {
+  font-family: inherit;
+}
+
+/* ---------- header ---------- */
+
+.msgHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--mg-border);
+}
+
+.msgCrumbs {
+  display: flex;
+  gap: 6px;
+  color: var(--mg-muted);
+  font-size: 14px;
+}
+
+.msgCrumbs a {
+  color: var(--mg-muted);
+  text-decoration: none;
+}
+
+.msgCrumbs a:hover {
+  color: var(--mg-purple);
+}
+
+.msgHead h1 {
+  margin-top: 6px;
+  font-size: clamp(26px, 3.2vw, 36px);
+  font-weight: 700;
+}
+
+.msgHead p {
+  margin-top: 2px;
+  color: var(--mg-muted);
+}
+
+.msgSwitch {
+  color: var(--mg-purple);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.msgSwitch:hover {
+  color: var(--mg-purple);
+  text-decoration: underline;
+}
+
+/* ---------- buttons ---------- */
+
+.msgBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--mg-border);
+  border-radius: 10px;
+  background: var(--mg-surface);
+  color: var(--mg-text);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.msgBtn:hover {
+  border-color: var(--mg-purple);
+  color: var(--mg-text);
+}
+
+.msgBtn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.msgBtnPrimary,
+.msgBtnPrimary:hover {
+  border-color: transparent;
+  background: var(--mg-gradient);
+  color: #fff;
+}
+
+.msgBtnDanger,
+.msgBtnDanger:hover {
+  border-color: transparent;
+  background: var(--mg-red);
+  color: #fff;
+}
+
+.msgBtnQuiet {
+  color: var(--mg-muted);
+}
+
+.msgBtnQuiet:hover {
+  border-color: var(--mg-red);
+  color: var(--mg-red);
+}
+
+.spin {
+  animation: msgSpin 0.9s linear infinite;
+}
+
+@keyframes msgSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- toolbar ---------- */
+
+.msgToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 20px 0 16px;
+}
+
+.msgTabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--mg-border);
+  border-radius: 12px;
+  background: var(--mg-soft);
+}
+
+.msgTabs button {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--mg-muted);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.msgTabs button small {
+  margin-left: 2px;
+  opacity: 0.75;
+}
+
+.msgTabs button.active {
+  background: var(--mg-surface);
+  color: var(--mg-text);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.msgFilters {
+  display: flex;
+  gap: 10px;
+}
+
+.msgSearch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--mg-border);
+  border-radius: 12px;
+  background: var(--mg-surface);
+  color: var(--mg-muted);
+}
+
+.msgSearch input {
+  width: 240px;
+  padding: 10px 0;
+  border: none;
+  background: transparent;
+  color: var(--mg-text);
+  font-size: 14px;
+  outline: none;
+}
+
+.msgSearch:focus-within {
+  border-color: var(--mg-purple);
+}
+
+.msgFilters select {
+  padding: 10px 12px;
+  border: 1px solid var(--mg-border);
+  border-radius: 12px;
+  background: var(--mg-surface);
+  color: var(--mg-text);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.msgError {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--mg-red);
+  font-size: 14px;
+}
+
+.msgError button {
+  margin-left: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* ---------- list ---------- */
+
+.msgList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.msgItem {
+  display: flex;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--mg-border);
+  border-radius: 18px;
+  background: var(--mg-surface);
+}
+
+/* new messages get a coloured edge */
+.msgItem.new {
+  border-left: 4px solid var(--mg-blue);
+}
+
+.msgAvatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--mg-gradient);
+  color: #fff;
+  font-weight: 700;
+}
+
+.msgBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.msgTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.msgTop strong {
+  font-size: 16px;
+}
+
+.msgTop time {
+  margin-left: auto;
+  color: var(--mg-muted);
+  font-size: 13px;
+}
+
+.msgStatus,
+.msgTopic {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.msgStatus.new {
+  background: rgba(74, 140, 255, 0.14);
+  color: var(--mg-blue);
+}
+
+.msgStatus.read {
+  background: var(--mg-soft);
+  color: var(--mg-muted);
+}
+
+.msgStatus.replied {
+  background: rgba(22, 163, 74, 0.12);
+  color: var(--mg-green);
+}
+
+.msgTopic {
+  background: var(--mg-soft);
+  color: var(--mg-text);
+  font-weight: 500;
+  text-transform: none;
+}
+
+.msgContact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 4px;
+  color: var(--mg-muted);
+  font-size: 13px;
+}
+
+.msgContact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--mg-muted);
+  text-decoration: none;
+}
+
+.msgContact a:hover {
+  color: var(--mg-purple);
+}
+
+.msgText {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.msgActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.msgConfirm {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--mg-red);
+  font-size: 14px;
+}
+
+/* ---------- empty ---------- */
+
+.msgEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 70px 20px;
+  border: 1px dashed var(--mg-border);
+  border-radius: 20px;
+  color: var(--mg-muted);
+  text-align: center;
+}
+
+.msgEmpty > svg {
+  font-size: 38px;
+  color: var(--mg-purple);
+}
+
+.msgEmpty h2 {
+  color: var(--mg-text);
+  font-size: 20px;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 700px) {
+  .msgPage {
+    padding: 20px 16px 60px;
+  }
+
+  .msgFilters {
+    width: 100%;
+  }
+
+  .msgSearch {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .msgSearch input {
+    width: 100%;
+  }
+
+  /* tabs share the width instead of scrolling sideways */
+  .msgTabs {
+    display: flex;
+    width: 100%;
+  }
+
+  .msgTabs button {
+    flex: 1;
+    padding: 7px 4px;
+    font-size: 13px;
+  }
+
+  .msgAvatar {
+    display: none;
+  }
+
+  .msgTop time {
+    width: 100%;
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,677 @@
+/* Product page — same tokens and width as the shop, cart and wishlist pages */
+.pdPage {
+  --pd-text: #14161f;
+  --pd-muted: #6b6f80;
+  --pd-border: #e6e7ee;
+  --pd-surface: #fff;
+  --pd-soft: #f4f5fa;
+  --pd-purple: #8b5cf6;
+  --pd-red: #ff4d4d;
+  --pd-green: #16a34a;
+  --pd-gradient: linear-gradient(135deg, #4a8cff, #8b5cf6 50%, #ff4d4d);
+
+  max-width: 1240px;
+  min-height: 70vh;
+  margin: 0 auto;
+  padding: 24px 24px 70px;
+  color: var(--pd-text);
+}
+
+html[data-theme="dark"] .pdPage {
+  --pd-text: #eceef7;
+  --pd-muted: #a3a8c3;
+  --pd-border: rgba(255, 255, 255, 0.1);
+  --pd-surface: #151827;
+  --pd-soft: #1c2033;
+  --pd-green: #4ade80;
+}
+
+.pdPage button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ---------- breadcrumb ---------- */
+
+.pdCrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+  color: var(--pd-muted);
+  font-size: 14px;
+}
+
+.pdCrumbs a {
+  color: var(--pd-muted);
+  text-decoration: none;
+}
+
+.pdCrumbs a:hover {
+  color: var(--pd-purple);
+}
+
+.pdCrumbs [aria-current] {
+  color: var(--pd-text);
+}
+
+/* ---------- main: image + buy box ---------- */
+
+.pdMain {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 48px;
+}
+
+.pdGallery {
+  position: sticky;
+  top: 96px;
+}
+
+.pdBadges {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+}
+
+.pdBadges span {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #14161f;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.pdBadges .pdBadgeNew {
+  background: var(--pd-gradient);
+}
+
+/* phone photos have white backgrounds, so this stays white in dark mode */
+.pdZoom {
+  aspect-ratio: 1 / 1;
+  padding: 40px;
+  border: 1px solid var(--pd-border);
+  border-radius: 28px;
+  background: #fff;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.pdZoom img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.25s ease;
+}
+
+.pdZoom.zoomed img {
+  transform: scale(1.9);
+}
+
+.pdZoomHint {
+  margin-top: 10px;
+  color: var(--pd-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.pdInfo {
+  display: flex;
+  flex-direction: column;
+  padding-top: 8px;
+}
+
+.pdBrand {
+  align-self: flex-start;
+  color: var(--pd-purple);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.pdBrand:hover {
+  color: var(--pd-purple);
+  text-decoration: underline;
+}
+
+.pdInfo h1 {
+  margin-top: 6px;
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.pdRating {
+  margin-top: 10px;
+  color: var(--pd-muted);
+  font-size: 15px;
+}
+
+.pdStars {
+  color: #f5a623;
+  letter-spacing: 2px;
+}
+
+.pdPriceRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid var(--pd-border);
+}
+
+.pdPrice {
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.pdStock {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(22, 163, 74, 0.1);
+  color: var(--pd-green);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------- quantity + buttons ---------- */
+
+.pdBuy {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.pdQty {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  border: 1px solid var(--pd-border);
+  border-radius: 14px;
+  background: var(--pd-soft);
+}
+
+.pdQty button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 48px;
+  border: none;
+  background: transparent;
+  color: var(--pd-text);
+  font-size: 16px;
+}
+
+.pdQty button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.pdQty span {
+  min-width: 28px;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.pdBtn {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.pdBtn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.pdBtn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.pdBtnDark {
+  background: var(--pd-text);
+  color: var(--pd-surface);
+}
+
+.pdBtnPrimary {
+  background: var(--pd-gradient);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(139, 92, 246, 0.3);
+}
+
+.pdBtnPrimary:hover {
+  color: #fff;
+  box-shadow: 0 14px 30px rgba(139, 92, 246, 0.42);
+}
+
+.pdInCart {
+  margin-top: 12px;
+  color: var(--pd-muted);
+  font-size: 14px;
+}
+
+.pdInCart a {
+  color: var(--pd-purple);
+  font-weight: 500;
+}
+
+.pdActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 18px;
+}
+
+.pdActions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--pd-muted);
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.pdActions button:hover {
+  color: var(--pd-text);
+}
+
+.pdActions button.saved {
+  color: var(--pd-red);
+}
+
+.pdActions button.saved svg {
+  fill: var(--pd-red);
+}
+
+.pdActions button.on {
+  color: var(--pd-purple);
+}
+
+.pdPerks {
+  display: flex;
+  flex-direction: column;
+  margin: 26px 0 0;
+  padding: 0;
+  border: 1px solid var(--pd-border);
+  border-radius: 18px;
+  list-style: none;
+}
+
+.pdPerks li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+}
+
+.pdPerks li + li {
+  border-top: 1px solid var(--pd-border);
+}
+
+.pdPerks svg {
+  flex-shrink: 0;
+  color: var(--pd-purple);
+  font-size: 20px;
+}
+
+.pdPerks strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.pdPerks span {
+  color: var(--pd-muted);
+  font-size: 13px;
+}
+
+/* ---------- details ---------- */
+
+.pdDetails {
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid var(--pd-border);
+}
+
+.pdDetails h2,
+.pdRelatedHead h2 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.pdDetailsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 18px;
+}
+
+.pdAbout {
+  color: var(--pd-muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.pdSpecs {
+  margin: 0;
+  border: 1px solid var(--pd-border);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.pdSpecs div {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 16px;
+  padding: 13px 18px;
+  font-size: 15px;
+}
+
+.pdSpecs div:nth-child(odd) {
+  background: var(--pd-soft);
+}
+
+.pdSpecs dt {
+  color: var(--pd-muted);
+}
+
+.pdSpecs dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+/* ---------- related rows ---------- */
+
+.pdRelated {
+  margin-top: 52px;
+}
+
+.pdRelatedHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.pdRelatedHead a {
+  color: var(--pd-purple);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pdRelatedHead a:hover {
+  color: var(--pd-purple);
+  text-decoration: underline;
+}
+
+.pdRelatedGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* ---------- not found ---------- */
+
+.pdMissing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 80px 20px;
+  border: 1px dashed var(--pd-border);
+  border-radius: 24px;
+  text-align: center;
+}
+
+.pdMissing > svg {
+  color: var(--pd-purple);
+  font-size: 42px;
+}
+
+.pdMissing p {
+  margin-bottom: 14px;
+  color: var(--pd-muted);
+}
+
+.pdMissing .pdBtn {
+  flex: none;
+}
+
+/* ---------- sticky bar (phones only) ---------- */
+
+.pdStickyBar {
+  display: none;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 1024px) {
+  .pdMain {
+    gap: 32px;
+  }
+
+  .pdRelatedGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .pdRelatedGrid > :nth-child(4) {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .pdDetailsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .pdMain {
+    gap: 24px;
+  }
+
+  .pdZoomHint {
+    display: none;
+  }
+
+  /* quantity on its own row, the two buttons side by side under it */
+  .pdBuy {
+    flex-wrap: wrap;
+  }
+
+  .pdBuy .pdBtn {
+    flex-basis: calc(50% - 6px);
+  }
+
+  .pdQty {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* tablets keep the picture beside the details; one column from here down */
+@media (max-width: 700px) {
+  .pdMain {
+    grid-template-columns: 1fr;
+  }
+
+  .pdGallery {
+    position: relative;
+    top: 0;
+    max-width: 520px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .pdPage {
+    padding: 18px 16px 60px;
+  }
+
+  /* room under the footer for the sticky bar */
+  body:has(.pdStickyBar) {
+    padding-bottom: 72px;
+  }
+
+  .pdZoom {
+    padding: 24px;
+    border-radius: 22px;
+  }
+
+  .pdPrice {
+    font-size: 30px;
+  }
+
+  .pdSpecs div {
+    grid-template-columns: 120px 1fr;
+  }
+
+  .pdRelatedGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .pdRelatedGrid > :nth-child(4) {
+    display: flex;
+  }
+
+  .pdStickyBar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--pd-border);
+    background: var(--pd-surface);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  .pdStickyBar > div {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .pdStickyBar small {
+    display: block;
+    overflow: hidden;
+    color: var(--pd-muted);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pdStickyBar strong {
+    font-size: 18px;
+  }
+
+  .pdStickyBar .pdBtn {
+    flex: none;
+    padding: 12px 16px;
+    font-size: 15px;
+  }
+
+  /* keep the toast above the sticky bar */
+  .pdPage .cartToast {
+    bottom: 90px;
+  }
+}
+
+/* ---------- key specs (buy box) ---------- */
+
+.pdKeySpecs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pdKeySpecs li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--pd-border);
+  border-radius: 14px;
+  background: var(--pd-soft);
+}
+
+.pdKeySpecs svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--pd-purple);
+  font-size: 18px;
+}
+
+.pdKeySpecs div {
+  min-width: 0;
+}
+
+.pdKeySpecs small {
+  display: block;
+  color: var(--pd-muted);
+  font-size: 12px;
+}
+
+.pdKeySpecs span {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* ---------- specification tables ---------- */
+
+.pdSpecsTitle {
+  margin: 22px 0 10px;
+  color: var(--pd-muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.pdDetailsGrid > div > .pdSpecsTitle:first-child {
+  margin-top: 0;
+}
+
+.pdSpecsNote {
+  margin-top: 10px;
+  color: var(--pd-muted);
+  font-size: 13px;
+}
+
+@media (max-width: 480px) {
+  .pdKeySpecs {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,25 +1,27 @@
 import React from 'react'
 import './FreshArrivals.css'
-import {Link} from 'react-router-dom'
+import { Link } from 'react-router-dom'
 
 import FreshArrivalsData from '../../../Data/FreshArrivals/FreshArrivals'
+import SectionHead from '../SectionHead'
 
 function FreshArrivals() {
   return (
-    <>
-    <div className='fresharrivals'>
-        <h2 className='fresharrivals1'>Fresh-Arrivals</h2>
-    <div className='fresharrivals2'>
-        {FreshArrivalsData.map((item,index)=>(
-           <div key={index}>
-            <Link to='/Shop4'>
-              <img src={item} alt="" className='fresharrivals3' />
-            </Link>
-          </div>
+    <section className='homeSection'>
+      <SectionHead
+        eyebrow='Just landed'
+        title='Fresh Arrivals'
+        subtitle='The newest phones, now in stock.'
+        linkTo='/Shop?sort=newest'
+      />
+      <div className='posterGrid freshGrid'>
+        {FreshArrivalsData.map((item, index) => (
+          <Link to='/Shop?sort=newest' className='posterCard' key={index}>
+            <img src={item} alt='Fresh arrival' loading='lazy' />
+          </Link>
         ))}
-    </div>
-    </div>
-    </>
+      </div>
+    </section>
   )
 }
 

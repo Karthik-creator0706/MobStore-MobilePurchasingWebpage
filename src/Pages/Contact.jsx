@@ -1,12 +1,8 @@
 import React from 'react'
-import Contactpage from '../Component/Contact/Contactpage'
+import ContactPage from '../Component/Contact/Contactpage'
 
 function Contact() {
-  return (
-    <div>
-      <Contactpage/>
-    </div>
-  )
+  return <ContactPage />
 }
 
 export default Contact;

@@ -1,227 +1,85 @@
-.tp {
-    margin-top: 30px;
-    margin-bottom: 60px;
-    margin-left: 150px;
-    margin-right: 150px;
+/* Top Products on the home page — the cards come from Component/ProductCard */
+
+.topTabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 22px;
+  padding: 5px;
+  border: 1px solid var(--hp-border);
+  border-radius: 999px;
+  background: var(--hp-soft);
 }
 
-.tp-a {
-    display: flex;
-    gap: 50px;
+.topTabs button {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--hp-muted);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
-.tp1{
-    font-size: 30px;
-    font-weight: 600;
-    padding-bottom: 30px;
-    text-align: center;
-    text-shadow:
-        2px 3px 0px rgba(0,0,0,0.20),
-        6px 8px 20px rgba(0,0,0,0.35);
+.topTabs button:hover {
+  color: var(--hp-text);
 }
 
-.tp-b {
-    border: 1px solid rgba(0, 0, 0, .1);
-    padding: 10px;
-    border-radius: 20px;
-    height: 380px;
-    width: 600px;
-    overflow: hidden;
-    position: relative;
-    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
-    transition: 0.3s ease;
+.topTabs button.active {
+  background: var(--hp-gradient);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(139, 92, 246, 0.3);
 }
 
-.tp-b:hover{
-    transform: scale(1.1);
+.topTabs button:focus-visible {
+  outline: 2px solid var(--hp-purple);
+  outline-offset: 2px;
 }
 
-.tp2 {
-    width: 250px;
-    height: 250px;
-    position: absolute;
-    top: -15px;
+.topGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  animation: topFade 0.35s ease;
 }
 
-.content{
-    width: 100%;
-    height: 220px;
-    position: absolute;
-    top: 0;
-    left: 0;
-    background: rgba(0,0,0,0.6);
-    display: flex;
-    align-items: center;
-    flex-direction: column;
+@keyframes topFade {
+  from {
     opacity: 0;
-    transition: 0.6s;
+    transform: translateY(8px);
+  }
 }
 
-.content:hover{
-    opacity: 1;
+@media (prefers-reduced-motion: reduce) {
+  .topGrid {
+    animation: none;
+  }
 }
 
-.content button{
-    border: 1px solid white;
-    padding: 10px;
-    position: absolute;
-    bottom: 10px;
-    font-weight: 500;
-    border-radius: 10px;
-    cursor: pointer;
+@media (max-width: 1024px) {
+  .topGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
-.tp-c {
-    position: absolute;
-    bottom: 22px;
-    padding-left: 10px;
-}
+@media (max-width: 760px) {
+  .topGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
 
-.tp3 {
-    color: black;
-    font-size: 22px;
-    text-decoration: none;
-    padding-bottom: 3px;
-}
+  /* phones: tabs become an even 2 × 2 grid instead of scrolling sideways */
+  .topTabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 18px;
+  }
 
-.tp8 {
-    padding-left: 135px;
-    text-decoration: none;
-}
-
-.tp8:hover {
-    color: red;
-}
-
-.tp4 {
-    color: black;
-    font-weight: 600;
-    padding-bottom: 3px;
-    font-size: 17px;
-}
-
-.tp5 {
-    color: black;
-    font-size: 15px;
-}
-
-.tp6 {
-    color: black;
-    font-size: 24px;
-    font-weight: 500;
-    padding-bottom: 6px;
-}
-
-.tp6 span{
-    font-size: 20px;
-}
-
-.tp-d {
-    display: flex;
-    gap: 10px;
-}
-
-.tp-e {
-    color: orange;
-    padding-top: 1px;
-}
-
-.tp-f {
-    text-decoration: none;
-}
-
-.tpr-a {
-    display: flex;
-    gap: 50px;
-    padding-top: 40px;
-}
-
-.tpr1{
-    font-size: 30px;
-    font-weight: 600;
-    padding-bottom: 30px;
-    text-align: center;
-}
-
-.tpr-b {
-    border: 1px solid rgba(0, 0, 0, .1);
-    padding: 10px;
-    border-radius: 20px;
-    height: 380px;
-    width: 600px;
-    overflow: hidden;
-    position: relative;
-    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
-    transition: 0.3s ease;
-}
-
-.tpr-b:hover{
-    transform: scale(1.1);
-}
-
-.tpr2 {
-    width: 200px;
-    height: 200px;
-    position: absolute;
-    top: 20px;
-    left: 30px;
-}
-
-.tpr-c {
-    position: absolute;
-    bottom: 22px;
-    padding-left: 10px;
-}
-
-.tpr3 {
-    color: black;
-    font-size: 22px;
-    text-decoration: none;
-    padding-bottom: 3px;
-}
-
-.tpr8 {
-    padding-left: 105px;
-    text-decoration: none;
-}
-
-.tpr8:hover {
-    color: red;
-}
-
-.tpr4 {
-    color: black;
-    font-weight: 600;
-    padding-bottom: 3px;
-    font-size: 17px;
-}
-
-.tpr5 {
-    color: black;
-    font-size: 15px;
-}
-
-.tpr6 {
-    color: black;
-    font-size: 24px;
-    font-weight: 500;
-    padding-bottom: 6px;
-}
-
-.tpr6 span{
-    font-size: 20px;
-}
-
-.tpr-d {
-    display: flex;
-    gap: 10px;
-}
-
-.tpr-e {
-    color: orange;
-    padding-top: 1px;
-}
-
-.tpr-f {
-    text-decoration: none;
+  .topTabs button {
+    padding: 7px 14px;
+    font-size: 14px;
+  }
 }

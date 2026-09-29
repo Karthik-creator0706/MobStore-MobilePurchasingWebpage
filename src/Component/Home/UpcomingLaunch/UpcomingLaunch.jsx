@@ -2,44 +2,30 @@ import React from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import "./UpcomingLaunch.css";
-import {Link} from 'react-router-dom'
+import { Link } from 'react-router-dom'
 
 import UpcomingLaunchData from "../../../Data/UpcomingLaunch/UpcomingLaunch";
-import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
-import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
-
-const PreviousBtn =(props)=>{
-  console.log(props);
-  const {className,onClick}=props;
-  return(
-    <div className={className} onClick={onClick}>
-      <ArrowBackIosIcon style={{color:'black', fontSize:'30px'}}/>
-    </div>
-  )
-}
-
-const NextBtn =(props)=>{
-  const {className,onClick}=props;
-  return(
-    <div className={className} onClick={onClick}>
-      <ArrowForwardIosIcon style={{color:'black', fontSize:'30px'}}/>
-    </div>
-  )
-}
+import SectionHead from "../SectionHead";
+import { PrevArrow, NextArrow } from "../SliderArrows";
 
 function UpcomingLaunch() {
   return (
-    <div className="slider-contain">
-      <h2 className="launch">Upcoming-Launch</h2>
-      <Slider autoplay autoplaySpeed={3000} prevArrow={<PreviousBtn />} nextArrow={<NextBtn />}>
+    <section className="homeSection homeBanner">
+      <SectionHead
+        eyebrow="Coming soon"
+        title="Upcoming Launches"
+        subtitle="Be the first to get the newest phones from the biggest brands."
+        linkTo="/Shop"
+        linkLabel="Shop all"
+      />
+      <Slider autoplay autoplaySpeed={4000} speed={600} dots prevArrow={<PrevArrow />} nextArrow={<NextArrow />}>
         {UpcomingLaunchData.map((item) => (
-          <div >
-            <Link to='/Shop6'><img src={item} alt="" className="launch1" /></Link>
+          <div key={item}>
+            <Link to='/Shop?sort=newest'><img src={item} alt="Upcoming launch" /></Link>
           </div>
         ))}
       </Slider>
-    </div>
+    </section>
   );
 }
 

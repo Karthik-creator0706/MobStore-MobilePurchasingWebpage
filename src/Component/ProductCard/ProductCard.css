@@ -1,0 +1,330 @@
+/* Product card shared by the shop page and Top Products on the home page */
+.productCard {
+  --pc-text: #14161f;
+  --pc-muted: #6b6f80;
+  --pc-border: #e6e7ee;
+  --pc-surface: #fff;
+  --pc-gradient: linear-gradient(135deg, #4a8cff, #8b5cf6 50%, #ff4d4d);
+  --pc-shadow: 0 16px 34px rgba(20, 22, 31, 0.12);
+}
+
+html[data-theme="dark"] .productCard {
+  --pc-text: #eceef7;
+  --pc-muted: #a3a8c3;
+  --pc-border: rgba(255, 255, 255, 0.1);
+  --pc-surface: #151827;
+  --pc-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+}
+
+.productCard {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--pc-border);
+  border-radius: 18px;
+  background: var(--pc-surface);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.productCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(139, 92, 246, 0.4);
+  box-shadow: var(--pc-shadow);
+}
+
+/* phone photos have white backgrounds, so this stays white in dark mode */
+.productCardMedia {
+  position: relative;
+  height: 220px;
+  padding: 18px;
+  background: #fff;
+}
+
+.productCardMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.productCard:hover .productCardMedia img {
+  transform: scale(1.05);
+}
+
+.productCardMedia span {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #14161f;
+  color: #fff;
+  font-size: 12px;
+}
+
+.productCardBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 14px 16px 16px;
+}
+
+.productCardBrand {
+  color: var(--pc-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.productCardBody h3 {
+  margin: 2px 0 4px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.productCardReview {
+  flex: 1;
+  color: #f5a623;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.productCardReview span {
+  color: var(--pc-muted);
+  letter-spacing: 0;
+}
+
+.productCardFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+
+.productCardFoot strong {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.productCardFoot button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border: none;
+  border-radius: 10px;
+  background: var(--pc-text);
+  color: var(--pc-surface);
+  font-size: 14px;
+  font-weight: 500;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.productCardFoot button:hover {
+  background: var(--pc-gradient);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(139, 92, 246, 0.35);
+}
+
+.productCardFoot button:active {
+  transform: scale(0.96);
+}
+
+.productCardFoot button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ---------- toast ---------- */
+
+.cartToast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 32px);
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: #14161f;
+  color: #fff;
+  font-size: 14px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+  transform: translateX(-50%);
+  animation: cartToastIn 0.25s ease;
+}
+
+.cartToast svg {
+  color: #4ade80;
+}
+
+@keyframes cartToastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+}
+
+@media (max-width: 600px) {
+  .productCardMedia {
+    height: 150px;
+    padding: 12px;
+  }
+
+  .productCardBody {
+    padding: 10px 12px 12px;
+  }
+
+  .productCardBody h3 {
+    font-size: 15px;
+  }
+
+  .productCardFoot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .productCardFoot strong {
+    font-size: 17px;
+  }
+
+  .productCardFoot button {
+    justify-content: center;
+  }
+}
+
+/* ---------- wishlist heart ---------- */
+
+.productCardWish {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e6e7ee;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #6b6f80;
+  font-size: 17px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.productCardWish:hover {
+  border-color: #ff4d4d;
+  color: #ff4d4d;
+}
+
+.productCardWish:active {
+  transform: scale(0.9);
+}
+
+.productCardWish.saved {
+  border-color: #ff4d4d;
+  color: #ff4d4d;
+}
+
+.productCardWish.saved svg {
+  fill: #ff4d4d;
+  animation: productWishPop 0.35s ease;
+}
+
+.productCardWish:focus-visible {
+  outline: 2px solid #8b5cf6;
+  outline-offset: 2px;
+}
+
+@keyframes productWishPop {
+  40% { transform: scale(1.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .productCardWish.saved svg {
+    animation: none;
+  }
+}
+
+/* ---------- links to the product page ---------- */
+
+.productCardImgLink {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.productCardBody h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.productCardBody h3 a:hover {
+  color: #8b5cf6;
+}
+
+/* the whole card is clickable through the title link */
+.productCard {
+  position: relative;
+}
+
+.productCardBody h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* the heart and Add buttons sit above that link */
+.productCardWish {
+  z-index: 1;
+}
+
+.productCardFoot button {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- compare toggle (under the heart) ---------- */
+
+.productCardCompare {
+  position: absolute;
+  top: 52px;
+  right: 10px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e6e7ee;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #6b6f80;
+  font-size: 16px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+}
+
+.productCardCompare:hover {
+  border-color: #8b5cf6;
+  color: #8b5cf6;
+}
+
+.productCardCompare:active {
+  transform: scale(0.9);
+}
+
+.productCardCompare.on {
+  border-color: transparent;
+  background: linear-gradient(135deg, #4a8cff, #8b5cf6 50%, #ff4d4d);
+  color: #fff;
+}
+
+.productCardCompare:focus-visible {
+  outline: 2px solid #8b5cf6;
+  outline-offset: 2px;
+}

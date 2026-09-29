@@ -1,0 +1,602 @@
+/* My orders + admin orders — same tokens as the other store pages */
+.ordPage {
+  --od-text: #14161f;
+  --od-muted: #6b6f80;
+  --od-border: #e6e7ee;
+  --od-surface: #fff;
+  --od-soft: #f4f5fa;
+  --od-purple: #8b5cf6;
+  --od-blue: #4a8cff;
+  --od-red: #ef4444;
+  --od-green: #16a34a;
+  --od-amber: #d97706;
+  --od-gradient: linear-gradient(135deg, #4a8cff, #8b5cf6 50%, #ff4d4d);
+
+  max-width: 900px;
+  min-height: 70vh;
+  margin: 0 auto;
+  padding: 28px 24px 70px;
+  color: var(--od-text);
+}
+
+.ordPage.wide {
+  max-width: 1040px;
+}
+
+html[data-theme="dark"] .ordPage {
+  --od-text: #eceef7;
+  --od-muted: #a3a8c3;
+  --od-border: rgba(255, 255, 255, 0.1);
+  --od-surface: #151827;
+  --od-soft: #1c2033;
+  --od-red: #f87171;
+  --od-green: #4ade80;
+  --od-amber: #fbbf24;
+}
+
+.ordPage button,
+.ordPage select,
+.ordPage input {
+  font-family: inherit;
+}
+
+/* ---------- header ---------- */
+
+.ordHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--od-border);
+}
+
+.ordCrumbs {
+  display: flex;
+  gap: 6px;
+  color: var(--od-muted);
+  font-size: 14px;
+}
+
+.ordCrumbs a {
+  color: var(--od-muted);
+  text-decoration: none;
+}
+
+.ordCrumbs a:hover {
+  color: var(--od-purple);
+}
+
+.ordHead h1 {
+  margin-top: 6px;
+  font-size: clamp(26px, 3.2vw, 36px);
+  font-weight: 700;
+}
+
+.ordHead p {
+  margin-top: 2px;
+  color: var(--od-muted);
+}
+
+.ordSwitch {
+  color: var(--od-purple);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.ordSwitch:hover {
+  color: var(--od-purple);
+  text-decoration: underline;
+}
+
+/* ---------- buttons ---------- */
+
+.ordBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--od-border);
+  border-radius: 10px;
+  background: var(--od-surface);
+  color: var(--od-text);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.ordBtn:hover {
+  border-color: var(--od-purple);
+  color: var(--od-text);
+}
+
+.ordBtn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.ordBtnPrimary,
+.ordBtnPrimary:hover {
+  border-color: transparent;
+  background: var(--od-gradient);
+  color: #fff;
+}
+
+.ordBtnDanger,
+.ordBtnDanger:hover {
+  border-color: transparent;
+  background: var(--od-red);
+  color: #fff;
+}
+
+.ordBtnQuiet {
+  color: var(--od-muted);
+}
+
+.ordBtnQuiet:hover {
+  border-color: var(--od-red);
+  color: var(--od-red);
+}
+
+.ordSpin {
+  animation: ordSpin 0.9s linear infinite;
+}
+
+@keyframes ordSpin {
+  to { transform: rotate(360deg); }
+}
+
+.ordError {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--od-red);
+  font-size: 14px;
+}
+
+/* ---------- admin stats + toolbar ---------- */
+
+.ordStats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ordStats li {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border: 1px solid var(--od-border);
+  border-radius: 16px;
+  background: var(--od-soft);
+}
+
+.ordStats strong {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.ordStats span {
+  color: var(--od-muted);
+  font-size: 13px;
+}
+
+.ordToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.ordTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--od-border);
+  border-radius: 12px;
+  background: var(--od-soft);
+}
+
+.ordTabs button {
+  padding: 7px 12px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--od-muted);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ordTabs button small {
+  opacity: 0.75;
+}
+
+.ordTabs button.active {
+  background: var(--od-surface);
+  color: var(--od-text);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.ordSearch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--od-border);
+  border-radius: 12px;
+  background: var(--od-surface);
+  color: var(--od-muted);
+}
+
+.ordSearch:focus-within {
+  border-color: var(--od-purple);
+}
+
+.ordSearch input {
+  width: 230px;
+  padding: 10px 0;
+  border: none;
+  background: transparent;
+  color: var(--od-text);
+  font-size: 14px;
+  outline: none;
+}
+
+/* ---------- order cards ---------- */
+
+.ordList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ordCard {
+  padding: 20px;
+  border: 1px solid var(--od-border);
+  border-radius: 20px;
+  background: var(--od-surface);
+}
+
+.ordCardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ordCardHead strong {
+  display: block;
+  font-size: 17px;
+}
+
+.ordCardHead span {
+  color: var(--od-muted);
+  font-size: 14px;
+}
+
+.ordStatus {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ordStatus.placed { background: rgba(74, 140, 255, 0.14); color: var(--od-blue); }
+.ordStatus.shipped { background: rgba(217, 119, 6, 0.14); color: var(--od-amber); }
+.ordStatus.delivered { background: rgba(22, 163, 74, 0.12); color: var(--od-green); }
+.ordStatus.cancelled { background: rgba(239, 68, 68, 0.12); color: var(--od-red); }
+
+/* progress: Placed → Shipped → Delivered */
+.ordSteps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 18px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.ordSteps li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+/* the line joining each step to the previous one */
+.ordSteps li + li::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  right: 50%;
+  width: 100%;
+  height: 3px;
+  background: var(--od-border);
+}
+
+.ordSteps li.done + li.done::before {
+  background: var(--od-green);
+}
+
+.ordStepDot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--od-border);
+  border-radius: 50%;
+  background: var(--od-surface);
+  color: #fff;
+  font-size: 14px;
+}
+
+.ordSteps li.done .ordStepDot {
+  border-color: var(--od-green);
+  background: var(--od-green);
+}
+
+.ordSteps strong {
+  font-size: 14px;
+}
+
+.ordSteps li:not(.done) strong {
+  color: var(--od-muted);
+  font-weight: 500;
+}
+
+.ordSteps small {
+  color: var(--od-muted);
+  font-size: 12px;
+}
+
+.ordCancelled {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.08);
+  color: var(--od-red);
+  font-size: 14px;
+}
+
+/* items */
+.ordItems {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--od-border);
+  list-style: none;
+}
+
+.ordItems li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ordItemImg {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.ordItemImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ordItemText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ordItemText a,
+.ordItemText > span {
+  color: var(--od-text);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.ordItemText a:hover {
+  color: var(--od-purple);
+}
+
+.ordItemText small {
+  color: var(--od-muted);
+  font-size: 13px;
+}
+
+.ordCardFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--od-border);
+}
+
+.ordAddress {
+  display: flex;
+  gap: 8px;
+  max-width: 420px;
+  color: var(--od-muted);
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.ordAddress svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--od-purple);
+}
+
+.ordTotal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.ordTotal small {
+  color: var(--od-muted);
+  font-size: 13px;
+}
+
+.ordTotal strong {
+  font-size: 20px;
+}
+
+.ordActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.ordConfirm {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--od-red);
+  font-size: 14px;
+}
+
+/* admin: status picker + details toggle */
+.ordAdminStatus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ordSelect {
+  position: relative;
+}
+
+.ordSelect select {
+  padding: 7px 32px 7px 12px;
+  border: 1px solid var(--od-border);
+  border-radius: 10px;
+  background: var(--od-surface);
+  color: var(--od-text);
+  font-size: 14px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.ordSelect svg {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  color: var(--od-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.ordToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--od-purple);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ordToggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+/* ---------- empty ---------- */
+
+.ordEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 70px 20px;
+  border: 1px dashed var(--od-border);
+  border-radius: 20px;
+  color: var(--od-muted);
+  text-align: center;
+}
+
+.ordEmpty > svg {
+  color: var(--od-purple);
+  font-size: 38px;
+}
+
+.ordEmpty h2 {
+  color: var(--od-text);
+  font-size: 20px;
+}
+
+.ordEmpty .ordBtn {
+  margin-top: 8px;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 700px) {
+  .ordPage {
+    padding: 20px 16px 60px;
+  }
+
+  .ordStats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ordSearch {
+    width: 100%;
+  }
+
+  .ordSearch input {
+    width: 100%;
+  }
+
+  .ordCard {
+    padding: 16px;
+  }
+
+  .ordTotal {
+    align-items: flex-start;
+  }
+}

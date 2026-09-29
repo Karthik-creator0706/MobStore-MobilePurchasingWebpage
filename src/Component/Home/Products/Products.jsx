@@ -1,100 +1,80 @@
-import React, { useEffect } from "react";
-import { setProducts } from "../../../Features/productSlice";
-import { useSelector, useDispatch } from "react-redux";
+import React, { useState } from "react";
 import productsData from "../../../Data/Products/products";
-import { FaStar } from "react-icons/fa6";
+import { shopBrandUrl } from "../../../Data/Products/brands";
+import { sorters } from "../../Shop/shopFiltering";
+import ProductCard, { useAddToCart, CartToast } from "../../ProductCard/ProductCard";
+import SectionHead from "../SectionHead";
 import "./Products.css";
-import { Link } from "react-router-dom";
-import { FaRegHeart } from "react-icons/fa";
-import { addToCart } from "../../../Features/cartSlice";
+
+const SHOW = 8;
+const newestFirst = (list) => [...list].sort(sorters.newest);
+
+// each tab: which phones it shows, and where "View all" goes in the shop
+const tabs = [
+  {
+    id: "newest",
+    label: "Newest",
+    products: newestFirst(productsData),
+    link: "/Shop?sort=newest",
+  },
+  {
+    id: "apple",
+    label: "Apple",
+    products: newestFirst(productsData.filter((p) => p.brand === "Apple")),
+    link: `${shopBrandUrl("Apple")}&sort=newest`,
+  },
+  {
+    id: "samsung",
+    label: "Samsung",
+    products: newestFirst(productsData.filter((p) => p.brand === "Samsung")),
+    link: `${shopBrandUrl("Samsung")}&sort=newest`,
+  },
+  {
+    id: "value",
+    label: "Under ₹50,000",
+    products: newestFirst(productsData.filter((p) => p.price < 50000)),
+    link: "/Shop?price=0-30000&price=30000-50000&sort=newest",
+  },
+];
 
 function Products() {
-  const dispatch = useDispatch();
-  const products = useSelector((state) => state.product);
-  useEffect(() => {
-    dispatch(setProducts(productsData));
-  });
-  const handleaddtocart =(e,product)=>{
-    e.stopPropagation()
-    e.preventDefault()
-    dispatch(addToCart(product))
-    alert("Product Added Successfully")
-  }
+  const [activeId, setActiveId] = useState(tabs[0].id);
+  const [handleAdd, toast] = useAddToCart();
+  const active = tabs.find((t) => t.id === activeId);
+
   return (
-    <>
-      <div className="tp">
-        <h2 className="tp1">Top Products</h2>
-        {/* apple row1 */}
-        <div className="tp-a">
-          {products.products.slice(0,4).map((product) => (
-            <div className="tp-b" key={product.id}>
-              <img src={product.image} alt="" className="tp2" />
-              <div className="content"><button onClick={(e)=>handleaddtocart(e,product)}>Add to Cart</button></div>
-              <div className="tp-c">
-                <Link className="tp-f">
-                  <h3 className="tp3">
-                    {product.brand}
-                    <span className="tp8">
-                      <FaRegHeart />
-                    </span>
-                  </h3>
-                  <p className="tp4">
-                    {product.series} -
-                    <span className="tp5"> {product.releasedYear}</span>
-                  </p>
-                  <p className="tp6"><span>Rs.</span>{product.price}</p>
-                </Link>
-                
-                <div className="tp-d">
-                  <div className="tp-e">
-                    <FaStar />
-                    <FaStar />
-                    <FaStar />
-                    <FaStar />
-                    <FaStar />
-                  </div>
-                  <span className="tp7">{product.review}</span>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-        {/* samsung row-2 */}
-        <div className="tpr-a">
-          {products.products.slice(12,16).map((product) => (
-            <div className="tpr-b" key={product.id}>
-              <img src={product.image} alt="" className="tpr2" />
-              <div className="content"><button onClick={(e)=>handleaddtocart(e,product)}>Add to Cart</button></div>
-              <div className="tpr-c">
-                <Link className="tpr-f">
-                  <h3 className="tpr3">
-                    {product.brand}
-                    <span className="tpr8">
-                      <FaRegHeart />
-                    </span>
-                  </h3>
-                  <p className="tpr4">
-                    {product.series} -
-                    <span className="tpr5"> {product.releasedYear}</span>
-                  </p>
-                  <p className="tpr6"><span>Rs.</span>{product.price}</p>
-                </Link>
-                <div className="tpr-d">
-                  <div className="tpr-e">
-                    <FaStar />
-                    <FaStar />
-                    <FaStar />
-                    <FaStar />
-                    <FaStar />
-                  </div>
-                  <span className="tpr7">{product.review}</span>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+    <section className="homeSection">
+      <SectionHead
+        eyebrow="Our picks"
+        title="Top Products"
+        subtitle="The newest phones, by brand and budget."
+        linkTo={active.link}
+      />
+
+      <div className="topTabs" role="tablist" aria-label="Top products">
+        {tabs.map((tab) => (
+          <button
+            key={tab.id}
+            role="tab"
+            aria-selected={tab.id === activeId}
+            aria-controls="topProductsPanel"
+            className={tab.id === activeId ? "active" : ""}
+            onClick={() => setActiveId(tab.id)}
+          >
+            {tab.label}
+          </button>
+        ))}
       </div>
-    </>
+
+      {/* key restarts the fade-in when the tab changes */}
+      <div className="topGrid" id="topProductsPanel" role="tabpanel" key={activeId}>
+        {active.products.slice(0, SHOW).map((product) => (
+          <ProductCard key={product.id} product={product} onAdd={handleAdd} />
+        ))}
+      </div>
+
+      <CartToast message={toast} />
+    </section>
   );
 }
 

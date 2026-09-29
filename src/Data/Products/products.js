@@ -807,7 +807,7 @@ const product = [
     review: '8k+ reviews'
     },
     {
-    id:77,
+    id:78,
     brand: "Nothing",
     series:"3a Series (5G)",
     releasedYear: 2025,
@@ -816,7 +816,7 @@ const product = [
     review: '8k+ reviews'
     },
     {
-    id:77,
+    id:79,
     brand: "Nothing",
     series:"3a pro Series",
     releasedYear: 2025,

@@ -1,200 +1,919 @@
-.nav {
-    display: flex;
-    list-style-type: none;
-    border-bottom: 1px solid white;
-    height: 100px;
-    box-shadow: 0 10px 33px rgba(0, 0, 0, 0.1);
-    padding-top: 38px;
-   
+/* colours from the mob logo — the header is dark in both site themes */
+.promoStrip,
+.navbar {
+  --nav-bg: rgba(11, 13, 23, 0.9);
+  --nav-surface: #141726;
+  --nav-surface-2: #1b1f33;
+  --nav-text: #f2f3fa;
+  --nav-dim: #b8bbd3;
+  --nav-muted: #8a8fab;
+  --nav-border: rgba(255, 255, 255, 0.1);
+  --nav-hover: rgba(255, 255, 255, 0.08);
+  --nav-blue: #4a8cff;
+  --nav-purple: #8b5cf6;
+  --nav-red: #ff4d4d;
+  --nav-gradient: linear-gradient(135deg, var(--nav-blue), var(--nav-purple) 50%, var(--nav-red));
+  --nav-flow: linear-gradient(90deg, var(--nav-blue), var(--nav-purple), var(--nav-red), var(--nav-purple), var(--nav-blue));
 }
 
-nav{
-   position: sticky;
-    top: 0;
-     background-color: white;
-    z-index: 2;
-}
+/* ================= promo strip ================= */
 
-.navimg {
-    width: 200px;
-    height: 140px;
-    position: relative;
-    top: -60px;
-}
-
-.bar1 {
-    padding-left: 140px;
-}
-
-.bar3,
-.bar4,
-.bar5,
-.bar6 {
-    padding-left: 45px;
-}
-
-.bar7 {
-    padding-left: 270px;
-}
-
-.bar8,
-.bar9,
-.bar10,
-.bar11 {
-    padding-left: 28px;
-}
-
-.bar2,
-.bar3,
-.bar3,
-.bar4,
-.bar5,
-.bar6 {
-    text-decoration: none;
-    color: black;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.bar7,
-.bar8,
-.bar9,
-.bar10,
-.bar11 {
-    color: black;
-}
-
-.bar7,
-.bar8,
-.bar9,
-.bar10 {
-    font-size: 24px;
-    position: relative;
-    top: -4px;
-}
-
-.bar11 {
-    font-size: 33px;
-    position: relative;
-    top: -7px;
-}
-
-.bar10:hover {
-    color: red;
-}
-
-.bar2:hover{
-    color: #F8B500;
-}
-
-.bar3:hover{
-    color: #F8B500;
-}
-
-.bar4:hover{
-    color: #F8B500;
-}
-
-.bar5:hover{
-    color: #F8B500;
-}
-
-.bar6:hover{
-    color: #F8B500;
-}
-
-.nav li a {
+.promoStrip {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 48px;
+  background: var(--nav-flow);
+  background-size: 300% 100%;
+  animation: navFlow 12s linear infinite;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
 }
 
-/* Underline animation */
-.nav li .bar2::after {
+.promoMessage {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  animation: promoIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes promoIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.promoIcon {
+  display: flex;
+  font-size: 15px;
+}
+
+.promoCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.promoCta:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.promoCta svg {
+  transition: transform 0.2s ease;
+}
+
+.promoCta:hover svg {
+  transform: translateX(3px);
+}
+
+.promoDots {
+  position: absolute;
+  right: 52px;
+  display: flex;
+  gap: 6px;
+}
+
+.promoDots button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.promoDots button.active {
+  width: 18px;
+  background: #fff;
+}
+
+.promoClose {
+  position: absolute;
+  right: 12px;
+  display: flex;
+  padding: 5px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.promoClose:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+@keyframes navFlow {
+  from { background-position: 0% 0; }
+  to { background-position: 300% 0; }
+}
+
+/* ================= header bar ================= */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--nav-bg);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  color: var(--nav-text);
+  transition: box-shadow 0.3s ease;
+}
+
+/* glowing animated gradient border: blurred glow + crisp line */
+.navbar::before,
+.navbar::after {
   content: "";
   position: absolute;
   left: 0;
-  bottom: -5px;
+  right: 0;
+  background: var(--nav-flow);
+  background-size: 300% 100%;
+  animation: navFlow 8s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.navbar::before {
+  bottom: -4px;
+  height: 8px;
+  filter: blur(10px);
+  opacity: 0.7;
+}
+
+.navbar::after {
+  bottom: 0;
   height: 2px;
-  width: 0;
-  background: #222;
-  transition: width 0.3s ease;
 }
 
-.nav li .bar2:hover::after {
-  width: 100%;
+.navbar.scrolled {
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
 }
 
-.nav li .bar3::after {
-  content: "";
-  position: absolute;
-  left: 45px;
-  bottom: -5px;
-  height: 2px;
-  width: 0;
-  background: #222;
-  transition: width 0.3s ease;
-}
-
-.nav li .bar3:hover::after {
-  width: 40px;
-}
-
-.nav li .bar4::after {
-  content: "";
-  position: absolute;
-  left: 45px;
-  bottom: -5px;
-  height: 2px;
-  width: 0;
-  background: #222;
-  transition: width 0.3s ease;
-}
-
-.nav li .bar4:hover::after {
-  width: 88px;
-}
-
-.nav li .bar5::after {
-  content: "";
-  position: absolute;
-  left: 45px;
-  bottom: -5px;
-  height: 2px;
-  width: 0;
-  background: #222;
-  transition: width 0.3s ease;
-}
-
-.nav li .bar5:hover::after {
-  width: 48px;
-}
-
-.nav li .bar6::after {
-  content: "";
-  position: absolute;
-  left: 45px;
-  bottom: -5px;
-  height: 2px;
-  width: 0;
-  background: #222;
-  transition: width 0.3s ease;
-}
-
-.nav li .bar6:hover::after {
-  width: 65px;
-}
-
-.add1{
+/* content sits above the glow line so tooltips / dropdowns aren't crossed by it */
+.navInner,
+.navSearchRow {
   position: relative;
+  z-index: 1;
 }
 
-.add2{
+.navInner {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  max-width: 1440px;
+  height: 80px;
+  margin: 0 auto;
+  padding: 0 32px;
+  transition: height 0.3s ease;
+}
+
+.navbar.scrolled .navInner {
+  height: 66px;
+}
+
+/* ---------- logo ---------- */
+
+/* the logo file has lots of transparent space around "mob": the box is sized to
+   the mark and the image overflows it (transparent, so the soft glow stays) */
+.navLogo {
+  position: relative;
+  flex-shrink: 0;
+  width: 140px;
+  height: 46px;
+  transition: transform 0.3s ease, filter 0.3s ease;
+  filter: drop-shadow(0 0 14px rgba(139, 92, 246, 0.35));
+}
+
+.navLogo img {
   position: absolute;
-  font-size: 10px;
-  border: 1px solid white;
-  width: 15px;
-  height: 15px;
-  border-radius:30px ;
+  top: calc(50% + 2px);
+  left: calc(50% + 3px);
+  width: 250px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.navLogo:hover {
+  transform: scale(1.06) rotate(-2deg);
+  filter: drop-shadow(0 0 20px rgba(255, 77, 77, 0.5));
+}
+
+/* ---------- links ---------- */
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navLink {
+  position: relative;
+  display: block;
+  padding: 10px 15px;
+  border-radius: 12px;
+  color: var(--nav-dim);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+  transition: color 0.25s ease, background 0.25s ease;
+}
+
+.navLink:hover {
+  color: var(--nav-text);
+  background: var(--nav-hover);
+}
+
+.navLink::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--nav-gradient);
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.8);
+  transform: translateX(-50%);
+  transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.navLink:hover::after {
+  width: 18px;
+}
+
+.navLink.active {
+  color: #fff;
+  font-weight: 600;
+}
+
+.navLink.active::after {
+  width: 26px;
+}
+
+/* ---------- search ---------- */
+
+.navSearchWrap {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.navSearch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 340px;
+  height: 44px;
+  padding: 0 12px 0 40px;
+  border: 1px solid var(--nav-border);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, max-width 0.35s ease;
+}
+
+.navSearch:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.navSearch:focus-within {
+  max-width: 400px;
+  border-color: var(--nav-blue);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 4px rgba(74, 140, 255, 0.18), 0 0 24px rgba(139, 92, 246, 0.25);
+}
+
+.navSearchIcon {
+  position: absolute;
+  left: 14px;
+  color: var(--nav-muted);
+  font-size: 17px;
+  transition: color 0.25s ease;
+}
+
+.navSearch:focus-within .navSearchIcon {
+  color: var(--nav-blue);
+}
+
+.navSearch input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  background: none;
+  outline: none;
+  color: var(--nav-text);
+  font-size: 14.5px;
+}
+
+.navSearch input::placeholder {
+  color: var(--nav-muted);
+}
+
+.navSearchClear {
+  display: flex;
+  padding: 4px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--nav-muted);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.navSearchClear:hover {
+  color: var(--nav-text);
+  background: var(--nav-hover);
+}
+
+.navSearchKey {
+  margin-left: 6px;
+  padding: 2px 7px;
+  border: 1px solid var(--nav-border);
+  border-radius: 6px;
+  color: var(--nav-muted);
+  font-family: inherit;
+  font-size: 11px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.navSearch:focus-within .navSearchKey {
+  opacity: 1;
+}
+
+/* suggestions */
+.navSuggest {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  min-width: 300px;
+  padding: 6px;
+  border: 1px solid var(--nav-border);
+  border-radius: 16px;
+  background: var(--nav-surface);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  animation: navDrop 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  z-index: 5;
+}
+
+.navSuggestItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 12px;
+  background: none;
+  color: var(--nav-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.navSuggestItem.active {
+  background: var(--nav-hover);
+}
+
+.navSuggestItem img {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  padding: 3px;
+  border-radius: 10px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.navSuggestText {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.navSuggestText strong {
+  font-size: 14px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.navSuggestText small {
+  color: var(--nav-muted);
+  font-size: 12px;
+}
+
+.navSuggestPrice {
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.navSuggestEmpty {
+  padding: 14px 12px;
+  color: var(--nav-muted);
+  font-size: 14px;
+}
+
+.navSuggestAll {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: 4px;
+  padding: 11px;
+  border: none;
+  border-top: 1px solid var(--nav-border);
+  border-radius: 0 0 12px 12px;
+  background: none;
+  color: var(--nav-blue);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.navSuggestAll:hover {
+  background: var(--nav-hover);
+}
+
+.navSearchRow {
+  display: none;
+}
+
+/* ---------- icons ---------- */
+
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.navIcon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--nav-text);
+  font-size: 21px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.navIcon:hover {
+  background: var(--nav-hover);
+  transform: translateY(-2px);
+}
+
+.navHeart:hover {
+  color: var(--nav-red);
+}
+
+.navTheme:hover {
+  color: #ffd166;
+}
+
+.navThemeIcon {
+  display: flex;
+  animation: navSpin 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes navSpin {
+  from { transform: rotate(-120deg) scale(0.4); opacity: 0; }
+  to { transform: rotate(0) scale(1); opacity: 1; }
+}
+
+/* tooltip */
+.navIcon[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #fff;
+  color: #111;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  z-index: 10;
+}
+
+.navIcon[data-tip]:hover::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.navBadge {
+  position: absolute;
+  top: 3px;
+  right: 1px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border: 2px solid #0b0d17;
+  border-radius: 10px;
+  background: var(--nav-gradient);
+  box-shadow: 0 0 12px rgba(255, 77, 77, 0.6);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 15px;
   text-align: center;
-  background-color: dodgerblue;
-  color: white;
+}
+
+.navBadge.bump {
+  animation: navBump 0.45s ease;
+}
+
+@keyframes navBump {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.45); }
+  70% { transform: scale(0.9); }
+}
+
+.navSearchToggle,
+.navBurger,
+.navMenuExtra {
+  display: none;
+}
+
+/* ---------- account ---------- */
+
+.navAccount {
+  position: relative;
+  margin-left: 6px;
+}
+
+.navAvatarBtn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px 3px 3px;
+  border: 1px solid var(--nav-border);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--nav-dim);
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.navAvatarBtn:hover {
+  border-color: rgba(139, 92, 246, 0.6);
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.45);
+}
+
+.navAvatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--nav-gradient);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.navAvatar.large {
+  width: 44px;
+  height: 44px;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+.navChevron {
+  font-size: 16px;
+  transition: transform 0.25s ease;
+}
+
+.navChevron.up {
+  transform: rotate(180deg);
+}
+
+.navDropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 260px;
+  padding: 8px;
+  border: 1px solid var(--nav-border);
+  border-radius: 16px;
+  background: var(--nav-surface);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  animation: navDrop 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transform-origin: top right;
+}
+
+@keyframes navDrop {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.navDropdownHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 14px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--nav-border);
+}
+
+.navDropdownHead div {
+  min-width: 0;
+}
+
+.navDropdownName {
+  font-weight: 600;
+  color: var(--nav-text);
+}
+
+.navDropdownEmail {
+  color: var(--nav-muted);
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.navDropdownItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  color: var(--nav-text);
+  font-size: 14px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.navDropdownItem svg {
+  font-size: 17px;
+  color: var(--nav-muted);
+}
+
+.navDropdownItem small {
+  margin-left: auto;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: var(--nav-surface-2);
+  font-size: 12px;
+}
+
+.navDropdownItem:hover {
+  background: var(--nav-hover);
+}
+
+.navDropdownItem.danger,
+.navDropdownItem.danger svg {
+  color: #ff7b7b;
+}
+
+.navDropdownItem.danger:hover {
+  background: rgba(255, 77, 77, 0.12);
+}
+
+/* ================= responsive ================= */
+
+@media screen and (max-width: 1240px) {
+  .navInner {
+    gap: 14px;
+    padding: 0 20px;
+  }
+
+  .navLink {
+    padding: 10px 11px;
+  }
+}
+
+/* search box → icon + row under the header */
+@media screen and (max-width: 1140px) {
+  .navSearchWrap {
+    display: none;
+  }
+
+  .navSearchToggle {
+    display: flex;
+  }
+
+  .navActions {
+    margin-left: auto;
+  }
+
+  .navSearchRow {
+    display: block;
+    padding: 0 20px 14px;
+    animation: navDrop 0.2s ease both;
+  }
+
+  .navSearchRow .navSearch,
+  .navSearchRow .navSearch:focus-within {
+    max-width: none;
+  }
+}
+
+@media screen and (max-width: 960px) {
+  .navInner {
+    padding: 0 16px;
+  }
+
+  .navSearchRow {
+    padding: 0 16px 14px;
+  }
+
+  .navBurger {
+    display: flex;
+  }
+
+  .navLinks {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 12px 16px 18px;
+    background: var(--nav-surface);
+    border-bottom: 1px solid var(--nav-border);
+    box-shadow: 0 24px 40px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+  }
+
+  .navLinks.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .navLink {
+    padding: 14px 12px;
+    font-size: 16px;
+  }
+
+  .navLink::after {
+    left: 12px;
+    bottom: 8px;
+    transform: none;
+  }
+
+  .navIcon[data-tip]::after {
+    display: none;
+  }
+
+  .promoDots {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 520px) {
+  .navInner {
+    height: 66px;
+    gap: 6px;
+  }
+
+  .navLogo {
+    width: 104px;
+    height: 36px;
+  }
+
+  .navLogo img {
+    width: 198px;
+    left: calc(50% + 2px);
+  }
+
+  .navActions {
+    gap: 0;
+  }
+
+  .navIcon {
+    width: 38px;
+    height: 38px;
+    font-size: 19px;
+  }
+
+  .navHideSmall,
+  .navChevron,
+  .navSearchKey {
+    display: none;
+  }
+
+  .navMenuExtra {
+    display: list-item;
+  }
+
+  .navAvatarBtn {
+    padding: 2px;
+    margin-left: 2px;
+  }
+
+  .navAvatar {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+
+  .promoStrip {
+    padding: 0 36px 0 12px;
+    font-size: 12.5px;
+    justify-content: flex-start;
+  }
+
+  .promoIcon {
+    display: none;
+  }
+
+  .promoCta {
+    padding: 2px 8px;
+  }
+}
+
+/* small phones (iPhone SE / 320px): shrink the header so every icon fits */
+@media screen and (max-width: 360px) {
+  .navInner {
+    padding: 0 10px;
+    gap: 4px;
+  }
+
+  .navLogo {
+    width: 88px;
+    height: 32px;
+  }
+
+  .navLogo img {
+    width: 168px;
+  }
+
+  .navIcon {
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+  }
+
+  .navAvatar {
+    width: 30px;
+    height: 30px;
+  }
+
+  .navSearchRow {
+    padding: 0 10px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promoStrip,
+  .promoStrip *,
+  .navbar,
+  .navbar *,
+  .navbar::before,
+  .navbar::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

@@ -1,121 +1,55 @@
 import React from "react";
-import Slider from "react-slick";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
 import { Link } from "react-router-dom";
+import { FiArrowUpRight } from "react-icons/fi";
 import "./HomeCategory.css";
 
-import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
-import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
+import productsData from "../../../Data/Products/products";
+import { brandNames, shopBrandUrl } from "../../../Data/Products/brands";
+import SectionHead from "../SectionHead";
 
-import image1 from "../../../Assets/HomeCategory/Apple.jpg";
-import image2 from "../../../Assets/HomeCategory/Oneplus.jpg";
-import image3 from "../../../Assets/HomeCategory/Oppo.jpg";
-import image4 from "../../../Assets/HomeCategory/Vivo.jpg";
-import image5 from '../../../Assets/HomeCategory/Realme.jpg';
-import image6 from '../../../Assets/HomeCategory/Samsung.jpg';
-import image7 from '../../../Assets/HomeCategory/Xiaomi.jpg';
-
-const PreviousBtn = (props) => {
-  console.log(props);
-  const { className, onClick } = props;
-  return (
-    <div className={className} onClick={onClick}>
-      <ArrowBackIosIcon style={{ color: "black", fontSize: "30px" }} />
-    </div>
-  );
-};
-
-const NextBtn = (props) => {
-  const { className, onClick } = props;
-  return (
-    <div className={className} onClick={onClick}>
-      <ArrowForwardIosIcon style={{ color: "black", fontSize: "30px" }} />
-    </div>
-  );
-};
+// one tile per brand: model count, starting price and its newest phone as the picture
+const brands = Object.keys(brandNames)
+  .map((brand) => {
+    const phones = productsData.filter((p) => p.brand === brand);
+    if (!phones.length) return null;
+    const newest = [...phones].sort((a, b) => b.releasedYear - a.releasedYear || b.price - a.price)[0];
+    return {
+      brand,
+      name: brandNames[brand],
+      count: phones.length,
+      from: Math.min(...phones.map((p) => p.price)),
+      image: newest.image,
+    };
+  })
+  .filter(Boolean);
 
 function HomeCategory() {
-  var settings = {
-    infinite: false,
-    speed: 500,
-    slidesToShow: 4,
-    slidesToScroll: 4,
-    initialSlide: 0,
-    responsive: [
-      {
-        breakpoint: 1024,
-        settings: {
-          slidesToShow: 3,
-          slidesToScroll: 3,
-          infinite: true,
-          dots: true,
-        },
-      },
-      {
-        breakpoint: 600,
-        settings: {
-          slidesToShow: 2,
-          slidesToScroll: 2,
-          initialSlide: 2,
-        },
-      },
-      {
-        breakpoint: 480,
-        settings: {
-          slidesToShow: 1,
-          slidesToScroll: 1,
-        },
-      },
-    ],
-  };
   return (
-    <>
-      <div className="slider">
-        <h2 className="cat1">Brands</h2>
-        <Slider
-          prevArrow={<PreviousBtn />}
-          nextArrow={<NextBtn />}
-          {...settings}
-        >
-          <div>
-            <Link to='/Shop1'>
-              <img src={image1} alt="" className="cat" />
-            </Link>
-          </div>
-          <div>
-            <Link to='/Shop4'>
-              <img src={image2} alt="" className="cat" />
-            </Link>
-          </div>
-          <div>
-            <Link to='/Shop6'>
-              <img src={image3} alt="" className="cat" />
-            </Link>
-          </div>
-          <div>
-            <Link to='/Shop3'>
-              <img src={image4} alt="" className="cat" />
-            </Link>
-          </div>
-          <div>
-            <Link to='/Shop7'>
-              <img src={image5} alt="" className="cat" />
-            </Link>
-          </div>
-          <div>
-            <Link to='/Shop2'>
-              <img src={image6} alt="" className="cat" />
-            </Link>
-          </div>
-          <div>
-            <Link to='/Shop5'>
-              <img src={image7} alt="" className="cat" />
-            </Link>
-          </div>
-        </Slider>
+    <section className="homeSection">
+      <SectionHead
+        eyebrow="Shop by brand"
+        title="Top Brands"
+        subtitle="Every major brand, from flagship to budget."
+        linkTo="/Categories"
+        linkLabel="All brands"
+      />
+      <div className="brandGrid">
+        {brands.map((b) => (
+          <Link to={shopBrandUrl(b.brand)} className="brandTile" key={b.brand}>
+            <div className="brandTileMedia">
+              <img src={b.image} alt={b.name} loading="lazy" />
+            </div>
+            <div className="brandTileBody">
+              <h3>{b.name}</h3>
+              <p>
+                {b.count} {b.count === 1 ? "model" : "models"} · from ₹{b.from.toLocaleString("en-IN")}
+              </p>
+            </div>
+            <FiArrowUpRight className="brandTileArrow" />
+          </Link>
+        ))}
       </div>
-    </>
+    </section>
   );
 }
 
