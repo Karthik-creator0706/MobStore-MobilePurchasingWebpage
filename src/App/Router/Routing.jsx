@@ -1,11 +1,8 @@
 import React from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { useSelector } from 'react-redux';
 
 import Header from '../../Component/Header/Navbar'
 import Footer from '../../Component/Footer/Footer'
-import RequireAuth from './RequireAuth';
-import RequireAdmin from './RequireAdmin';
 
 import Home from '../../Pages/Home';
 import Shop from '../../Pages/Shop';
@@ -13,7 +10,6 @@ import Categories from '../../Pages/Categories';
 import About from '../../Pages/About';
 import Contact from '../../Pages/Contact'
 import Search from '../../Pages/Search';
-import Login from '../../Pages/Login';
 import Cart from '../../Pages/Cart';
 import WhishList from '../../Pages/Whishlist';
 import Product from '../../Pages/Product';
@@ -23,9 +19,6 @@ import MyOrders from '../../Pages/MyOrders';
 import AdminOrders from '../../Pages/AdminOrders';
 import Compare from '../../Pages/Compare';
 import CompareTray from '../../Component/Compare/CompareTray';
-
-import ResetPage from '../../Component/Login/ResetPage/RestPage'
-import LoginPage from '../../Component/Login/Loginpage/LoginPage'
 
 import { shopBrandUrl } from '../../Data/Products/brands';
 
@@ -42,50 +35,39 @@ const legacyShopPages = {
 
 
 function Routing() {
-  const currentUser = useSelector(state => state.auth.currentUser)
   return (
     <div>
       <BrowserRouter>
-        {/* header/footer only after login */}
-        {currentUser && <Header />}
+        <Header />
         <Routes>
-          {/* public */}
-          <Route path="/Login" element={<Login />}/>
-          <Route path="/LoginPage" element={<LoginPage />}/>
-          <Route path="/ResetPage" element={<ResetPage />}/>
+          <Route path="/" element={<Home />}/>
+          <Route path="/Shop" element={<Shop />}/>
+          <Route path="/Categories" element={<Categories />}/>
+          <Route path="/About" element={<About />}/>
+          <Route path="/Contact" element={<Contact />}/>
+          <Route path="/Search" element={<Search />}/>
+          <Route path="/Cart" element={<Cart />}/>
+          <Route path="/WhishList" element={<WhishList />}/>
+          <Route path="/Wishlist" element={<Navigate to="/WhishList" replace />}/>
+          <Route path="/Product/:id/:slug?" element={<Product />}/>
+          <Route path="/Orders" element={<MyOrders />}/>
+          <Route path="/Compare" element={<Compare />}/>
           <Route path="/Privacy" element={<Privacy />}/>
           <Route path="/terms" element={<Navigate to="/Privacy" replace />}/>
 
-          {/* login required */}
-          <Route element={<RequireAuth />}>
-            <Route path="/" element={<Home />}/>
-            <Route path="/Shop" element={<Shop />}/>
-            <Route path="/Categories" element={<Categories />}/>
-            <Route path="/About" element={<About />}/>
-            <Route path="/Contact" element={<Contact />}/>
-            <Route path="/Search" element={<Search />}/>
-            <Route path="/Cart" element={<Cart />}/>
-            <Route path="/WhishList" element={<WhishList />}/>
-            <Route path="/Wishlist" element={<Navigate to="/WhishList" replace />}/>
-            <Route path="/Product/:id/:slug?" element={<Product />}/>
-            <Route path="/Orders" element={<MyOrders />}/>
-            <Route path="/Compare" element={<Compare />}/>
+          {/* store admin: no password, linked from the footer */}
+          <Route path="/Admin/Messages" element={<AdminMessages />}/>
+          <Route path="/Admin/Orders" element={<AdminOrders />}/>
 
-            {/* admin only */}
-            <Route element={<RequireAdmin />}>
-              <Route path="/Admin/Messages" element={<AdminMessages />}/>
-              <Route path="/Admin/Orders" element={<AdminOrders />}/>
-            </Route>
+          {Object.entries(legacyShopPages).map(([page, brands]) => (
+            <Route key={page} path={`/${page}`} element={<Navigate to={shopBrandUrl(...brands)} replace />}/>
+          ))}
 
-            {Object.entries(legacyShopPages).map(([page, brands]) => (
-              <Route key={page} path={`/${page}`} element={<Navigate to={shopBrandUrl(...brands)} replace />}/>
-            ))}
-          </Route>
-
+          {/* anything else, including the old /Login pages → home */}
           <Route path="*" element={<Navigate to="/" replace />}/>
         </Routes>
-        {currentUser && <Footer />}
-        {currentUser && <CompareTray />}
+        <Footer />
+        <CompareTray />
       </BrowserRouter>
 
     </div>

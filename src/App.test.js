@@ -4,22 +4,19 @@ import App from './App';
 import store from './App/store';
 import { request, postJson, patchJson } from './App/api';
 
-test('shows the login page with demo buttons when logged out', () => {
+test('opens straight on the store, with no login page', () => {
   render(
     <Provider store={store}>
       <App />
     </Provider>
   );
-  expect(screen.getByText(/welcome back/i)).toBeInTheDocument();
-  expect(screen.getByRole('button', { name: /customer/i })).toBeInTheDocument();
-  expect(screen.getByRole('button', { name: /admin/i })).toBeInTheDocument();
+  expect(screen.getByText(/the latest phones/i)).toBeInTheDocument();
+  expect(screen.queryByText(/welcome back/i)).not.toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /store admin/i })).toBeInTheDocument();
 });
 
-test('in-browser database: demo accounts, filtering, sorting and updates', async () => {
+test('in-browser database: filtering, sorting and updates', async () => {
   localStorage.clear();
-
-  const [admin] = await request('/users?email=admin%40mobstore.com');
-  expect(admin.role).toBe('admin');
 
   await postJson('/orders', { customer: { email: 'a@x.com' }, status: 'placed', createdAt: '2026-01-01' });
   const later = await postJson('/orders', { customer: { email: 'a@x.com' }, status: 'placed', createdAt: '2026-02-01' });

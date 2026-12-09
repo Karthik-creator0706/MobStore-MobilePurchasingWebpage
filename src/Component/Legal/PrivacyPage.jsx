@@ -14,7 +14,7 @@ const sections = [
       {
         heading: "What we collect",
         items: [
-          "Account details: your name, email address and password when you register. Passwords are stored as a hash, never as plain text.",
+          "Orders you place: the phones, totals and your delivery address. There are no accounts or passwords.",
           "Messages you send us through the Contact page: name, email, optional phone number, topic and message.",
           "Newsletter sign-ups: your email address and the date you joined.",
         ],
@@ -22,8 +22,8 @@ const sections = [
       {
         heading: "Where it's stored",
         items: [
-          "This is a demo store: everything — accounts, orders, messages and sign-ups — is saved only in your own browser. Nothing is sent to a server.",
-          "Your login session, cart, wishlist, recently viewed phones and delivery address are saved separately for each account.",
+          "This is a demo store: everything — orders, messages and sign-ups — is saved only in your own browser. Nothing is sent to a server.",
+          "Your cart, wishlist, compare list, recently viewed phones and delivery address.",
           "Your light / dark mode choice.",
           "You can remove all of this by clearing this site's data in your browser settings.",
         ],
@@ -31,7 +31,7 @@ const sections = [
       {
         heading: "How we use it",
         items: [
-          "To let you log in and keep your cart and wishlist between visits.",
+          "To keep your cart, wishlist and orders between visits.",
           "To reply to your messages and deliver your orders.",
           "To send the newsletter, only if you signed up for it.",
           "We don't sell your personal data to anyone.",
@@ -70,11 +70,8 @@ const sections = [
         items: ["We accept UPI, debit and credit cards (Visa, Mastercard, RuPay) and net banking."],
       },
       {
-        heading: "Your account",
-        items: [
-          "Keep your password private. You're responsible for activity on your account.",
-          "Each account can hold up to 10 of the same phone in the cart.",
-        ],
+        heading: "Your cart",
+        items: ["You can add up to 10 of the same phone to your cart."],
       },
     ],
   },

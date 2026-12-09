@@ -17,14 +17,9 @@ It runs **entirely in the browser**, with no backend to set up. Data is saved in
 
 ## 🔑 Try it
 
-Use the one-click **Customer** or **Admin** buttons on the login page, or log in manually:
+No sign-up or login: the store opens straight on the home page.
 
-| Role     | Email                | Password   |
-| -------- | -------------------- | ---------- |
-| Customer | `demo@mobstore.com`  | `demo123`  |
-| Admin    | `admin@mobstore.com` | `admin123` |
-
-**Suggested tour:** log in as the customer, filter the shop, compare two phones, and place an order. Then log out, log in as the admin, and mark that order as shipped. Log back in as the customer to see the tracking update.
+**Suggested tour:** filter the shop, compare two phones, and place an order. Then open **Store Admin** (link in the footer) and mark that order as shipped. Go to **My orders** (the box icon in the header) to see the tracking update.
 
 ---
 
@@ -45,13 +40,10 @@ Use the one-click **Customer** or **Admin** buttons on the login page, or log in
 - **Order tracking:** Placed → Shipped → Delivered, with dates for each step. Customers can cancel before shipping or buy a past order again.
 - Wishlist, with "move all to cart".
 
-### Accounts
-- Register and log in with validation, a password strength meter, a Caps Lock warning and "remember me".
-- Passwords are stored as SHA-256 hashes (Web Crypto API), never as plain text.
-- Protected routes redirect to login and return you to the page you wanted afterwards.
-- Cart, wishlist and compare list are saved **separately for each account**.
+### No login needed
+- Anyone can shop straight away. The cart, wishlist, compare list, delivery address and orders are saved in the visitor's own browser.
 
-### Admin dashboard
+### Admin dashboard (footer → Store Admin)
 - **Orders:** stats (total orders, to ship, revenue), filter by status, search, and change an order's status.
 - **Customer messages:** an inbox for the Contact form, with new/read/replied status, topic filter, search, a pre-filled email reply and delete.
 
@@ -101,9 +93,9 @@ npm run build      # production build in /build
 src/
 ├── App/
 │   ├── api.js              # in-browser database (GET/POST/PATCH/DELETE, filtering, sorting)
-│   ├── store.js            # Redux store + per-account saving to localStorage
-│   └── Router/             # routes, RequireAuth, RequireAdmin
-├── Features/               # Redux slices: auth, cart, wishlist, compare; orders API
+│   ├── store.js            # Redux store + saving to localStorage
+│   └── Router/             # routes
+├── Features/               # Redux slices: cart, wishlist, compare; orders API
 ├── Component/              # pages and UI (Shop, ProductDetail, Cart, Compare, Orders, Admin, …)
 ├── Pages/                  # route-level wrappers
 ├── Data/Products/          # product catalogue, specs, brands
@@ -122,7 +114,7 @@ patchJson(`/orders/${id}`, { status: "shipped" });
 
 To move to a real backend later, you only need to change this one file, because every component already uses these REST-style calls.
 
-> **Note:** this is a portfolio demo. Each visitor's data lives only in their own browser, and admin checks happen in the browser. A production store would do authentication and authorization on a server.
+> **Note:** this is a portfolio demo. Each visitor's data lives only in their own browser, and the admin pages have no password. A production store would add logins and keep admin pages behind them on a server.
 
 ---
 

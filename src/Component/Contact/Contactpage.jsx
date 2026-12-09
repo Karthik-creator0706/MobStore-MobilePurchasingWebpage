@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { useSelector } from "react-redux";
 import {
   FiPhone, FiMail, FiMapPin, FiClock, FiSend, FiCheckCircle, FiAlertCircle, FiNavigation, FiChevronDown,
 } from "react-icons/fi";
@@ -63,14 +62,13 @@ const isEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 const isPhone = (value) => !value.trim() || /^[+\d][\d\s-]{7,15}$/.test(value.trim());
 
 function ContactPage() {
-  const user = useSelector((state) => state.auth.currentUser);
   const { hash } = useLocation();
 
   // links like /Contact#stores (footer "Find a Store") jump to that section
   useEffect(() => {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [hash]);
-  const blank = { name: user?.username || "", email: user?.email || "", phone: "", topic: topics[0], message: "" };
+  const blank = { name: "", email: "", phone: "", topic: topics[0], message: "" };
   const [form, setForm] = useState(blank);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle"); // idle | sending | sent | failed
@@ -104,7 +102,6 @@ function ContactPage() {
         phone: form.phone.trim(),
         topic: form.topic,
         message: form.message.trim(),
-        userId: user?.id ?? null,
         status: "new",
         createdAt: new Date().toISOString(),
       });

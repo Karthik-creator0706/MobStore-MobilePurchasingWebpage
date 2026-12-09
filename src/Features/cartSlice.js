@@ -84,26 +84,24 @@ const cartSlice = createSlice({
     }
 })
 
-// ---------- saving the cart per account in this browser ----------
+// ---------- saving the cart in this browser ----------
 // Only ids and quantities are stored: image paths change between builds, so
 // the rest is filled in again from the product data when the cart is restored.
 
-const keyFor = (email) => `mobstore_cart_${email}`;
+const CART_KEY = "mobstore_cart";
 
-export const readCart = (email) => {
-    if (!email) return [];
+export const readCart = () => {
     try {
-        const items = JSON.parse(localStorage.getItem(keyFor(email)));
+        const items = JSON.parse(localStorage.getItem(CART_KEY));
         return Array.isArray(items) ? items : [];
     } catch {
         return [];
     }
 }
 
-export const persistCart = (email, cart) => {
-    if (!email) return;
+export const persistCart = (cart) => {
     try {
-        localStorage.setItem(keyFor(email), JSON.stringify(cart.products.map(({ id, quantity }) => ({ id, quantity }))));
+        localStorage.setItem(CART_KEY, JSON.stringify(cart.products.map(({ id, quantity }) => ({ id, quantity }))));
     } catch {
         // storage unavailable — the cart still works until the page is closed
     }

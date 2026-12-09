@@ -1,15 +1,14 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { FiPackage, FiRefreshCw, FiAlertCircle, FiArrowRight, FiMapPin, FiRotateCcw } from "react-icons/fi";
 
 import productsData from "../../Data/Products/products";
 import { addToCart } from "../../Features/cartSlice";
-import { fetchMyOrders, setOrderStatus, canCancel } from "../../Features/orders";
+import { fetchAllOrders, setOrderStatus, canCancel } from "../../Features/orders";
 import { StatusBadge, OrderProgress, OrderItems, rupees, orderDate } from "./OrderParts";
 
 function MyOrdersPage() {
-  const user = useSelector((state) => state.auth.currentUser);
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [orders, setOrders] = useState([]);
@@ -21,13 +20,13 @@ function MyOrdersPage() {
     setLoading(true);
     setError("");
     try {
-      setOrders(await fetchMyOrders(user));
+      setOrders(await fetchAllOrders());
     } catch (err) {
       setError(err.message);
     } finally {
       setLoading(false);
     }
-  }, [user]);
+  }, []);
 
   useEffect(() => { load(); }, [load]);
 

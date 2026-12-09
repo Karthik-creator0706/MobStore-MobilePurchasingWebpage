@@ -1,25 +1,23 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 // Phones picked for side-by-side comparison (product ids, max 3).
-// Saved per account in this browser, like the cart and wishlist.
+// Saved in this browser, like the cart and wishlist.
 export const MAX_COMPARE = 3;
 
-const keyFor = (email) => `mobstore_compare_${email}`;
+const COMPARE_KEY = "mobstore_compare";
 
-export const readCompare = (email) => {
-    if (!email) return [];
+export const readCompare = () => {
     try {
-        const ids = JSON.parse(localStorage.getItem(keyFor(email)));
+        const ids = JSON.parse(localStorage.getItem(COMPARE_KEY));
         return Array.isArray(ids) ? ids.slice(0, MAX_COMPARE) : [];
     } catch {
         return [];
     }
 }
 
-export const persistCompare = (email, ids) => {
-    if (!email) return;
+export const persistCompare = (ids) => {
     try {
-        localStorage.setItem(keyFor(email), JSON.stringify(ids));
+        localStorage.setItem(COMPARE_KEY, JSON.stringify(ids));
     } catch {
         // storage unavailable — the list still works until the page is closed
     }

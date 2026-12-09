@@ -1,23 +1,21 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 // The wishlist keeps product ids only; product details come from Data/Products/products.js.
-// It is saved per account in this browser, so each user gets their own list back after logging in.
-const keyFor = (email) => `mobstore_wishlist_${email}`;
+// It is saved in this browser, so the list is still there on the next visit.
+const WISHLIST_KEY = "mobstore_wishlist";
 
-export const readWishlist = (email) => {
-    if (!email) return [];
+export const readWishlist = () => {
     try {
-        const ids = JSON.parse(localStorage.getItem(keyFor(email)));
+        const ids = JSON.parse(localStorage.getItem(WISHLIST_KEY));
         return Array.isArray(ids) ? ids : [];
     } catch {
         return [];
     }
 }
 
-export const persistWishlist = (email, ids) => {
-    if (!email) return;
+export const persistWishlist = (ids) => {
     try {
-        localStorage.setItem(keyFor(email), JSON.stringify(ids));
+        localStorage.setItem(WISHLIST_KEY, JSON.stringify(ids));
     } catch {
         // storage unavailable — the list still works until the page is closed
     }

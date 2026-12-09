@@ -20,20 +20,20 @@ import "./ProductDetail.css";
 const rupees = (n) => `₹${n.toLocaleString("en-IN")}`;
 const newestYear = Number(YEARS[0]);
 
-// ---------- recently viewed, saved per account in this browser ----------
-const recentKey = (email) => `mobstore_recent_${email || "guest"}`;
-const readRecent = (email) => {
+// ---------- recently viewed, saved in this browser ----------
+const RECENT_KEY = "mobstore_recent";
+const readRecent = () => {
   try {
-    const ids = JSON.parse(localStorage.getItem(recentKey(email)));
+    const ids = JSON.parse(localStorage.getItem(RECENT_KEY));
     return Array.isArray(ids) ? ids : [];
   } catch {
     return [];
   }
 };
-const rememberViewed = (email, id) => {
-  const ids = [id, ...readRecent(email).filter((x) => x !== id)].slice(0, 12);
+const rememberViewed = (id) => {
+  const ids = [id, ...readRecent().filter((x) => x !== id)].slice(0, 12);
   try {
-    localStorage.setItem(recentKey(email), JSON.stringify(ids));
+    localStorage.setItem(RECENT_KEY, JSON.stringify(ids));
   } catch {
     // storage unavailable — nothing to remember
   }
@@ -81,7 +81,6 @@ function ProductDetail() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const dispatch = useDispatch();
-  const email = useSelector((state) => state.auth.currentUser?.email);
   const inCart = useSelector((state) => state.cart.products.find((i) => i.id === product?.id)?.quantity || 0);
   const saved = useSelector((state) => state.wishlist.ids.includes(product?.id));
   const comparing = useSelector((state) => state.compare.ids.includes(product?.id));
@@ -101,11 +100,11 @@ function ProductDetail() {
     window.scrollTo({ top: 0 });
     setQuantity(1);
     if (!product) return;
-    setRecentIds(rememberViewed(email, product.id));
+    setRecentIds(rememberViewed(product.id));
     const previousTitle = document.title;
     document.title = `${product.brand} ${product.series} | Mob Store`;
     return () => { document.title = previousTitle; };
-  }, [product, email]);
+  }, [product]);
 
   const related = useMemo(() => {
     if (!product) return { brand: [], price: [], recent: [] };

@@ -184,7 +184,6 @@ function MessagesPage() {
                   <p className="msgContact">
                     <a href={`mailto:${m.email}`}><FiMail /> {m.email}</a>
                     {m.phone && <a href={`tel:${m.phone.replace(/[^\d+]/g, "")}`}><FiPhone /> {m.phone}</a>}
-                    {m.userId != null && <span>Customer account</span>}
                   </p>
                   <p className="msgText">{m.message}</p>
 

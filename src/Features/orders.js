@@ -16,11 +16,9 @@ export const canCancel = (order) => order.status === "placed";
 
 const newOrderNumber = () => `MOB${Date.now().toString(36).toUpperCase().slice(-6)}`;
 
-export const createOrder = ({ cart, user, address, delivery }) =>
+export const createOrder = ({ cart, address, delivery }) =>
     postJson("/orders", {
         number: newOrderNumber(),
-        userId: user?.id ?? null,
-        customer: { name: user?.username || "", email: user?.email || "" },
         items: cart.products.map(({ id, brand, series, price, quantity }) => ({ id, brand, series, price, quantity })),
         itemCount: cart.totalQuantity,
         subtotal: cart.totalPrice,
@@ -31,9 +29,7 @@ export const createOrder = ({ cart, user, address, delivery }) =>
         createdAt: new Date().toISOString(),
     });
 
-export const fetchMyOrders = (user) =>
-    request(`/orders?customer.email=${encodeURIComponent(user.email)}&_sort=createdAt&_order=desc`);
-
+// there are no accounts: "my orders" are the orders placed in this browser
 export const fetchAllOrders = () => request("/orders?_sort=createdAt&_order=desc");
 
 export const setOrderStatus = (id, status) =>

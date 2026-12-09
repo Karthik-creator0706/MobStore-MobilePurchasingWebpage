@@ -3,11 +3,10 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import './Navbar.css';
 import Logo1 from "../../Assets/Logo/Logo_1.jpg";
 import {
-  FiSearch, FiHeart, FiShoppingCart, FiUser, FiLogOut, FiMenu, FiX, FiChevronDown,
-  FiShoppingBag, FiSun, FiMoon, FiSmartphone, FiZap, FiGrid, FiArrowRight, FiInbox, FiPackage, FiClipboard
+  FiSearch, FiHeart, FiShoppingCart, FiMenu, FiX,
+  FiSun, FiMoon, FiSmartphone, FiZap, FiGrid, FiArrowRight, FiPackage
 } from "react-icons/fi";
-import { useSelector, useDispatch } from 'react-redux';
-import { logout } from '../../Features/authSlice';
+import { useSelector } from 'react-redux';
 import { applyTheme } from '../../theme';
 import HeaderSearch from './HeaderSearch';
 
@@ -67,16 +66,12 @@ function PromoStrip() {
 function Header() {
   const cartCount = useSelector(state => state.cart.totalQuantity)
   const wishCount = useSelector(state => state.wishlist.ids.length)
-  const currentUser = useSelector(state => state.auth.currentUser)
-  const dispatch = useDispatch()
   const location = useLocation()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
-  const [accountOpen, setAccountOpen] = useState(false)
   const [bump, setBump] = useState(false)
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'light')
-  const accountRef = useRef(null)
   const lastCount = useRef(cartCount)
 
   // compact header once the page is scrolled
@@ -90,22 +85,8 @@ function Header() {
   // close menus when the page changes
   useEffect(() => {
     setMenuOpen(false)
-    setAccountOpen(false)
     setSearchOpen(false)
   }, [location.pathname])
-
-  // close the account dropdown on outside click / Escape
-  useEffect(() => {
-    if (!accountOpen) return
-    const onClick = (e) => accountRef.current && !accountRef.current.contains(e.target) && setAccountOpen(false)
-    const onKey = (e) => e.key === 'Escape' && setAccountOpen(false)
-    document.addEventListener('mousedown', onClick)
-    document.addEventListener('keydown', onKey)
-    return () => {
-      document.removeEventListener('mousedown', onClick)
-      document.removeEventListener('keydown', onKey)
-    }
-  }, [accountOpen])
 
   // bounce the cart badge when something is added
   useEffect(() => {
@@ -128,8 +109,6 @@ function Header() {
   const isActive = (to) =>
     to === "/" ? location.pathname === "/" : location.pathname.toLowerCase().startsWith(to.toLowerCase())
 
-  const initial = currentUser?.username?.charAt(0).toUpperCase()
-
   return (
     <>
       <PromoStrip />
@@ -147,9 +126,12 @@ function Header() {
                 </NavLink>
               </li>
             ))}
-            {/* phone only: wishlist moves into the menu */}
+            {/* phone only: wishlist and orders move into the menu */}
             <li className='navMenuExtra'>
               <NavLink to="/WhishList" className={() => isActive('/WhishList') ? 'navLink active' : 'navLink'}>Wishlist {wishCount > 0 && `(${wishCount})`}</NavLink>
+            </li>
+            <li className='navMenuExtra'>
+              <NavLink to="/Orders" className={() => isActive('/Orders') ? 'navLink active' : 'navLink'}>My orders</NavLink>
             </li>
           </ul>
 
@@ -173,43 +155,9 @@ function Header() {
               {cartCount > 0 && <span className={`navBadge ${bump ? 'bump' : ''}`}>{cartCount > 99 ? '99+' : cartCount}</span>}
             </Link>
 
-            <div className='navAccount' ref={accountRef}>
-              <button
-                className='navAvatarBtn'
-                onClick={() => setAccountOpen(!accountOpen)}
-                aria-expanded={accountOpen}
-                aria-label="Account menu"
-              >
-                <span className='navAvatar'>{initial || <FiUser />}</span>
-                <FiChevronDown className={`navChevron ${accountOpen ? 'up' : ''}`} />
-              </button>
-
-              {accountOpen && (
-                <div className='navDropdown'>
-                  <div className='navDropdownHead'>
-                    <span className='navAvatar large'>{initial || <FiUser />}</span>
-                    <div>
-                      <p className='navDropdownName'>{currentUser?.username}</p>
-                      <p className='navDropdownEmail'>{currentUser?.email}</p>
-                    </div>
-                  </div>
-                  <Link to="/Login" className='navDropdownItem'><FiUser /> My account</Link>
-                  <Link to="/Orders" className='navDropdownItem'><FiPackage /> My orders</Link>
-                  <Link to="/Cart" className='navDropdownItem'><FiShoppingBag /> My cart {cartCount > 0 && <small>{cartCount}</small>}</Link>
-                  <Link to="/WhishList" className='navDropdownItem'><FiHeart /> Wishlist {wishCount > 0 && <small>{wishCount}</small>}</Link>
-                  {currentUser?.role === 'admin' && (
-                    <>
-                      <Link to="/Admin/Orders" className='navDropdownItem'><FiClipboard /> Manage orders</Link>
-                      <Link to="/Admin/Messages" className='navDropdownItem'><FiInbox /> Customer messages</Link>
-                    </>
-                  )}
-                  <button className='navDropdownItem' onClick={toggleTheme}>
-                    {theme === 'dark' ? <FiSun /> : <FiMoon />} {theme === 'dark' ? 'Light mode' : 'Dark mode'}
-                  </button>
-                  <button className='navDropdownItem danger' onClick={() => dispatch(logout())}><FiLogOut /> Log out</button>
-                </div>
-              )}
-            </div>
+            <Link to="/Orders" className='navIcon navHideSmall' data-tip="My orders" aria-label="My orders">
+              <FiPackage />
+            </Link>
 
             <button className='navIcon navBurger' onClick={() => setMenuOpen(!menuOpen)} aria-label="Menu" aria-expanded={menuOpen}>
               {menuOpen ? <FiX /> : <FiMenu />}

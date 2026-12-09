@@ -1,31 +1,12 @@
 // A small json-server–style database that lives in this browser's localStorage,
 // so the site works on any static host with no backend.
-// Supports the calls the app makes: GET /users?email=…, GET /orders?customer.email=…&_sort=createdAt&_order=desc,
+// Supports the calls the app makes: GET /orders?_sort=createdAt&_order=desc, GET /subscribers?email=…,
 // GET/POST /collection, PATCH/DELETE /collection/:id.
 // Each visitor has their own copy of the data.
 
 const DB_KEY = "mobstore_db";
 
-// demo accounts, shown on the login page (passwords are SHA-256 hashes of "demo123" and "admin123")
 const seed = () => ({
-    users: [
-        {
-            id: 1,
-            username: "Demo Customer",
-            email: "demo@mobstore.com",
-            password: "d3ad9315b7be5dd53b31a273b3b3aba5defe700808305aa16a3062b76658a791",
-            role: "customer",
-            createdAt: "2026-09-01T10:00:00.000Z",
-        },
-        {
-            id: 2,
-            username: "Demo Admin",
-            email: "admin@mobstore.com",
-            password: "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
-            role: "admin",
-            createdAt: "2026-09-01T10:00:00.000Z",
-        },
-    ],
     orders: [],
     messages: [],
     subscribers: [],

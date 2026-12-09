@@ -44,9 +44,10 @@ const columns = [
         links: [
             { label: "Customer Service", to: "/Contact" },
             { label: "Find a Store", to: "/Contact#stores" },
-            { label: "My Account", to: "/Login" },
+            { label: "My Orders", to: "/Orders" },
             { label: "My Cart", to: "/Cart" },
             { label: "Wishlist", to: "/WhishList" },
+            { label: "Store Admin", to: "/Admin/Orders" },
         ],
     },
 ];

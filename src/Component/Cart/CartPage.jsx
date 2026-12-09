@@ -25,18 +25,18 @@ const DELIVERY_FEE = 99;
 
 const suggestions = [...productsData].sort(sorters.newest).slice(0, 4);
 
-// delivery address, saved per account in this browser
-const addressKey = (email) => `mobstore_address_${email}`;
-const readAddress = (email) => {
+// delivery address, saved in this browser
+const ADDRESS_KEY = "mobstore_address";
+const readAddress = () => {
   try {
-    return localStorage.getItem(addressKey(email)) || "";
+    return localStorage.getItem(ADDRESS_KEY) || "";
   } catch {
     return "";
   }
 };
-const saveAddress = (email, value) => {
+const saveAddress = (value) => {
   try {
-    localStorage.setItem(addressKey(email), value);
+    localStorage.setItem(ADDRESS_KEY, value);
   } catch {
     // storage unavailable — the address still applies to this order
   }
@@ -90,18 +90,17 @@ function AddressBox({ address, onSave, highlight }) {
 function CartPage() {
   const dispatch = useDispatch();
   const cart = useSelector((state) => state.cart);
-  const user = useSelector((state) => state.auth.currentUser);
   const wishlistIds = useSelector((state) => state.wishlist.ids);
   const [handleAdd, toast, notify] = useAddToCart();
   const [order, setOrder] = useState(null);
-  const [address, setAddress] = useState(() => readAddress(user?.email));
+  const [address, setAddress] = useState(readAddress);
   const [addressMissing, setAddressMissing] = useState(false);
   const [placing, setPlacing] = useState(false);
   const [orderError, setOrderError] = useState("");
 
   const updateAddress = (value) => {
     setAddress(value);
-    saveAddress(user?.email, value);
+    saveAddress(value);
     setAddressMissing(false);
   };
 
@@ -124,7 +123,7 @@ function CartPage() {
     setPlacing(true);
     setOrderError("");
     try {
-      const saved = await createOrder({ cart, user, address, delivery });
+      const saved = await createOrder({ cart, address, delivery });
       setOrder(saved);
       dispatch(clearCart());
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -142,7 +141,7 @@ function CartPage() {
         <div className="cartDone">
           <span className="cartDoneIcon"><FiCheck /></span>
           <h1>Order placed!</h1>
-          <p>Thanks{user?.username ? `, ${user.username}` : ""}. Your order <strong>#{order.number}</strong> is confirmed.</p>
+          <p>Thanks! Your order <strong>#{order.number}</strong> is confirmed.</p>
           <dl>
             <div><dt>Items</dt><dd>{order.itemCount}</dd></div>
             <div><dt>Order total</dt><dd>{rupees(order.total)}</dd></div>
