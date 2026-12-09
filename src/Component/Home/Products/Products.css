@@ -30,7 +30,7 @@
 
 .topTabs button.active {
   background: var(--hp-gradient);
-  color: #fff;
+  color: var(--mb-on-brand);
   box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
 }
 

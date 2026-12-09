@@ -9,9 +9,9 @@
   align-items: center;
   gap: 40px;
   padding: 56px 60px;
-  border: 1px solid var(--hp-border);
+  border: 1px solid var(--mb-brand-line);
   border-radius: 20px;
-  background: var(--hp-soft);
+  background: var(--mb-brand-soft);
   overflow: hidden;
 }
 
@@ -38,7 +38,7 @@
   height: 8px;
   border-radius: 50%;
   background: var(--hp-gradient);
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18);
+  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.18);
 }
 
 .hero h1 {
@@ -50,7 +50,7 @@
 }
 
 .heroGradient {
-  color: var(--mb-brand);
+  color: var(--mb-brand-text);
 }
 
 .heroLead {
@@ -81,7 +81,7 @@
 
 .heroBtnPrimary {
   background: var(--hp-gradient);
-  color: #fff;
+  color: var(--mb-on-brand);
   box-shadow: 0 5px 12px rgba(15, 23, 42, 0.12);
 }
 
@@ -201,7 +201,7 @@
   height: 36px;
   border-radius: 12px;
   background: var(--hp-gradient);
-  color: #fff;
+  color: var(--mb-on-brand);
   font-size: 18px;
 }
 

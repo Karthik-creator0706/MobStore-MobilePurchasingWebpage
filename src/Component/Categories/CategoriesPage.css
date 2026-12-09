@@ -38,7 +38,7 @@
 }
 
 .catPage .catCrumbs a:hover {
-  color: var(--cg-purple);
+  color: var(--mb-brand-text);
 }
 
 .catHead h1 {
@@ -87,12 +87,12 @@
   align-items: center;
   gap: 6px;
   margin-left: auto;
-  color: var(--cg-purple);
+  color: var(--mb-brand-text);
   font-weight: 500;
 }
 
 .catPage .catJumpAll:hover {
-  color: var(--cg-purple);
+  color: var(--mb-brand-text);
   text-decoration: underline;
 }
 
@@ -170,7 +170,7 @@
 
 .catBrand:hover {
   transform: translateY(-4px);
-  border-color: rgba(37, 99, 235, 0.45);
+  border-color: rgba(249, 115, 22, 0.45);
   box-shadow: var(--cg-shadow);
 }
 
@@ -271,11 +271,11 @@
   gap: 10px;
 }
 
-.catBudget.tone0 { background: #0f172a; }
-.catBudget.tone1 { background: #1e3a8a; }
-.catBudget.tone2 { background: #1d4ed8; }
-.catBudget.tone3 { background: #2563eb; }
-.catBudget.tone4 { background: #3b82f6; }
+.catBudget.tone0 { background: #1e293b; }
+.catBudget.tone1 { background: #334155; }
+.catBudget.tone2 { background: #7c2d12; }
+.catBudget.tone3 { background: #9a3412; }
+.catBudget.tone4 { background: #c2410c; }
 
 .catBudgetCount {
   font-size: 13px;
@@ -318,7 +318,7 @@
 
 .catFeature:hover {
   transform: translateY(-4px);
-  border-color: rgba(37, 99, 235, 0.45);
+  border-color: rgba(249, 115, 22, 0.45);
   box-shadow: var(--cg-shadow);
 }
 
@@ -334,7 +334,7 @@
   height: 52px;
   border-radius: 12px;
   background: var(--cg-gradient);
-  color: #fff;
+  color: var(--mb-on-brand);
   font-size: 24px;
 }
 
@@ -356,7 +356,7 @@
 }
 
 .catFeature .catGo {
-  color: var(--cg-purple);
+  color: var(--mb-brand-text);
 }
 
 /* ---------- responsive ---------- */

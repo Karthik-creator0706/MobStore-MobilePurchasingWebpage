@@ -1,20 +1,18 @@
-/* Header: clean bar that follows the site theme, colours from the shared --mb-* tokens */
+/* Header: navy bar with orange highlights ("Deal Orange"), in both site themes.
+   Its menus and search suggestions are navy too, so bright orange reads well here. */
 .promoStrip,
 .navbar {
-  --nav-bg: rgba(255, 255, 255, 0.94);
-  --nav-surface: var(--mb-surface);
-  --nav-surface-2: var(--mb-soft);
-  --nav-text: var(--mb-ink);
-  --nav-dim: var(--mb-text);
-  --nav-muted: var(--mb-muted);
-  --nav-border: var(--mb-line);
-  --nav-hover: var(--mb-soft);
+  --nav-bg: var(--mb-navy);
+  --nav-surface: var(--mb-navy);
+  --nav-surface-2: rgba(255, 255, 255, 0.08);
+  --nav-text: #ffffff;
+  --nav-dim: #cbd5e1;
+  --nav-muted: #94a3b8;
+  --nav-border: rgba(255, 255, 255, 0.12);
+  --nav-hover: rgba(255, 255, 255, 0.08);
   --nav-blue: var(--mb-brand);
+  --nav-accent: #fb923c;   /* orange text on navy */
   --nav-red: var(--mb-sale);
-}
-
-html[data-theme="dark"] .navbar {
-  --nav-bg: rgba(11, 17, 32, 0.92);
 }
 
 /* ================= promo strip ================= */
@@ -26,8 +24,8 @@ html[data-theme="dark"] .navbar {
   justify-content: center;
   height: 38px;
   padding: 0 48px;
-  background: #0f172a;
-  color: #e2e8f0;
+  background: var(--mb-brand);
+  color: var(--mb-on-brand);
   font-size: 13px;
   font-weight: 500;
   overflow: hidden;
@@ -57,7 +55,7 @@ html[data-theme="dark"] .navbar {
   gap: 4px;
   padding: 3px 10px;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--mb-on-brand);
   color: #fff;
   font-weight: 600;
   text-decoration: none;
@@ -65,7 +63,7 @@ html[data-theme="dark"] .navbar {
 }
 
 .promoCta:hover {
-  background: rgba(255, 255, 255, 0.22);
+  background: #0f172a;
 }
 
 .promoCta svg {
@@ -89,14 +87,14 @@ html[data-theme="dark"] .navbar {
   padding: 0;
   border: none;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.45);
+  background: rgba(30, 41, 59, 0.35);
   cursor: pointer;
   transition: width 0.3s ease, background 0.3s ease;
 }
 
 .promoDots button.active {
   width: 18px;
-  background: #fff;
+  background: var(--mb-on-brand);
 }
 
 .promoClose {
@@ -107,13 +105,13 @@ html[data-theme="dark"] .navbar {
   border: none;
   border-radius: 50%;
   background: none;
-  color: #fff;
+  color: var(--mb-on-brand);
   font-size: 16px;
   cursor: pointer;
 }
 
 .promoClose:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(30, 41, 59, 0.12);
 }
 
 /* ================= header bar ================= */
@@ -216,7 +214,7 @@ html[data-theme="dark"] .navbar {
 }
 
 .navLink:hover {
-  color: var(--nav-blue);
+  color: var(--nav-accent);
 }
 
 .navLink::after {
@@ -275,7 +273,7 @@ html[data-theme="dark"] .navbar {
 .navSearch:focus-within {
   max-width: 400px;
   border-color: var(--nav-blue);
-  background: var(--nav-surface);
+  background: rgba(255, 255, 255, 0.12);
   box-shadow: 0 0 0 4px var(--mb-ring);
 }
 
@@ -288,7 +286,7 @@ html[data-theme="dark"] .navbar {
 }
 
 .navSearch:focus-within .navSearchIcon {
-  color: var(--nav-blue);
+  color: var(--nav-accent);
 }
 
 .navSearch input {
@@ -426,7 +424,7 @@ html[data-theme="dark"] .navbar {
   border-top: 1px solid var(--nav-border);
   border-radius: 0 0 12px 12px;
   background: none;
-  color: var(--nav-blue);
+  color: var(--nav-accent);
   font-size: 13.5px;
   font-weight: 500;
   cursor: pointer;
@@ -467,7 +465,7 @@ html[data-theme="dark"] .navbar {
 
 .navIcon:hover {
   background: var(--nav-hover);
-  color: var(--nav-blue);
+  color: var(--nav-accent);
 }
 
 .navHeart:hover {
@@ -523,8 +521,8 @@ html[data-theme="dark"] .navbar {
   padding: 0 5px;
   border: 2px solid var(--nav-surface);
   border-radius: 10px;
-  background: var(--nav-red);
-  color: #fff;
+  background: var(--mb-brand);
+  color: var(--mb-on-brand);
   font-size: 10.5px;
   font-weight: 700;
   line-height: 15px;
@@ -638,8 +636,8 @@ html[data-theme="dark"] .navbar {
   }
 
   .navLink.active {
-    background: var(--mb-brand-soft);
-    color: var(--nav-blue);
+    background: rgba(249, 115, 22, 0.16);
+    color: var(--nav-accent);
   }
 
   .navIcon[data-tip]::after {

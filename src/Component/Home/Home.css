@@ -33,7 +33,7 @@
 .sectionEyebrow {
   display: inline-block;
   margin-bottom: 4px;
-  color: var(--mb-brand);
+  color: var(--mb-brand-text);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 1.2px;

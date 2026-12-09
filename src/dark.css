@@ -2,10 +2,14 @@
    Only the shared --mb-* tokens change here; every page reads its colours from them. */
 
 html[data-theme="dark"] {
-  --mb-brand: #3b82f6;
-  --mb-brand-hover: #60a5fa;
-  --mb-brand-soft: rgba(59, 130, 246, 0.14);
-  --mb-ring: rgba(59, 130, 246, 0.35);
+  --mb-brand: #fb923c;
+  --mb-brand-hover: #f97316;
+  --mb-brand-text: #fdba74;
+  --mb-on-brand: #1e293b;
+  --mb-brand-soft: rgba(251, 146, 60, 0.14);
+  --mb-brand-line: rgba(251, 146, 60, 0.35);
+  --mb-navy: #111827;
+  --mb-ring: rgba(251, 146, 60, 0.35);
 
   --mb-ink: #f1f5f9;
   --mb-text: #e2e8f0;
@@ -18,7 +22,7 @@ html[data-theme="dark"] {
   --mb-soft: #162032;
   --mb-soft-2: #1e293b;
 
-  --mb-sale: #fb7185;
+  --mb-sale: #f87171;
   --mb-ok: #4ade80;
   --mb-warn: #fbbf24;
 

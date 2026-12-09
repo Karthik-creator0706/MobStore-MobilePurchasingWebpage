@@ -47,7 +47,7 @@
 }
 
 .msgCrumbs a:hover {
-  color: var(--mg-purple);
+  color: var(--mb-brand-text);
 }
 
 .msgHead h1 {
@@ -62,13 +62,13 @@
 }
 
 .msgSwitch {
-  color: var(--mg-purple);
+  color: var(--mb-brand-text);
   font-weight: 500;
   text-decoration: none;
 }
 
 .msgSwitch:hover {
-  color: var(--mg-purple);
+  color: var(--mb-brand-text);
   text-decoration: underline;
 }
 
@@ -104,7 +104,7 @@
 .msgBtnPrimary:hover {
   border-color: transparent;
   background: var(--mg-gradient);
-  color: #fff;
+  color: var(--mb-on-brand);
 }
 
 .msgBtnDanger,
@@ -267,7 +267,7 @@
   height: 42px;
   border-radius: 50%;
   background: var(--mg-gradient);
-  color: #fff;
+  color: var(--mb-on-brand);
   font-weight: 700;
 }
 
@@ -303,8 +303,8 @@
 }
 
 .msgStatus.new {
-  background: rgba(37, 99, 235, 0.14);
-  color: var(--mg-blue);
+  background: rgba(249, 115, 22, 0.14);
+  color: var(--mb-brand-text);
 }
 
 .msgStatus.read {
@@ -342,7 +342,7 @@
 }
 
 .msgContact a:hover {
-  color: var(--mg-purple);
+  color: var(--mb-brand-text);
 }
 
 .msgText {
@@ -386,7 +386,7 @@
 
 .msgEmpty > svg {
   font-size: 38px;
-  color: var(--mg-purple);
+  color: var(--mb-brand-text);
 }
 
 .msgEmpty h2 {

@@ -39,7 +39,7 @@
 }
 
 .shopCrumbs a:hover {
-  color: var(--sh-purple);
+  color: var(--mb-brand-text);
 }
 
 .shopHead h1 {
@@ -101,7 +101,7 @@
   padding: 0;
   border: none;
   background: none;
-  color: var(--sh-purple);
+  color: var(--mb-brand-text);
   font-size: 14px;
   font-weight: 500;
 }
@@ -198,7 +198,7 @@
   top: 1px;
   width: 5px;
   height: 10px;
-  border: solid #fff;
+  border: solid var(--mb-on-brand);
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
@@ -259,7 +259,7 @@
 .shopPills button.active {
   border-color: transparent;
   background: var(--sh-gradient);
-  color: #fff;
+  color: var(--mb-on-brand);
 }
 
 .shopPills button.active small {
@@ -302,7 +302,7 @@
   padding: 0 6px;
   border-radius: 999px;
   background: var(--sh-gradient);
-  color: #fff;
+  color: var(--mb-on-brand);
   font-size: 12px;
 }
 
@@ -368,7 +368,7 @@
 .shopChips .shopChipsClear {
   border-color: transparent;
   background: none;
-  color: var(--sh-purple);
+  color: var(--mb-brand-text);
   font-weight: 500;
 }
 
@@ -391,7 +391,7 @@
 
 .shopEmpty > svg {
   font-size: 40px;
-  color: var(--sh-purple);
+  color: var(--mb-brand-text);
 }
 
 .shopEmpty h3 {
@@ -410,7 +410,7 @@
   border: none;
   border-radius: 12px;
   background: var(--sh-gradient);
-  color: #fff;
+  color: var(--mb-on-brand);
   font-weight: 500;
 }
 
@@ -444,7 +444,7 @@
 .shopPager button.active {
   border-color: transparent;
   background: var(--sh-gradient);
-  color: #fff;
+  color: var(--mb-on-brand);
 }
 
 .shopPager button:disabled {
@@ -505,7 +505,7 @@
     border: none;
     border-radius: 10px;
     background: var(--sh-gradient);
-    color: #fff;
+    color: var(--mb-on-brand);
     font-size: 15px;
     font-weight: 600;
   }

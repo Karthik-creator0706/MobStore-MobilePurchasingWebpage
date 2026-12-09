@@ -32,7 +32,7 @@
 }
 
 .productCard:hover .productCardBody h3 a {
-  color: var(--mb-brand);
+  color: var(--mb-brand-text);
 }
 
 /* phone photos have white backgrounds, so this stays white in dark mode */
@@ -119,7 +119,7 @@
   border: none;
   border-radius: 8px;
   background: var(--mb-brand);
-  color: #fff;
+  color: var(--mb-on-brand);
   font-size: 14px;
   font-weight: 600;
   transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
@@ -267,7 +267,7 @@
 }
 
 .productCardBody h3 a:hover {
-  color: var(--mb-brand);
+  color: var(--mb-brand-text);
 }
 
 /* the whole card is clickable through the title link */
@@ -314,7 +314,7 @@
 
 .productCardCompare:hover {
   border-color: var(--mb-brand);
-  color: var(--mb-brand);
+  color: var(--mb-brand-text);
 }
 
 .productCardCompare:active {
@@ -324,7 +324,7 @@
 .productCardCompare.on {
   border-color: transparent;
   background: var(--mb-brand);
-  color: #fff;
+  color: var(--mb-on-brand);
 }
 
 .productCardCompare:focus-visible {

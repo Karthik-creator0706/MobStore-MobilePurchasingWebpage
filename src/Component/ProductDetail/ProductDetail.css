@@ -38,7 +38,7 @@
 }
 
 .pdCrumbs a:hover {
-  color: var(--pd-purple);
+  color: var(--mb-brand-text);
 }
 
 .pdCrumbs [aria-current] {
@@ -79,6 +79,7 @@
 
 .pdBadges .pdBadgeNew {
   background: var(--pd-gradient);
+  color: var(--mb-on-brand);
 }
 
 /* phone photos have white backgrounds, so this stays white in dark mode */
@@ -119,7 +120,7 @@
 
 .pdBrand {
   align-self: flex-start;
-  color: var(--pd-purple);
+  color: var(--mb-brand-text);
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 1px;
@@ -128,7 +129,7 @@
 }
 
 .pdBrand:hover {
-  color: var(--pd-purple);
+  color: var(--mb-brand-text);
   text-decoration: underline;
 }
 
@@ -244,7 +245,7 @@
 
 .pdBtnPrimary {
   background: var(--pd-gradient);
-  color: #fff;
+  color: var(--mb-on-brand);
   box-shadow: 0 5px 12px rgba(15, 23, 42, 0.12);
 }
 
@@ -260,7 +261,7 @@
 }
 
 .pdInCart a {
-  color: var(--pd-purple);
+  color: var(--mb-brand-text);
   font-weight: 500;
 }
 
@@ -297,7 +298,7 @@
 }
 
 .pdActions button.on {
-  color: var(--pd-purple);
+  color: var(--mb-brand-text);
 }
 
 .pdPerks {
@@ -323,7 +324,7 @@
 
 .pdPerks svg {
   flex-shrink: 0;
-  color: var(--pd-purple);
+  color: var(--mb-brand-text);
   font-size: 20px;
 }
 
@@ -408,14 +409,14 @@
 }
 
 .pdRelatedHead a {
-  color: var(--pd-purple);
+  color: var(--mb-brand-text);
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
 }
 
 .pdRelatedHead a:hover {
-  color: var(--pd-purple);
+  color: var(--mb-brand-text);
   text-decoration: underline;
 }
 
@@ -439,7 +440,7 @@
 }
 
 .pdMissing > svg {
-  color: var(--pd-purple);
+  color: var(--mb-brand-text);
   font-size: 42px;
 }
 
@@ -618,7 +619,7 @@
 .pdKeySpecs svg {
   flex-shrink: 0;
   margin-top: 2px;
-  color: var(--pd-purple);
+  color: var(--mb-brand-text);
   font-size: 18px;
 }
 

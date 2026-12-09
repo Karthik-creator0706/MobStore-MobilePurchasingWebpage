@@ -43,7 +43,7 @@
 }
 
 .cartCrumbs a:hover {
-  color: var(--ct-purple);
+  color: var(--mb-brand-text);
 }
 
 .cartHead h1 {
@@ -87,7 +87,7 @@
 }
 
 .cartItem:hover {
-  border-color: rgba(37, 99, 235, 0.35);
+  border-color: rgba(249, 115, 22, 0.35);
   box-shadow: var(--ct-shadow);
 }
 
@@ -132,7 +132,7 @@
 }
 
 .cartItemInfo h3 a:hover {
-  color: var(--ct-purple);
+  color: var(--mb-brand-text);
 }
 
 .cartItemMeta {
@@ -185,7 +185,7 @@
 }
 
 .cartItemLinks button:hover {
-  color: var(--ct-purple);
+  color: var(--mb-brand-text);
 }
 
 .cartItemLinks button.danger:hover {
@@ -249,13 +249,13 @@
 }
 
 .cartContinue {
-  color: var(--ct-purple);
+  color: var(--mb-brand-text);
   font-weight: 500;
   text-decoration: none;
 }
 
 .cartContinue:hover {
-  color: var(--ct-purple);
+  color: var(--mb-brand-text);
   text-decoration: underline;
 }
 
@@ -319,7 +319,7 @@
   padding: 0;
   border: none;
   background: none;
-  color: var(--ct-purple);
+  color: var(--mb-brand-text);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0;
@@ -470,7 +470,7 @@
 
 .cartBtnPrimary {
   background: var(--ct-gradient);
-  color: #fff;
+  color: var(--mb-on-brand);
   box-shadow: 0 5px 12px rgba(15, 23, 42, 0.12);
 }
 
@@ -519,7 +519,7 @@
   height: 72px;
   border-radius: 50%;
   background: var(--ct-gradient);
-  color: #fff;
+  color: var(--mb-on-brand);
   font-size: 30px;
   box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
 }

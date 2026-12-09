@@ -15,14 +15,14 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--lg-purple);
+  color: var(--mb-brand-text);
   font-size: 14px;
   font-weight: 500;
   text-decoration: none;
 }
 
 .lgBack:hover {
-  color: var(--lg-purple);
+  color: var(--mb-brand-text);
   text-decoration: underline;
 }
 
@@ -98,7 +98,7 @@
 }
 
 .lgBlock li::marker {
-  color: var(--lg-purple);
+  color: var(--mb-brand-text);
 }
 
 @media (max-width: 600px) {

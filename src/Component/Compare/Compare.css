@@ -49,7 +49,7 @@ html[data-theme="dark"] :is(.cmpTray, .cmpPage) {
 .cmpBtnPrimary:hover {
   border-color: transparent;
   background: var(--cp-gradient);
-  color: #fff;
+  color: var(--mb-on-brand);
   box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
 }
 
@@ -110,7 +110,7 @@ html[data-theme="dark"] :is(.cmpTray, .cmpPage) {
 }
 
 .cmpTrayTitle svg {
-  color: var(--cp-purple);
+  color: var(--mb-brand-text);
 }
 
 .cmpTrayTitle small {
@@ -253,7 +253,7 @@ body:has(.cmpTray) .cartToast {
 }
 
 .cmpCrumbs a:hover {
-  color: var(--cp-purple);
+  color: var(--mb-brand-text);
 }
 
 .cmpHead h1 {
@@ -467,7 +467,7 @@ html[data-theme="dark"] .cmpBest {
 }
 
 .cmpPhoneName:hover {
-  color: var(--cp-purple);
+  color: var(--mb-brand-text);
 }
 
 .cmpPhone strong {
@@ -509,7 +509,7 @@ html[data-theme="dark"] .cmpBest {
   height: 48px;
   border-radius: 10px;
   background: var(--cp-soft);
-  color: var(--cp-purple);
+  color: var(--mb-brand-text);
   font-size: 22px;
 }
 
@@ -562,7 +562,7 @@ html[data-theme="dark"] .cmpBest {
   height: 68px;
   border-radius: 50%;
   background: var(--cp-gradient);
-  color: #fff;
+  color: var(--mb-on-brand);
   font-size: 28px;
 }
 

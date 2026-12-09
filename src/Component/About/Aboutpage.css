@@ -22,7 +22,7 @@
 
 .abEyebrow {
   display: inline-block;
-  color: var(--mb-brand);
+  color: var(--mb-brand-text);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 1.2px;
@@ -30,7 +30,7 @@
 }
 
 .abGradient {
-  color: var(--mb-brand);
+  color: var(--mb-brand-text);
 }
 
 .abIcon {
@@ -41,7 +41,7 @@
   height: 52px;
   border-radius: 12px;
   background: var(--ab-gradient);
-  color: #fff;
+  color: var(--mb-on-brand);
   font-size: 24px;
 }
 
@@ -80,7 +80,7 @@
 .abBtnPrimary,
 .abBtnPrimary:hover {
   background: var(--ab-gradient);
-  color: #fff;
+  color: var(--mb-on-brand);
   box-shadow: 0 5px 12px rgba(15, 23, 42, 0.12);
 }
 
@@ -169,7 +169,7 @@
 }
 
 .abHeroBadge svg {
-  color: var(--ab-purple);
+  color: var(--mb-brand-text);
 }
 
 /* ---------- numbers ---------- */
@@ -198,7 +198,7 @@
 }
 
 .abStats strong {
-  color: var(--mb-brand);
+  color: var(--mb-brand-text);
   font-size: 34px;
   font-weight: 800;
   line-height: 1.1;
@@ -295,7 +295,7 @@
 
 .abValues li > svg {
   flex-shrink: 0;
-  color: var(--ab-purple);
+  color: var(--mb-brand-text);
   font-size: 22px;
 }
 
@@ -397,7 +397,7 @@
 
 .abBrand:hover {
   transform: translateY(-3px);
-  border-color: rgba(37, 99, 235, 0.45);
+  border-color: rgba(249, 115, 22, 0.45);
   box-shadow: var(--ab-shadow);
 }
 
@@ -427,7 +427,7 @@
   padding: 40px 44px;
   border-radius: 18px;
   background: var(--ab-gradient);
-  color: #fff;
+  color: var(--mb-on-brand);
 }
 
 .abCta h2 {

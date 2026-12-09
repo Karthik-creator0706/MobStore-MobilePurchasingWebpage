@@ -52,7 +52,7 @@
 }
 
 .ordCrumbs a:hover {
-  color: var(--od-purple);
+  color: var(--mb-brand-text);
 }
 
 .ordHead h1 {
@@ -67,13 +67,13 @@
 }
 
 .ordSwitch {
-  color: var(--od-purple);
+  color: var(--mb-brand-text);
   font-weight: 500;
   text-decoration: none;
 }
 
 .ordSwitch:hover {
-  color: var(--od-purple);
+  color: var(--mb-brand-text);
   text-decoration: underline;
 }
 
@@ -109,7 +109,7 @@
 .ordBtnPrimary:hover {
   border-color: transparent;
   background: var(--od-gradient);
-  color: #fff;
+  color: var(--mb-on-brand);
 }
 
 .ordBtnDanger,
@@ -287,7 +287,7 @@
   white-space: nowrap;
 }
 
-.ordStatus.placed { background: rgba(37, 99, 235, 0.14); color: var(--od-blue); }
+.ordStatus.placed { background: rgba(249, 115, 22, 0.14); color: var(--mb-brand-text); }
 .ordStatus.shipped { background: rgba(217, 119, 6, 0.14); color: var(--od-amber); }
 .ordStatus.delivered { background: rgba(22, 163, 74, 0.12); color: var(--od-green); }
 .ordStatus.cancelled { background: rgba(239, 68, 68, 0.12); color: var(--od-red); }
@@ -416,7 +416,7 @@
 }
 
 .ordItemText a:hover {
-  color: var(--od-purple);
+  color: var(--mb-brand-text);
 }
 
 .ordItemText small {
@@ -448,7 +448,7 @@
 .ordAddress svg {
   flex-shrink: 0;
   margin-top: 3px;
-  color: var(--od-purple);
+  color: var(--mb-brand-text);
 }
 
 .ordTotal {
@@ -522,7 +522,7 @@
   padding: 0;
   border: none;
   background: none;
-  color: var(--od-purple);
+  color: var(--mb-brand-text);
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -548,7 +548,7 @@
 }
 
 .ordEmpty > svg {
-  color: var(--od-purple);
+  color: var(--mb-brand-text);
   font-size: 38px;
 }
 

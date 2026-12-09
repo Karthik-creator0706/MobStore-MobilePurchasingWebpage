@@ -1,14 +1,20 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 
-/* ================= MobStore design tokens =================
-   One solid brand blue (taken from the logo), neutral greys, and red only for
-   badges / sale / delete. Every page's own tokens point at these, so the whole
-   site changes from here. Dark values are in dark.css. */
+/* ================= MobStore design tokens — "Deal Orange" =================
+   Navy header/footer, bright orange for buy buttons and highlights, neutral greys,
+   red only for sale badges / delete. Every page's own tokens point at these, so the
+   whole site changes from here. Dark values are in dark.css.
+   Orange fills always carry navy text (--mb-on-brand): white on orange is too faint.
+   Orange TEXT uses the deeper --mb-brand-text so it stays readable on white. */
 :root {
-  --mb-brand: #2563eb;
-  --mb-brand-hover: #1d4ed8;
-  --mb-brand-soft: #eff4ff;
-  --mb-ring: rgba(37, 99, 235, 0.25);
+  --mb-brand: #f97316;        /* buttons, badges, active bars */
+  --mb-brand-hover: #ea580c;
+  --mb-brand-text: #c2410c;   /* orange words and links */
+  --mb-on-brand: #1e293b;     /* text on an orange fill */
+  --mb-brand-soft: #fff7ed;
+  --mb-brand-line: #fed7aa;
+  --mb-navy: #1e293b;         /* header, footer */
+  --mb-ring: rgba(249, 115, 22, 0.3);
 
   --mb-ink: #0f172a;      /* headings, prices, main text */
   --mb-text: #1e293b;
@@ -21,7 +27,7 @@
   --mb-soft: #f5f7fa;     /* panels, chips, alt sections */
   --mb-soft-2: #eef1f5;
 
-  --mb-sale: #e11d48;
+  --mb-sale: #dc2626;
   --mb-ok: #16a34a;
   --mb-warn: #d97706;
   --mb-star: #f59e0b;
@@ -49,7 +55,7 @@ body {
 
 ::selection {
   background: var(--mb-brand);
-  color: #fff;
+  color: var(--mb-on-brand);
 }
 
 /* clear keyboard focus everywhere (mouse clicks don't show it) */
