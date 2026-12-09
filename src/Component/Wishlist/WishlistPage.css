@@ -1,13 +1,13 @@
 /* Wishlist page — same tokens and width as the shop page */
 .wishPage {
-  --wl-text: #14161f;
-  --wl-muted: #6b6f80;
-  --wl-border: #e6e7ee;
-  --wl-surface: #fff;
-  --wl-soft: #f4f5fa;
-  --wl-purple: #8b5cf6;
-  --wl-red: #ff4d4d;
-  --wl-gradient: linear-gradient(135deg, #4a8cff, #8b5cf6 50%, #ff4d4d);
+  --wl-text: var(--mb-ink);
+  --wl-muted: var(--mb-muted);
+  --wl-border: var(--mb-line);
+  --wl-surface: var(--mb-surface);
+  --wl-soft: var(--mb-soft);
+  --wl-purple: var(--mb-brand);
+  --wl-red: var(--mb-sale);
+  --wl-gradient: var(--mb-brand);
 
   max-width: 1240px;
   min-height: 70vh;
@@ -15,15 +15,6 @@
   padding: 28px 24px 70px;
   color: var(--wl-text);
 }
-
-html[data-theme="dark"] .wishPage {
-  --wl-text: #eceef7;
-  --wl-muted: #a3a8c3;
-  --wl-border: rgba(255, 255, 255, 0.1);
-  --wl-surface: #151827;
-  --wl-soft: #1c2033;
-}
-
 /* ---------- header ---------- */
 
 .wishHead {
@@ -101,12 +92,12 @@ html[data-theme="dark"] .wishPage {
 .wishBtnPrimary {
   background: var(--wl-gradient);
   color: #fff;
-  box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
 }
 
 .wishBtnPrimary:hover {
   color: #fff;
-  box-shadow: 0 12px 26px rgba(139, 92, 246, 0.42);
+  box-shadow: 0 6px 13px rgba(15, 23, 42, 0.12);
 }
 
 .wishBtnGhost {
@@ -140,10 +131,8 @@ html[data-theme="dark"] .wishPage {
   align-items: center;
   padding: 56px 20px;
   border: 1px dashed var(--wl-border);
-  border-radius: 24px;
-  background:
-    radial-gradient(420px 220px at 50% 0%, rgba(255, 77, 77, 0.08), transparent 70%),
-    var(--wl-soft);
+  border-radius: 16px;
+  background: var(--wl-soft);
   text-align: center;
 }
 
@@ -156,7 +145,7 @@ html[data-theme="dark"] .wishPage {
   background: var(--wl-gradient);
   color: #fff;
   font-size: 32px;
-  box-shadow: 0 12px 28px rgba(255, 77, 77, 0.3);
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
 }
 
 .wishEmpty h2 {

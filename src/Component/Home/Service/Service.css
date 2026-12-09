@@ -18,14 +18,14 @@
   gap: 14px;
   padding: 18px;
   border: 1px solid var(--hp-border);
-  border-radius: 18px;
+  border-radius: 12px;
   background: var(--hp-surface);
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .serviceItem:hover {
   transform: translateY(-3px);
-  border-color: rgba(139, 92, 246, 0.4);
+  border-color: rgba(37, 99, 235, 0.4);
   box-shadow: var(--hp-shadow);
 }
 
@@ -35,7 +35,7 @@
   place-items: center;
   width: 48px;
   height: 48px;
-  border-radius: 14px;
+  border-radius: 10px;
   background: var(--hp-gradient);
   color: #fff;
   font-size: 22px;

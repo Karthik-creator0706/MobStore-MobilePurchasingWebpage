@@ -1,24 +1,18 @@
 /* Compare: the bottom tray + the compare page — same tokens as the other store pages */
 .cmpTray,
 .cmpPage {
-  --cp-text: #14161f;
-  --cp-muted: #6b6f80;
-  --cp-border: #e6e7ee;
-  --cp-surface: #fff;
-  --cp-soft: #f4f5fa;
-  --cp-purple: #8b5cf6;
-  --cp-green: #16a34a;
+  --cp-text: var(--mb-ink);
+  --cp-muted: var(--mb-muted);
+  --cp-border: var(--mb-line);
+  --cp-surface: var(--mb-surface);
+  --cp-soft: var(--mb-soft);
+  --cp-purple: var(--mb-brand);
+  --cp-green: var(--mb-ok);
   --cp-best: rgba(22, 163, 74, 0.08);
-  --cp-gradient: linear-gradient(135deg, #4a8cff, #8b5cf6 50%, #ff4d4d);
+  --cp-gradient: var(--mb-brand);
 }
 
 html[data-theme="dark"] :is(.cmpTray, .cmpPage) {
-  --cp-text: #eceef7;
-  --cp-muted: #a3a8c3;
-  --cp-border: rgba(255, 255, 255, 0.1);
-  --cp-surface: #151827;
-  --cp-soft: #1c2033;
-  --cp-green: #4ade80;
   --cp-best: rgba(74, 222, 128, 0.08);
 }
 
@@ -56,7 +50,7 @@ html[data-theme="dark"] :is(.cmpTray, .cmpPage) {
   border-color: transparent;
   background: var(--cp-gradient);
   color: #fff;
-  box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
 }
 
 .cmpBtnDark,
@@ -91,7 +85,7 @@ html[data-theme="dark"] :is(.cmpTray, .cmpPage) {
   gap: 14px;
   padding: 12px 14px;
   border: 1px solid var(--cp-border);
-  border-radius: 18px;
+  border-radius: 12px;
   background: var(--cp-surface);
   color: var(--cp-text);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
@@ -101,7 +95,7 @@ html[data-theme="dark"] :is(.cmpTray, .cmpPage) {
   margin-bottom: 8px;
   padding: 8px 14px;
   border-radius: 12px;
-  background: #14161f;
+  background: #0f172a;
   color: #fff;
   font-size: 14px;
   text-align: center;
@@ -336,7 +330,7 @@ body:has(.cmpTray) .cartToast {
 .cmpTable {
   margin-top: 24px;
   border: 1px solid var(--cp-border);
-  border-radius: 22px;
+  border-radius: 16px;
   background: var(--cp-surface);
   overflow: hidden;
 }
@@ -447,7 +441,7 @@ html[data-theme="dark"] .cmpBest {
   height: 160px;
   margin-bottom: 8px;
   padding: 10px;
-  border-radius: 16px;
+  border-radius: 12px;
   background: #fff;
 }
 
@@ -513,7 +507,7 @@ html[data-theme="dark"] .cmpBest {
   place-items: center;
   width: 48px;
   height: 48px;
-  border-radius: 14px;
+  border-radius: 10px;
   background: var(--cp-soft);
   color: var(--cp-purple);
   font-size: 22px;
@@ -557,7 +551,7 @@ html[data-theme="dark"] .cmpBest {
   margin-top: 28px;
   padding: 60px 20px;
   border: 1px dashed var(--cp-border);
-  border-radius: 24px;
+  border-radius: 16px;
   text-align: center;
 }
 

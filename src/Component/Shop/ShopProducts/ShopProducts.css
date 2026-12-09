@@ -20,7 +20,7 @@
 .row1-b {
     border: 1px solid rgba(0, 0, 0, .1);
     padding: 10px;
-    border-radius: 20px;
+    border-radius: 14px;
     height: 380px;
     width: 260px;
     overflow: hidden;
@@ -136,7 +136,7 @@
 .row2-b {
     border: 1px solid rgba(0, 0, 0, .1);
     padding: 10px;
-    border-radius: 20px;
+    border-radius: 14px;
     height: 380px;
     width: 260px;
     overflow: hidden;
@@ -245,8 +245,6 @@
     text-decoration: none;
 }
 
-
-
 .row4-a {
     display: flex;
     gap: 35px;
@@ -256,7 +254,7 @@
 .row4-b {
     border: 1px solid rgba(0, 0, 0, .1);
     padding: 10px;
-    border-radius: 20px;
+    border-radius: 14px;
     height: 380px;
     width: 260px;
     overflow: hidden;

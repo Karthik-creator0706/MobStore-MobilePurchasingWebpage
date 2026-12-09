@@ -46,7 +46,6 @@ function HomeHero() {
         </div>
 
         <div className='heroVisual'>
-          <div className='heroGlow' aria-hidden='true' />
           <Link to={productUrl(featured)} className='heroCard'>
             <img src={featured.image} alt={`${featured.brand} ${featured.series}`} />
           </Link>

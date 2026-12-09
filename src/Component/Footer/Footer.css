@@ -1,62 +1,30 @@
-/* Matches the header: dark in both site themes, logo gradient accents */
+/* Footer: solid dark slate in both site themes, one blue accent */
 .siteFooter {
-  --ft-bg: #0b0d17;
-  --ft-surface: #141726;
-  --ft-text: #f2f3fa;
-  --ft-dim: #b8bbd3;
-  --ft-muted: #8a8fab;
+  --ft-bg: #0f172a;
+  --ft-surface: #1e293b;
+  --ft-text: #f1f5f9;
+  --ft-dim: #cbd5e1;
+  --ft-muted: #94a3b8;
   --ft-border: rgba(255, 255, 255, 0.1);
-  --ft-blue: #4a8cff;
-  --ft-purple: #8b5cf6;
-  --ft-red: #ff4d4d;
-  --ft-gradient: linear-gradient(135deg, var(--ft-blue), var(--ft-purple) 50%, var(--ft-red));
-  --ft-flow: linear-gradient(90deg, var(--ft-blue), var(--ft-purple), var(--ft-red), var(--ft-purple), var(--ft-blue));
+  --ft-blue: #60a5fa;
 
   position: relative;
   margin-top: 60px;
   padding: 0 32px;
-  background:
-    radial-gradient(600px 300px at 10% 0%, rgba(74, 140, 255, 0.12), transparent 70%),
-    radial-gradient(600px 300px at 90% 10%, rgba(255, 77, 77, 0.1), transparent 70%),
-    var(--ft-bg);
+  background: var(--ft-bg);
   color: var(--ft-text);
   overflow: hidden;
+}
+
+html[data-theme="dark"] .siteFooter {
+  --ft-bg: #070c18;
+  border-top: 1px solid var(--mb-line);
 }
 
 .siteFooter ul {
   list-style: none;
   margin: 0;
   padding: 0;
-}
-
-/* animated glowing line on top — same as the header */
-.footerGlow,
-.siteFooter::before {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  background: var(--ft-flow);
-  background-size: 300% 100%;
-  animation: footerFlow 8s linear infinite;
-  pointer-events: none;
-}
-
-.footerGlow {
-  height: 2px;
-}
-
-.siteFooter::before {
-  content: "";
-  top: -4px;
-  height: 8px;
-  filter: blur(10px);
-  opacity: 0.7;
-}
-
-@keyframes footerFlow {
-  from { background-position: 0% 0; }
-  to { background-position: 300% 0; }
 }
 
 /* ---------- newsletter ---------- */
@@ -71,28 +39,9 @@
   max-width: 1376px;
   margin: 50px auto 0;
   padding: 30px 36px;
-  border-radius: 24px;
-  isolation: isolate;
-}
-
-/* gradient border */
-.footerNews::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  z-index: -1;
-  border-radius: 25px;
-  background: var(--ft-gradient);
-  opacity: 0.55;
-}
-
-.footerNews::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: 24px;
-  background: #11131f;
+  border: 1px solid var(--ft-border);
+  border-radius: 12px;
+  background: var(--ft-surface);
 }
 
 .footerNewsText h3 {
@@ -118,7 +67,7 @@
   height: 56px;
   padding: 0 6px 0 18px;
   border: 1px solid var(--ft-border);
-  border-radius: 16px;
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.06);
   color: var(--ft-muted);
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
@@ -126,7 +75,7 @@
 
 .footerNewsInput:focus-within {
   border-color: var(--ft-blue);
-  box-shadow: 0 0 0 4px rgba(74, 140, 255, 0.18), 0 0 24px rgba(139, 92, 246, 0.25);
+  box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.25);
 }
 
 .footerNewsInput input {
@@ -151,20 +100,17 @@
   height: 44px;
   padding: 0 20px;
   border: none;
-  border-radius: 12px;
-  background: var(--ft-gradient);
-  background-size: 200% 100%;
+  border-radius: 8px;
+  background: #2563eb;
   color: #fff;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.4);
-  transition: background-position 0.5s ease, transform 0.2s ease;
+  transition: background 0.2s ease, transform 0.15s ease;
 }
 
 .footerNewsInput button:hover {
-  background-position: 100% 0;
-  transform: translateY(-1px);
+  background: #1d4ed8;
 }
 
 .footerNewsInput button svg {
@@ -207,8 +153,7 @@
   display: block;
   width: 150px;
   height: 50px;
-  filter: drop-shadow(0 0 16px rgba(139, 92, 246, 0.4));
-  transition: transform 0.3s ease;
+  transition: opacity 0.2s ease;
 }
 
 .footerLogo img {
@@ -221,7 +166,7 @@
 }
 
 .footerLogo:hover {
-  transform: scale(1.05) rotate(-2deg);
+  opacity: 0.85;
 }
 
 .footerContact {
@@ -269,39 +214,27 @@
   width: 40px;
   height: 40px;
   border: 1px solid var(--ft-border);
-  border-radius: 12px;
+  border-radius: 8px;
   background: rgba(255, 255, 255, 0.05);
   color: var(--ft-dim);
   font-size: 17px;
-  transition: all 0.25s ease;
+  transition: all 0.2s ease;
 }
 
 .footerSocials a:hover {
   background: var(--brand);
   border-color: var(--brand);
   color: #fff;
-  transform: translateY(-4px);
-  box-shadow: 0 10px 24px color-mix(in srgb, var(--brand) 55%, transparent);
+  transform: translateY(-2px);
 }
 
 .footerCol h5 {
-  position: relative;
-  margin-bottom: 20px;
-  padding-bottom: 10px;
-  font-size: 16px;
+  margin-bottom: 18px;
+  color: var(--ft-text);
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.5px;
-}
-
-.footerCol h5::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 28px;
-  height: 3px;
-  border-radius: 3px;
-  background: var(--ft-gradient);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .footerCol li + li {
@@ -324,7 +257,7 @@
   height: 6px;
   margin-right: 0;
   border-radius: 50%;
-  background: var(--ft-gradient);
+  background: var(--ft-blue);
   transition: width 0.25s ease, margin-right 0.25s ease;
 }
 
@@ -369,7 +302,7 @@
   padding: 6px 12px;
   border-radius: 10px;
   background: #fff;
-  color: #14161f;
+  color: #0f172a;
   font-size: 13px;
   font-weight: 600;
 }
@@ -393,10 +326,7 @@
   letter-spacing: -2px;
   text-align: center;
   white-space: nowrap;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: rgba(255, 255, 255, 0.04);
   user-select: none;
 }
 
@@ -418,10 +348,7 @@
 
 .footerMaker {
   font-weight: 600;
-  background: var(--ft-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--ft-text);
 }
 
 .footerSelects {
@@ -463,17 +390,17 @@
   width: 38px;
   height: 38px;
   border: none;
-  border-radius: 10px;
-  background: var(--ft-gradient);
+  border-radius: 8px;
+  background: #2563eb;
   color: #fff;
   font-size: 18px;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(139, 92, 246, 0.4);
-  transition: transform 0.2s ease;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .footerTop:hover {
-  transform: translateY(-3px);
+  background: #1d4ed8;
+  transform: translateY(-2px);
 }
 
 /* ---------- responsive ---------- */
@@ -523,8 +450,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .siteFooter *,
-  .siteFooter::before {
+  .siteFooter * {
     animation: none !important;
     transition: none !important;
   }

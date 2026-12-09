@@ -1,10 +1,10 @@
 .searchPage {
-  --sp-text: #14161f;
-  --sp-muted: #6b6f80;
-  --sp-border: #e6e7ee;
-  --sp-surface: #fff;
-  --sp-soft: #f4f5fa;
-  --sp-gradient: linear-gradient(135deg, #4a8cff, #8b5cf6 50%, #ff4d4d);
+  --sp-text: var(--mb-ink);
+  --sp-muted: var(--mb-muted);
+  --sp-border: var(--mb-line);
+  --sp-surface: var(--mb-surface);
+  --sp-soft: var(--mb-soft);
+  --sp-gradient: var(--mb-brand);
 
   max-width: 1320px;
   min-height: 60vh;
@@ -12,15 +12,6 @@
   padding: 40px 16px 70px;
   color: var(--sp-text);
 }
-
-html[data-theme="dark"] .searchPage {
-  --sp-text: #eceef7;
-  --sp-muted: #a3a8c3;
-  --sp-border: rgba(255, 255, 255, 0.1);
-  --sp-surface: #151827;
-  --sp-soft: #1c2033;
-}
-
 .searchHead h2 {
   font-size: 30px;
   font-weight: 600;
@@ -41,7 +32,7 @@ html[data-theme="dark"] .searchPage {
 .searchTags a {
   padding: 7px 14px;
   border: 1px solid var(--sp-border);
-  border-radius: 20px;
+  border-radius: 14px;
   color: var(--sp-text);
   font-size: 14px;
   text-decoration: none;
@@ -49,7 +40,7 @@ html[data-theme="dark"] .searchPage {
 }
 
 .searchTags a:hover {
-  border-color: #8b5cf6;
+  border-color: var(--mb-brand);
 }
 
 .searchTags a.active {
@@ -71,7 +62,7 @@ html[data-theme="dark"] .searchPage {
   gap: 8px;
   padding: 70px 20px;
   border: 1px dashed var(--sp-border);
-  border-radius: 18px;
+  border-radius: 12px;
   text-align: center;
 }
 

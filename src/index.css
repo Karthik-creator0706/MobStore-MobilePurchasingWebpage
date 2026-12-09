@@ -1,7 +1,87 @@
-@import url("https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800&display=swap");
-*{
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+/* ================= MobStore design tokens =================
+   One solid brand blue (taken from the logo), neutral greys, and red only for
+   badges / sale / delete. Every page's own tokens point at these, so the whole
+   site changes from here. Dark values are in dark.css. */
+:root {
+  --mb-brand: #2563eb;
+  --mb-brand-hover: #1d4ed8;
+  --mb-brand-soft: #eff4ff;
+  --mb-ring: rgba(37, 99, 235, 0.25);
+
+  --mb-ink: #0f172a;      /* headings, prices, main text */
+  --mb-text: #1e293b;
+  --mb-muted: #64748b;    /* secondary text */
+  --mb-line: #e2e8f0;     /* borders */
+  --mb-line-strong: #cbd5e1;
+
+  --mb-bg: #ffffff;
+  --mb-surface: #ffffff;  /* cards */
+  --mb-soft: #f5f7fa;     /* panels, chips, alt sections */
+  --mb-soft-2: #eef1f5;
+
+  --mb-sale: #e11d48;
+  --mb-ok: #16a34a;
+  --mb-warn: #d97706;
+  --mb-star: #f59e0b;
+
+  --mb-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.07);
+  --mb-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+  --mb-shadow-lg: 0 14px 34px rgba(15, 23, 42, 0.12);
+
+  --mb-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+* {
   margin: 0px;
   padding: 0px;
   box-sizing: border-box;
-  font-family: "Jost", sans-serif;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background: var(--mb-bg);
+  color: var(--mb-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--mb-brand);
+  color: #fff;
+}
+
+/* clear keyboard focus everywhere (mouse clicks don't show it) */
+:focus-visible {
+  outline: 2px solid var(--mb-brand);
+  outline-offset: 2px;
+}
+
+/* buttons press in slightly when clicked ("scale" adds to any transform they already use) */
+button:not(:disabled):active,
+a[class*="Btn"]:active,
+a[class*="btn"]:active {
+  scale: 0.97;
+}
+
+/* sections fade up as they scroll into view (see src/reveal.js);
+   "html" in front so this wins over a card's own transition while it animates */
+html .mbReveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s var(--mb-ease), transform 0.6s var(--mb-ease);
+}
+
+html .mbReveal.mbShown {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html .mbReveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

@@ -1,33 +1,21 @@
 /* Contact page — same tokens and width as the other store pages */
 .ctPage {
-  --ct2-text: #14161f;
-  --ct2-muted: #6b6f80;
-  --ct2-border: #e6e7ee;
-  --ct2-surface: #fff;
-  --ct2-soft: #f4f5fa;
-  --ct2-purple: #8b5cf6;
+  --ct2-text: var(--mb-ink);
+  --ct2-muted: var(--mb-muted);
+  --ct2-border: var(--mb-line);
+  --ct2-surface: var(--mb-surface);
+  --ct2-soft: var(--mb-soft);
+  --ct2-purple: var(--mb-brand);
   --ct2-red: #ef4444;
   --ct2-green: #16a34a;
-  --ct2-gradient: linear-gradient(135deg, #4a8cff, #8b5cf6 50%, #ff4d4d);
-  --ct2-shadow: 0 16px 34px rgba(20, 22, 31, 0.12);
+  --ct2-gradient: var(--mb-brand);
+  --ct2-shadow: var(--mb-shadow-lg);
 
   max-width: 1240px;
   margin: 0 auto;
   padding: 28px 24px 70px;
   color: var(--ct2-text);
 }
-
-html[data-theme="dark"] .ctPage {
-  --ct2-text: #eceef7;
-  --ct2-muted: #a3a8c3;
-  --ct2-border: rgba(255, 255, 255, 0.1);
-  --ct2-surface: #151827;
-  --ct2-soft: #1c2033;
-  --ct2-red: #f87171;
-  --ct2-green: #4ade80;
-  --ct2-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
-}
-
 .ctPage h1,
 .ctPage h2,
 .ctPage h3 {
@@ -45,7 +33,7 @@ html[data-theme="dark"] .ctPage {
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 14px;
+  border-radius: 10px;
   background: var(--ct2-gradient);
   color: #fff;
   font-size: 19px;
@@ -103,14 +91,14 @@ html[data-theme="dark"] .ctPage {
   height: 100%;
   padding: 16px;
   border: 1px solid var(--ct2-border);
-  border-radius: 18px;
+  border-radius: 12px;
   background: var(--ct2-surface);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .ctQuick a:hover {
   transform: translateY(-3px);
-  border-color: rgba(139, 92, 246, 0.45);
+  border-color: rgba(37, 99, 235, 0.45);
   box-shadow: var(--ct2-shadow);
 }
 
@@ -146,7 +134,7 @@ html[data-theme="dark"] .ctPage {
 .ctFormCard {
   padding: 28px;
   border: 1px solid var(--ct2-border);
-  border-radius: 24px;
+  border-radius: 16px;
   background: var(--ct2-surface);
 }
 
@@ -207,7 +195,7 @@ html[data-theme="dark"] .ctPage {
   outline: none;
   border-color: var(--ct2-purple);
   background: var(--ct2-surface);
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
 }
 
 .ctField [aria-invalid="true"] {
@@ -258,7 +246,7 @@ html[data-theme="dark"] .ctPage {
   gap: 8px;
   padding: 13px 24px;
   border: 1px solid transparent;
-  border-radius: 14px;
+  border-radius: 10px;
   font-family: inherit;
   font-size: 16px;
   font-weight: 600;
@@ -279,7 +267,7 @@ html[data-theme="dark"] .ctPage {
   width: 100%;
   background: var(--ct2-gradient);
   color: #fff;
-  box-shadow: 0 10px 24px rgba(139, 92, 246, 0.3);
+  box-shadow: 0 5px 12px rgba(15, 23, 42, 0.12);
 }
 
 .ctBtnGhost {
@@ -307,7 +295,7 @@ html[data-theme="dark"] .ctPage {
   width: 68px;
   height: 68px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #22c55e, #16a34a);
+  background: var(--mb-ok);
   color: #fff;
   font-size: 30px;
   box-shadow: 0 12px 28px rgba(22, 163, 74, 0.3);
@@ -344,7 +332,7 @@ html[data-theme="dark"] .ctPage {
 .ctMap {
   position: relative;
   border: 1px solid var(--ct2-border);
-  border-radius: 24px;
+  border-radius: 16px;
   overflow: hidden;
 }
 
@@ -364,15 +352,15 @@ html[data-theme="dark"] .ctPage {
   flex-direction: column;
   gap: 2px;
   padding: 12px 14px;
-  border-radius: 14px;
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.95);
-  color: #14161f;
+  color: #0f172a;
   font-size: 14px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
 }
 
 .ctRating {
-  color: #14161f;
+  color: #0f172a;
 }
 
 .ctRating span {
@@ -385,7 +373,7 @@ html[data-theme="dark"] .ctPage {
 }
 
 .ctPage .ctMapCard a {
-  color: #4a8cff;
+  color: var(--mb-brand);
   font-weight: 500;
 }
 
@@ -396,7 +384,7 @@ html[data-theme="dark"] .ctPage {
 .ctStore {
   padding: 20px;
   border: 1px solid var(--ct2-border);
-  border-radius: 20px;
+  border-radius: 14px;
   background: var(--ct2-surface);
 }
 
@@ -458,7 +446,7 @@ html[data-theme="dark"] .ctPage {
 
 .ctFaqList {
   border: 1px solid var(--ct2-border);
-  border-radius: 20px;
+  border-radius: 14px;
   background: var(--ct2-surface);
   overflow: hidden;
 }

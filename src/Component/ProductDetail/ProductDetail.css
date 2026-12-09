@@ -1,14 +1,14 @@
 /* Product page — same tokens and width as the shop, cart and wishlist pages */
 .pdPage {
-  --pd-text: #14161f;
-  --pd-muted: #6b6f80;
-  --pd-border: #e6e7ee;
-  --pd-surface: #fff;
-  --pd-soft: #f4f5fa;
-  --pd-purple: #8b5cf6;
-  --pd-red: #ff4d4d;
+  --pd-text: var(--mb-ink);
+  --pd-muted: var(--mb-muted);
+  --pd-border: var(--mb-line);
+  --pd-surface: var(--mb-surface);
+  --pd-soft: var(--mb-soft);
+  --pd-purple: var(--mb-brand);
+  --pd-red: var(--mb-sale);
   --pd-green: #16a34a;
-  --pd-gradient: linear-gradient(135deg, #4a8cff, #8b5cf6 50%, #ff4d4d);
+  --pd-gradient: var(--mb-brand);
 
   max-width: 1240px;
   min-height: 70vh;
@@ -16,16 +16,6 @@
   padding: 24px 24px 70px;
   color: var(--pd-text);
 }
-
-html[data-theme="dark"] .pdPage {
-  --pd-text: #eceef7;
-  --pd-muted: #a3a8c3;
-  --pd-border: rgba(255, 255, 255, 0.1);
-  --pd-surface: #151827;
-  --pd-soft: #1c2033;
-  --pd-green: #4ade80;
-}
-
 .pdPage button {
   font-family: inherit;
   cursor: pointer;
@@ -81,7 +71,7 @@ html[data-theme="dark"] .pdPage {
 .pdBadges span {
   padding: 4px 12px;
   border-radius: 999px;
-  background: #14161f;
+  background: #0f172a;
   color: #fff;
   font-size: 13px;
   font-weight: 500;
@@ -96,7 +86,7 @@ html[data-theme="dark"] .pdPage {
   aspect-ratio: 1 / 1;
   padding: 40px;
   border: 1px solid var(--pd-border);
-  border-radius: 28px;
+  border-radius: 18px;
   background: #fff;
   overflow: hidden;
   cursor: zoom-in;
@@ -196,7 +186,7 @@ html[data-theme="dark"] .pdPage {
   flex-shrink: 0;
   align-items: center;
   border: 1px solid var(--pd-border);
-  border-radius: 14px;
+  border-radius: 10px;
   background: var(--pd-soft);
 }
 
@@ -231,7 +221,7 @@ html[data-theme="dark"] .pdPage {
   gap: 8px;
   padding: 13px 20px;
   border: none;
-  border-radius: 14px;
+  border-radius: 10px;
   font-size: 16px;
   font-weight: 600;
   text-decoration: none;
@@ -255,12 +245,12 @@ html[data-theme="dark"] .pdPage {
 .pdBtnPrimary {
   background: var(--pd-gradient);
   color: #fff;
-  box-shadow: 0 10px 24px rgba(139, 92, 246, 0.3);
+  box-shadow: 0 5px 12px rgba(15, 23, 42, 0.12);
 }
 
 .pdBtnPrimary:hover {
   color: #fff;
-  box-shadow: 0 14px 30px rgba(139, 92, 246, 0.42);
+  box-shadow: 0 7px 15px rgba(15, 23, 42, 0.12);
 }
 
 .pdInCart {
@@ -316,7 +306,7 @@ html[data-theme="dark"] .pdPage {
   margin: 26px 0 0;
   padding: 0;
   border: 1px solid var(--pd-border);
-  border-radius: 18px;
+  border-radius: 12px;
   list-style: none;
 }
 
@@ -378,7 +368,7 @@ html[data-theme="dark"] .pdPage {
 .pdSpecs {
   margin: 0;
   border: 1px solid var(--pd-border);
-  border-radius: 18px;
+  border-radius: 12px;
   overflow: hidden;
 }
 
@@ -444,7 +434,7 @@ html[data-theme="dark"] .pdPage {
   gap: 8px;
   padding: 80px 20px;
   border: 1px dashed var(--pd-border);
-  border-radius: 24px;
+  border-radius: 16px;
   text-align: center;
 }
 
@@ -539,7 +529,7 @@ html[data-theme="dark"] .pdPage {
 
   .pdZoom {
     padding: 24px;
-    border-radius: 22px;
+    border-radius: 16px;
   }
 
   .pdPrice {
@@ -621,7 +611,7 @@ html[data-theme="dark"] .pdPage {
   gap: 10px;
   padding: 12px 14px;
   border: 1px solid var(--pd-border);
-  border-radius: 14px;
+  border-radius: 10px;
   background: var(--pd-soft);
 }
 

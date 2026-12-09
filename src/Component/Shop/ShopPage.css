@@ -1,13 +1,13 @@
 /* Shop page — same design tokens as the home and search pages (logo colours: blue → purple → red) */
 .shopPage {
-  --sh-text: #14161f;
-  --sh-muted: #6b6f80;
-  --sh-border: #e6e7ee;
-  --sh-surface: #fff;
-  --sh-soft: #f4f5fa;
-  --sh-purple: #8b5cf6;
-  --sh-gradient: linear-gradient(135deg, #4a8cff, #8b5cf6 50%, #ff4d4d);
-  --sh-shadow: 0 16px 34px rgba(20, 22, 31, 0.12);
+  --sh-text: var(--mb-ink);
+  --sh-muted: var(--mb-muted);
+  --sh-border: var(--mb-line);
+  --sh-surface: var(--mb-surface);
+  --sh-soft: var(--mb-soft);
+  --sh-purple: var(--mb-brand);
+  --sh-gradient: var(--mb-brand);
+  --sh-shadow: var(--mb-shadow-lg);
 
   max-width: 1240px;
   min-height: 70vh;
@@ -15,16 +15,6 @@
   padding: 28px 24px 70px;
   color: var(--sh-text);
 }
-
-html[data-theme="dark"] .shopPage {
-  --sh-text: #eceef7;
-  --sh-muted: #a3a8c3;
-  --sh-border: rgba(255, 255, 255, 0.1);
-  --sh-surface: #151827;
-  --sh-soft: #1c2033;
-  --sh-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
-}
-
 .shopPage button {
   font-family: inherit;
   cursor: pointer;
@@ -88,7 +78,7 @@ html[data-theme="dark"] .shopPage {
   flex-direction: column;
   max-height: calc(100vh - 116px);
   border: 1px solid var(--sh-border);
-  border-radius: 20px;
+  border-radius: 14px;
   background: var(--sh-surface);
   overflow: hidden;
 }
@@ -395,7 +385,7 @@ html[data-theme="dark"] .shopPage {
 .shopEmpty {
   padding: 60px 20px;
   border: 1px dashed var(--sh-border);
-  border-radius: 20px;
+  border-radius: 14px;
   text-align: center;
 }
 
@@ -513,7 +503,7 @@ html[data-theme="dark"] .shopPage {
     width: 100%;
     padding: 13px;
     border: none;
-    border-radius: 14px;
+    border-radius: 10px;
     background: var(--sh-gradient);
     color: #fff;
     font-size: 15px;

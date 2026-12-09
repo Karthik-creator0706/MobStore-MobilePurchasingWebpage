@@ -84,7 +84,6 @@ function Footer() {
 
     return (
         <footer className='siteFooter'>
-            <div className='footerGlow' aria-hidden="true"></div>
 
             {/* newsletter */}
             <div className='footerNews'>

@@ -1,15 +1,15 @@
 /* Cart page — same tokens and width as the shop and wishlist pages */
 .cartPage {
-  --ct-text: #14161f;
-  --ct-muted: #6b6f80;
-  --ct-border: #e6e7ee;
-  --ct-surface: #fff;
-  --ct-soft: #f4f5fa;
-  --ct-purple: #8b5cf6;
-  --ct-red: #ff4d4d;
+  --ct-text: var(--mb-ink);
+  --ct-muted: var(--mb-muted);
+  --ct-border: var(--mb-line);
+  --ct-surface: var(--mb-surface);
+  --ct-soft: var(--mb-soft);
+  --ct-purple: var(--mb-brand);
+  --ct-red: var(--mb-sale);
   --ct-green: #16a34a;
-  --ct-gradient: linear-gradient(135deg, #4a8cff, #8b5cf6 50%, #ff4d4d);
-  --ct-shadow: 0 16px 34px rgba(20, 22, 31, 0.1);
+  --ct-gradient: var(--mb-brand);
+  --ct-shadow: var(--mb-shadow-lg);
 
   max-width: 1240px;
   min-height: 70vh;
@@ -17,17 +17,6 @@
   padding: 28px 24px 70px;
   color: var(--ct-text);
 }
-
-html[data-theme="dark"] .cartPage {
-  --ct-text: #eceef7;
-  --ct-muted: #a3a8c3;
-  --ct-border: rgba(255, 255, 255, 0.1);
-  --ct-surface: #151827;
-  --ct-soft: #1c2033;
-  --ct-green: #4ade80;
-  --ct-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
-}
-
 .cartPage button {
   font-family: inherit;
   cursor: pointer;
@@ -92,13 +81,13 @@ html[data-theme="dark"] .cartPage {
   gap: 20px;
   padding: 16px;
   border: 1px solid var(--ct-border);
-  border-radius: 20px;
+  border-radius: 14px;
   background: var(--ct-surface);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .cartItem:hover {
-  border-color: rgba(139, 92, 246, 0.35);
+  border-color: rgba(37, 99, 235, 0.35);
   box-shadow: var(--ct-shadow);
 }
 
@@ -107,7 +96,7 @@ html[data-theme="dark"] .cartPage {
   display: block;
   height: 130px;
   padding: 10px;
-  border-radius: 14px;
+  border-radius: 10px;
   background: #fff;
 }
 
@@ -289,7 +278,7 @@ html[data-theme="dark"] .cartPage {
   top: 96px;
   padding: 22px;
   border: 1px solid var(--ct-border);
-  border-radius: 22px;
+  border-radius: 16px;
   background: var(--ct-surface);
 }
 
@@ -302,7 +291,7 @@ html[data-theme="dark"] .cartPage {
 .cartAddress {
   padding: 14px;
   border: 1px solid var(--ct-border);
-  border-radius: 14px;
+  border-radius: 10px;
   background: var(--ct-soft);
   transition: border-color 0.2s ease;
 }
@@ -463,7 +452,7 @@ html[data-theme="dark"] .cartPage {
   gap: 8px;
   padding: 12px 22px;
   border: 1px solid transparent;
-  border-radius: 14px;
+  border-radius: 10px;
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
@@ -482,12 +471,12 @@ html[data-theme="dark"] .cartPage {
 .cartBtnPrimary {
   background: var(--ct-gradient);
   color: #fff;
-  box-shadow: 0 10px 24px rgba(139, 92, 246, 0.3);
+  box-shadow: 0 5px 12px rgba(15, 23, 42, 0.12);
 }
 
 .cartBtnPrimary:hover {
   color: #fff;
-  box-shadow: 0 14px 30px rgba(139, 92, 246, 0.42);
+  box-shadow: 0 7px 15px rgba(15, 23, 42, 0.12);
 }
 
 .cartBtnGhost {
@@ -517,10 +506,8 @@ html[data-theme="dark"] .cartPage {
   align-items: center;
   padding: 56px 20px;
   border: 1px dashed var(--ct-border);
-  border-radius: 24px;
-  background:
-    radial-gradient(420px 220px at 50% 0%, rgba(139, 92, 246, 0.1), transparent 70%),
-    var(--ct-soft);
+  border-radius: 16px;
+  background: var(--ct-soft);
   text-align: center;
 }
 
@@ -534,11 +521,11 @@ html[data-theme="dark"] .cartPage {
   background: var(--ct-gradient);
   color: #fff;
   font-size: 30px;
-  box-shadow: 0 12px 28px rgba(139, 92, 246, 0.3);
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
 }
 
 .cartDoneIcon {
-  background: linear-gradient(135deg, #22c55e, #16a34a);
+  background: var(--mb-ok);
   box-shadow: 0 12px 28px rgba(22, 163, 74, 0.3);
   animation: cartPop 0.45s ease;
 }
@@ -572,7 +559,7 @@ html[data-theme="dark"] .cartPage {
   margin: 0 0 24px;
   padding: 6px 18px;
   border: 1px solid var(--ct-border);
-  border-radius: 16px;
+  border-radius: 12px;
   background: var(--ct-surface);
   text-align: left;
 }

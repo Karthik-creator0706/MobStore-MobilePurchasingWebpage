@@ -18,7 +18,7 @@
 .offer1 {
    width: 1200px;
    height: 600px;
-   border-radius: 20px;
+   border-radius: 14px;
 }
 
 .slick-arrow.slick-prev,
@@ -40,7 +40,6 @@
 .slick-next::before{
     display: none;
 }
-
 
 .offer1:hover{
     border: 2px solid gray;

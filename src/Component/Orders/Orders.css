@@ -1,16 +1,16 @@
 /* My orders + admin orders — same tokens as the other store pages */
 .ordPage {
-  --od-text: #14161f;
-  --od-muted: #6b6f80;
-  --od-border: #e6e7ee;
-  --od-surface: #fff;
-  --od-soft: #f4f5fa;
-  --od-purple: #8b5cf6;
-  --od-blue: #4a8cff;
+  --od-text: var(--mb-ink);
+  --od-muted: var(--mb-muted);
+  --od-border: var(--mb-line);
+  --od-surface: var(--mb-surface);
+  --od-soft: var(--mb-soft);
+  --od-purple: var(--mb-brand);
+  --od-blue: var(--mb-brand);
   --od-red: #ef4444;
   --od-green: #16a34a;
   --od-amber: #d97706;
-  --od-gradient: linear-gradient(135deg, #4a8cff, #8b5cf6 50%, #ff4d4d);
+  --od-gradient: var(--mb-brand);
 
   max-width: 900px;
   min-height: 70vh;
@@ -22,18 +22,6 @@
 .ordPage.wide {
   max-width: 1040px;
 }
-
-html[data-theme="dark"] .ordPage {
-  --od-text: #eceef7;
-  --od-muted: #a3a8c3;
-  --od-border: rgba(255, 255, 255, 0.1);
-  --od-surface: #151827;
-  --od-soft: #1c2033;
-  --od-red: #f87171;
-  --od-green: #4ade80;
-  --od-amber: #fbbf24;
-}
-
 .ordPage button,
 .ordPage select,
 .ordPage input {
@@ -176,7 +164,7 @@ html[data-theme="dark"] .ordPage {
   flex-direction: column;
   padding: 16px;
   border: 1px solid var(--od-border);
-  border-radius: 16px;
+  border-radius: 12px;
   background: var(--od-soft);
 }
 
@@ -269,7 +257,7 @@ html[data-theme="dark"] .ordPage {
 .ordCard {
   padding: 20px;
   border: 1px solid var(--od-border);
-  border-radius: 20px;
+  border-radius: 14px;
   background: var(--od-surface);
 }
 
@@ -299,7 +287,7 @@ html[data-theme="dark"] .ordPage {
   white-space: nowrap;
 }
 
-.ordStatus.placed { background: rgba(74, 140, 255, 0.14); color: var(--od-blue); }
+.ordStatus.placed { background: rgba(37, 99, 235, 0.14); color: var(--od-blue); }
 .ordStatus.shipped { background: rgba(217, 119, 6, 0.14); color: var(--od-amber); }
 .ordStatus.delivered { background: rgba(22, 163, 74, 0.12); color: var(--od-green); }
 .ordStatus.cancelled { background: rgba(239, 68, 68, 0.12); color: var(--od-red); }
@@ -554,7 +542,7 @@ html[data-theme="dark"] .ordPage {
   margin-top: 24px;
   padding: 70px 20px;
   border: 1px dashed var(--od-border);
-  border-radius: 20px;
+  border-radius: 14px;
   color: var(--od-muted);
   text-align: center;
 }

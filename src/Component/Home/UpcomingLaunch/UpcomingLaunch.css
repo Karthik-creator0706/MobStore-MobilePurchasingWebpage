@@ -18,7 +18,7 @@
 .launch1 {
    width: 1210px;
    height: 600px;
-   border-radius: 20px;
+   border-radius: 14px;
 }
 
 .slick-arrow.slick-prev,
@@ -40,7 +40,6 @@
 .slick-next::before{
     display: none;
 }
-
 
 .launch1:hover{
     border: 2px solid gray;

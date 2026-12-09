@@ -1,19 +1,20 @@
-/* colours from the mob logo — the header is dark in both site themes */
+/* Header: clean bar that follows the site theme, colours from the shared --mb-* tokens */
 .promoStrip,
 .navbar {
-  --nav-bg: rgba(11, 13, 23, 0.9);
-  --nav-surface: #141726;
-  --nav-surface-2: #1b1f33;
-  --nav-text: #f2f3fa;
-  --nav-dim: #b8bbd3;
-  --nav-muted: #8a8fab;
-  --nav-border: rgba(255, 255, 255, 0.1);
-  --nav-hover: rgba(255, 255, 255, 0.08);
-  --nav-blue: #4a8cff;
-  --nav-purple: #8b5cf6;
-  --nav-red: #ff4d4d;
-  --nav-gradient: linear-gradient(135deg, var(--nav-blue), var(--nav-purple) 50%, var(--nav-red));
-  --nav-flow: linear-gradient(90deg, var(--nav-blue), var(--nav-purple), var(--nav-red), var(--nav-purple), var(--nav-blue));
+  --nav-bg: rgba(255, 255, 255, 0.94);
+  --nav-surface: var(--mb-surface);
+  --nav-surface-2: var(--mb-soft);
+  --nav-text: var(--mb-ink);
+  --nav-dim: var(--mb-text);
+  --nav-muted: var(--mb-muted);
+  --nav-border: var(--mb-line);
+  --nav-hover: var(--mb-soft);
+  --nav-blue: var(--mb-brand);
+  --nav-red: var(--mb-sale);
+}
+
+html[data-theme="dark"] .navbar {
+  --nav-bg: rgba(11, 17, 32, 0.92);
 }
 
 /* ================= promo strip ================= */
@@ -25,13 +26,10 @@
   justify-content: center;
   height: 38px;
   padding: 0 48px;
-  background: var(--nav-flow);
-  background-size: 300% 100%;
-  animation: navFlow 12s linear infinite;
-  color: #fff;
-  font-size: 13.5px;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-size: 13px;
   font-weight: 500;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
   overflow: hidden;
 }
 
@@ -59,7 +57,7 @@
   gap: 4px;
   padding: 3px 10px;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.12);
   color: #fff;
   font-weight: 600;
   text-decoration: none;
@@ -67,7 +65,7 @@
 }
 
 .promoCta:hover {
-  background: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.22);
 }
 
 .promoCta svg {
@@ -118,11 +116,6 @@
   background: rgba(255, 255, 255, 0.2);
 }
 
-@keyframes navFlow {
-  from { background-position: 0% 0; }
-  to { background-position: 300% 0; }
-}
-
 /* ================= header bar ================= */
 
 .navbar {
@@ -136,34 +129,20 @@
   transition: box-shadow 0.3s ease;
 }
 
-/* glowing animated gradient border: blurred glow + crisp line */
-.navbar::before,
+/* hairline under the header */
 .navbar::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  background: var(--nav-flow);
-  background-size: 300% 100%;
-  animation: navFlow 8s linear infinite;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.navbar::before {
-  bottom: -4px;
-  height: 8px;
-  filter: blur(10px);
-  opacity: 0.7;
-}
-
-.navbar::after {
   bottom: 0;
-  height: 2px;
+  height: 1px;
+  background: var(--nav-border);
+  pointer-events: none;
 }
 
 .navbar.scrolled {
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--mb-shadow);
 }
 
 /* content sits above the glow line so tooltips / dropdowns aren't crossed by it */
@@ -197,8 +176,7 @@
   flex-shrink: 0;
   width: 140px;
   height: 46px;
-  transition: transform 0.3s ease, filter 0.3s ease;
-  filter: drop-shadow(0 0 14px rgba(139, 92, 246, 0.35));
+  transition: opacity 0.2s ease;
 }
 
 .navLogo img {
@@ -211,8 +189,7 @@
 }
 
 .navLogo:hover {
-  transform: scale(1.06) rotate(-2deg);
-  filter: drop-shadow(0 0 20px rgba(255, 77, 77, 0.5));
+  opacity: 0.85;
 }
 
 /* ---------- links ---------- */
@@ -229,46 +206,43 @@
 .navLink {
   position: relative;
   display: block;
-  padding: 10px 15px;
-  border-radius: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
   color: var(--nav-dim);
   font-size: 15px;
   font-weight: 500;
-  letter-spacing: 0.3px;
   text-decoration: none;
   transition: color 0.25s ease, background 0.25s ease;
 }
 
 .navLink:hover {
-  color: var(--nav-text);
-  background: var(--nav-hover);
+  color: var(--nav-blue);
 }
 
 .navLink::after {
   content: "";
   position: absolute;
   left: 50%;
-  bottom: 3px;
+  bottom: 2px;
   width: 0;
-  height: 3px;
-  border-radius: 3px;
-  background: var(--nav-gradient);
-  box-shadow: 0 0 10px rgba(139, 92, 246, 0.8);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--nav-blue);
   transform: translateX(-50%);
   transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .navLink:hover::after {
-  width: 18px;
+  width: calc(100% - 28px);
 }
 
 .navLink.active {
-  color: #fff;
+  color: var(--nav-text);
   font-weight: 600;
 }
 
 .navLink.active::after {
-  width: 26px;
+  width: calc(100% - 28px);
 }
 
 /* ---------- search ---------- */
@@ -289,20 +263,20 @@
   height: 44px;
   padding: 0 12px 0 40px;
   border: 1px solid var(--nav-border);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  background: var(--nav-surface-2);
   transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, max-width 0.35s ease;
 }
 
 .navSearch:hover {
-  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--mb-line-strong);
 }
 
 .navSearch:focus-within {
   max-width: 400px;
   border-color: var(--nav-blue);
-  background: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 0 0 4px rgba(74, 140, 255, 0.18), 0 0 24px rgba(139, 92, 246, 0.25);
+  background: var(--nav-surface);
+  box-shadow: 0 0 0 4px var(--mb-ring);
 }
 
 .navSearchIcon {
@@ -373,9 +347,9 @@
   min-width: 300px;
   padding: 6px;
   border: 1px solid var(--nav-border);
-  border-radius: 16px;
+  border-radius: 12px;
   background: var(--nav-surface);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--mb-shadow-lg);
   animation: navDrop 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   z-index: 5;
 }
@@ -387,7 +361,7 @@
   width: 100%;
   padding: 8px 10px;
   border: none;
-  border-radius: 12px;
+  border-radius: 8px;
   background: none;
   color: var(--nav-text);
   text-align: left;
@@ -403,7 +377,7 @@
   height: 42px;
   flex-shrink: 0;
   padding: 3px;
-  border-radius: 10px;
+  border-radius: 8px;
   background: #fff;
   object-fit: contain;
 }
@@ -484,16 +458,16 @@
   border: none;
   border-radius: 50%;
   background: none;
-  color: var(--nav-text);
+  color: var(--nav-dim);
   font-size: 21px;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .navIcon:hover {
   background: var(--nav-hover);
-  transform: translateY(-2px);
+  color: var(--nav-blue);
 }
 
 .navHeart:hover {
@@ -501,7 +475,7 @@
 }
 
 .navTheme:hover {
-  color: #ffd166;
+  color: var(--mb-warn);
 }
 
 .navThemeIcon {
@@ -521,9 +495,9 @@
   top: calc(100% + 8px);
   left: 50%;
   padding: 5px 10px;
-  border-radius: 8px;
-  background: #fff;
-  color: #111;
+  border-radius: 6px;
+  background: #0f172a;
+  color: #fff;
   font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
@@ -531,7 +505,7 @@
   pointer-events: none;
   transform: translate(-50%, -4px);
   transition: opacity 0.2s ease, transform 0.2s ease;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--mb-shadow);
   z-index: 10;
 }
 
@@ -547,10 +521,9 @@
   min-width: 19px;
   height: 19px;
   padding: 0 5px;
-  border: 2px solid #0b0d17;
+  border: 2px solid var(--nav-surface);
   border-radius: 10px;
-  background: var(--nav-gradient);
-  box-shadow: 0 0 12px rgba(255, 77, 77, 0.6);
+  background: var(--nav-red);
   color: #fff;
   font-size: 10.5px;
   font-weight: 700;
@@ -642,7 +615,7 @@
     padding: 12px 16px 18px;
     background: var(--nav-surface);
     border-bottom: 1px solid var(--nav-border);
-    box-shadow: 0 24px 40px rgba(0, 0, 0, 0.4);
+    box-shadow: var(--mb-shadow-lg);
     opacity: 0;
     visibility: hidden;
     transform: translateY(-8px);
@@ -661,9 +634,12 @@
   }
 
   .navLink::after {
-    left: 12px;
-    bottom: 8px;
-    transform: none;
+    display: none;
+  }
+
+  .navLink.active {
+    background: var(--mb-brand-soft);
+    color: var(--nav-blue);
   }
 
   .navIcon[data-tip]::after {
@@ -757,7 +733,6 @@
   .promoStrip *,
   .navbar,
   .navbar *,
-  .navbar::before,
   .navbar::after {
     animation: none !important;
     transition: none !important;

@@ -1,29 +1,19 @@
 /* About page — same tokens and width as the other store pages */
 .aboutPage {
-  --ab-text: #14161f;
-  --ab-muted: #6b6f80;
-  --ab-border: #e6e7ee;
-  --ab-surface: #fff;
-  --ab-soft: #f4f5fa;
-  --ab-purple: #8b5cf6;
-  --ab-gradient: linear-gradient(135deg, #4a8cff, #8b5cf6 50%, #ff4d4d);
-  --ab-shadow: 0 16px 34px rgba(20, 22, 31, 0.12);
+  --ab-text: var(--mb-ink);
+  --ab-muted: var(--mb-muted);
+  --ab-border: var(--mb-line);
+  --ab-surface: var(--mb-surface);
+  --ab-soft: var(--mb-soft);
+  --ab-purple: var(--mb-brand);
+  --ab-gradient: var(--mb-brand);
+  --ab-shadow: var(--mb-shadow-lg);
 
   max-width: 1240px;
   margin: 0 auto;
   padding: 32px 24px 70px;
   color: var(--ab-text);
 }
-
-html[data-theme="dark"] .aboutPage {
-  --ab-text: #eceef7;
-  --ab-muted: #a3a8c3;
-  --ab-border: rgba(255, 255, 255, 0.1);
-  --ab-surface: #151827;
-  --ab-soft: #1c2033;
-  --ab-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
-}
-
 .aboutPage h1,
 .aboutPage h2,
 .aboutPage h3 {
@@ -32,10 +22,7 @@ html[data-theme="dark"] .aboutPage {
 
 .abEyebrow {
   display: inline-block;
-  background: var(--ab-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--mb-brand);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 1.2px;
@@ -43,10 +30,7 @@ html[data-theme="dark"] .aboutPage {
 }
 
 .abGradient {
-  background: var(--ab-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--mb-brand);
 }
 
 .abIcon {
@@ -55,7 +39,7 @@ html[data-theme="dark"] .aboutPage {
   place-items: center;
   width: 52px;
   height: 52px;
-  border-radius: 16px;
+  border-radius: 12px;
   background: var(--ab-gradient);
   color: #fff;
   font-size: 24px;
@@ -82,7 +66,7 @@ html[data-theme="dark"] .aboutPage {
   gap: 8px;
   padding: 13px 24px;
   border: 1px solid transparent;
-  border-radius: 14px;
+  border-radius: 10px;
   font-size: 16px;
   font-weight: 600;
   text-decoration: none;
@@ -97,7 +81,7 @@ html[data-theme="dark"] .aboutPage {
 .abBtnPrimary:hover {
   background: var(--ab-gradient);
   color: #fff;
-  box-shadow: 0 10px 24px rgba(139, 92, 246, 0.35);
+  box-shadow: 0 5px 12px rgba(15, 23, 42, 0.12);
 }
 
 .abBtnPrimary:hover {
@@ -114,7 +98,7 @@ html[data-theme="dark"] .aboutPage {
 .abBtnLight,
 .abBtnLight:hover {
   background: #fff;
-  color: #14161f;
+  color: #0f172a;
 }
 
 .abBtnOutline,
@@ -157,7 +141,7 @@ html[data-theme="dark"] .aboutPage {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  border-radius: 28px;
+  border-radius: 18px;
   box-shadow: 0 30px 60px rgba(20, 22, 31, 0.22);
 }
 
@@ -169,9 +153,9 @@ html[data-theme="dark"] .aboutPage {
   align-items: center;
   gap: 8px;
   padding: 10px 16px;
-  border-radius: 14px;
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.92);
-  color: #14161f;
+  color: #0f172a;
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -180,7 +164,7 @@ html[data-theme="dark"] .aboutPage {
 }
 
 .abHeroBadge:hover {
-  color: #14161f;
+  color: #0f172a;
   transform: translateY(-2px);
 }
 
@@ -196,7 +180,7 @@ html[data-theme="dark"] .aboutPage {
   margin: 48px 0 0;
   padding: 0;
   border: 1px solid var(--ab-border);
-  border-radius: 22px;
+  border-radius: 16px;
   background: var(--ab-soft);
   list-style: none;
 }
@@ -214,10 +198,7 @@ html[data-theme="dark"] .aboutPage {
 }
 
 .abStats strong {
-  background: var(--ab-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--mb-brand);
   font-size: 34px;
   font-weight: 800;
   line-height: 1.1;
@@ -279,10 +260,8 @@ html[data-theme="dark"] .aboutPage {
 .abPurposeCard {
   padding: 28px;
   border: 1px solid var(--ab-border);
-  border-radius: 22px;
-  background:
-    radial-gradient(340px 200px at 100% 0%, rgba(139, 92, 246, 0.1), transparent 70%),
-    var(--ab-surface);
+  border-radius: 16px;
+  background: var(--ab-surface);
 }
 
 .abPurposeCard h3 {
@@ -310,7 +289,7 @@ html[data-theme="dark"] .aboutPage {
   gap: 14px;
   padding: 22px;
   border: 1px solid var(--ab-border);
-  border-radius: 20px;
+  border-radius: 14px;
   background: var(--ab-surface);
 }
 
@@ -348,7 +327,7 @@ html[data-theme="dark"] .aboutPage {
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: top;
-  border-radius: 28px;
+  border-radius: 18px;
 }
 
 .abCompanyText > p {
@@ -373,7 +352,7 @@ html[data-theme="dark"] .aboutPage {
   gap: 12px;
   padding: 14px;
   border: 1px solid var(--ab-border);
-  border-radius: 16px;
+  border-radius: 12px;
   background: var(--ab-surface);
 }
 
@@ -410,7 +389,7 @@ html[data-theme="dark"] .aboutPage {
   height: 96px;
   padding: 14px 20px;
   border: 1px solid var(--ab-border);
-  border-radius: 18px;
+  border-radius: 12px;
   background: #fff;
   overflow: hidden;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
@@ -418,7 +397,7 @@ html[data-theme="dark"] .aboutPage {
 
 .abBrand:hover {
   transform: translateY(-3px);
-  border-color: rgba(139, 92, 246, 0.45);
+  border-color: rgba(37, 99, 235, 0.45);
   box-shadow: var(--ab-shadow);
 }
 
@@ -430,7 +409,7 @@ html[data-theme="dark"] .aboutPage {
 }
 
 .abBrandWord {
-  color: #14161f;
+  color: #0f172a;
   font-size: 20px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -446,10 +425,8 @@ html[data-theme="dark"] .aboutPage {
   gap: 24px;
   margin-top: 80px;
   padding: 40px 44px;
-  border-radius: 28px;
-  background:
-    radial-gradient(400px 240px at 100% 0%, rgba(255, 255, 255, 0.18), transparent 70%),
-    var(--ab-gradient);
+  border-radius: 18px;
+  background: var(--ab-gradient);
   color: #fff;
 }
 

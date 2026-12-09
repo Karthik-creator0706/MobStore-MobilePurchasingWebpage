@@ -1,29 +1,19 @@
-/* Shared styles for the home page sections — colours follow the mob logo (blue → purple → red) */
+/* Shared styles for the home page sections — colours come from the shared --mb-* tokens */
 .homePage {
-  --hp-text: #14161f;
-  --hp-muted: #6b6f80;
-  --hp-border: #e6e7ee;
-  --hp-surface: #fff;
-  --hp-soft: #f4f5fa;
-  --hp-blue: #4a8cff;
-  --hp-purple: #8b5cf6;
-  --hp-red: #ff4d4d;
-  --hp-gradient: linear-gradient(135deg, var(--hp-blue), var(--hp-purple) 50%, var(--hp-red));
-  --hp-shadow: 0 16px 34px rgba(20, 22, 31, 0.12);
+  --hp-text: var(--mb-ink);
+  --hp-muted: var(--mb-muted);
+  --hp-border: var(--mb-line);
+  --hp-surface: var(--mb-surface);
+  --hp-soft: var(--mb-soft);
+  --hp-blue: var(--mb-brand);
+  --hp-purple: var(--mb-brand);
+  --hp-red: var(--mb-sale);
+  --hp-gradient: var(--mb-brand);
+  --hp-shadow: var(--mb-shadow-lg);
 
   color: var(--hp-text);
   padding-bottom: 20px;
 }
-
-html[data-theme="dark"] .homePage {
-  --hp-text: #eceef7;
-  --hp-muted: #a3a8c3;
-  --hp-border: rgba(255, 255, 255, 0.1);
-  --hp-surface: #151827;
-  --hp-soft: #1c2033;
-  --hp-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
-}
-
 .homeSection {
   max-width: 1280px;
   margin: 0 auto;
@@ -43,10 +33,7 @@ html[data-theme="dark"] .homePage {
 .sectionEyebrow {
   display: inline-block;
   margin-bottom: 4px;
-  background: var(--hp-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--mb-brand);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 1.2px;
@@ -125,7 +112,7 @@ html[data-theme="dark"] .homePage {
   border: none;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.92);
-  color: #14161f;
+  color: #0f172a;
   font-size: 22px;
   line-height: 1;
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
@@ -135,7 +122,7 @@ html[data-theme="dark"] .homePage {
 .homePage .slick-arrow.homeArrow:hover,
 .homePage .slick-arrow.homeArrow:focus-visible {
   background: #fff;
-  color: #14161f;
+  color: #0f172a;
   transform: translate(0, -50%) scale(1.08);
 }
 
@@ -192,7 +179,7 @@ html[data-theme="dark"] .homePage {
 .posterCard {
   display: block;
   border: 1px solid var(--hp-border);
-  border-radius: 22px;
+  border-radius: 16px;
   background: var(--hp-surface);
   overflow: hidden;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -246,7 +233,7 @@ html[data-theme="dark"] .homePage {
 
   .homeBanner img,
   .homeBanner .slick-slide a {
-    border-radius: 18px;
+    border-radius: 12px;
   }
 
   .homeBanner img {

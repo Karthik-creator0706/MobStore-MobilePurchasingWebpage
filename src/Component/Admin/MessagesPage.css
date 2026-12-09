@@ -1,15 +1,15 @@
 /* Admin: customer messages — same tokens and width as the other store pages */
 .msgPage {
-  --mg-text: #14161f;
-  --mg-muted: #6b6f80;
-  --mg-border: #e6e7ee;
-  --mg-surface: #fff;
-  --mg-soft: #f4f5fa;
-  --mg-purple: #8b5cf6;
-  --mg-blue: #4a8cff;
+  --mg-text: var(--mb-ink);
+  --mg-muted: var(--mb-muted);
+  --mg-border: var(--mb-line);
+  --mg-surface: var(--mb-surface);
+  --mg-soft: var(--mb-soft);
+  --mg-purple: var(--mb-brand);
+  --mg-blue: var(--mb-brand);
   --mg-red: #ef4444;
   --mg-green: #16a34a;
-  --mg-gradient: linear-gradient(135deg, #4a8cff, #8b5cf6 50%, #ff4d4d);
+  --mg-gradient: var(--mb-brand);
 
   max-width: 1040px;
   min-height: 70vh;
@@ -17,17 +17,6 @@
   padding: 28px 24px 70px;
   color: var(--mg-text);
 }
-
-html[data-theme="dark"] .msgPage {
-  --mg-text: #eceef7;
-  --mg-muted: #a3a8c3;
-  --mg-border: rgba(255, 255, 255, 0.1);
-  --mg-surface: #151827;
-  --mg-soft: #1c2033;
-  --mg-red: #f87171;
-  --mg-green: #4ade80;
-}
-
 .msgPage button,
 .msgPage select,
 .msgPage input {
@@ -261,7 +250,7 @@ html[data-theme="dark"] .msgPage {
   gap: 14px;
   padding: 18px;
   border: 1px solid var(--mg-border);
-  border-radius: 18px;
+  border-radius: 12px;
   background: var(--mg-surface);
 }
 
@@ -314,7 +303,7 @@ html[data-theme="dark"] .msgPage {
 }
 
 .msgStatus.new {
-  background: rgba(74, 140, 255, 0.14);
+  background: rgba(37, 99, 235, 0.14);
   color: var(--mg-blue);
 }
 
@@ -390,7 +379,7 @@ html[data-theme="dark"] .msgPage {
   gap: 8px;
   padding: 70px 20px;
   border: 1px dashed var(--mg-border);
-  border-radius: 20px;
+  border-radius: 14px;
   color: var(--mg-muted);
   text-align: center;
 }

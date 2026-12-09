@@ -1,24 +1,16 @@
 /* Privacy & Terms — a readable, narrow text page */
 .lgPage {
-  --lg-text: #14161f;
-  --lg-muted: #5d6273;
-  --lg-border: #e6e7ee;
-  --lg-soft: #f4f5fa;
-  --lg-purple: #8b5cf6;
+  --lg-text: var(--mb-ink);
+  --lg-muted: var(--mb-muted);
+  --lg-border: var(--mb-line);
+  --lg-soft: var(--mb-soft);
+  --lg-purple: var(--mb-brand);
 
   max-width: 780px;
   margin: 0 auto;
   padding: 32px 24px 80px;
   color: var(--lg-text);
 }
-
-html[data-theme="dark"] .lgPage {
-  --lg-text: #eceef7;
-  --lg-muted: #a3a8c3;
-  --lg-border: rgba(255, 255, 255, 0.1);
-  --lg-soft: #1c2033;
-}
-
 .lgBack {
   display: inline-flex;
   align-items: center;

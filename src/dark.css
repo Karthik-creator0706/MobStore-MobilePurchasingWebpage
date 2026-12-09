@@ -1,22 +1,42 @@
 /* Dark theme — active when <html data-theme="dark">.
-   This file only sets the page background and base colours. Each page and shared
-   component switches its own colours through tokens in its CSS file (Home.css,
-   ShopPage.css, ProductCard.css, CartPage.css, CategoriesPage.css, AboutPage.css,
-   ContactPage.css, …). The login page, header and footer are always dark. */
+   Only the shared --mb-* tokens change here; every page reads its colours from them. */
 
 html[data-theme="dark"] {
-  --dark-bg: #0d0f1a;
-  --dark-surface: #151827;
-  --dark-surface-2: #1c2033;
-  --dark-border: rgba(255, 255, 255, 0.1);
-  --dark-text: #eceef7;
-  --dark-muted: #a3a8c3;
-  --dark-accent: #6ea4ff;
+  --mb-brand: #3b82f6;
+  --mb-brand-hover: #60a5fa;
+  --mb-brand-soft: rgba(59, 130, 246, 0.14);
+  --mb-ring: rgba(59, 130, 246, 0.35);
+
+  --mb-ink: #f1f5f9;
+  --mb-text: #e2e8f0;
+  --mb-muted: #94a3b8;
+  --mb-line: #243043;
+  --mb-line-strong: #334155;
+
+  --mb-bg: #0b1120;
+  --mb-surface: #111827;
+  --mb-soft: #162032;
+  --mb-soft-2: #1e293b;
+
+  --mb-sale: #fb7185;
+  --mb-ok: #4ade80;
+  --mb-warn: #fbbf24;
+
+  --mb-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --mb-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  --mb-shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.5);
+
+  /* kept for older rules that still read these */
+  --dark-bg: var(--mb-bg);
+  --dark-surface: var(--mb-surface);
+  --dark-surface-2: var(--mb-soft-2);
+  --dark-border: var(--mb-line);
+  --dark-text: var(--mb-ink);
+  --dark-muted: var(--mb-muted);
+  --dark-accent: var(--mb-brand);
   color-scheme: dark;
 }
 
 html[data-theme="dark"] body {
-  background-color: var(--dark-bg);
-  color: var(--dark-text);
   transition: background-color 0.3s ease, color 0.3s ease;
 }
