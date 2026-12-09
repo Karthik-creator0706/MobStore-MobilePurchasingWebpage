@@ -1,0 +1,91 @@
+/* endless strip of brand logos; pauses when hovered */
+.marqueeSection {
+  padding-top: 18px;
+  padding-bottom: 6px;
+}
+
+.marquee {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  animation: marqueeMove 38s linear infinite;
+}
+
+.marquee:hover .marqueeTrack {
+  animation-play-state: paused;
+}
+
+.marqueeRow {
+  display: flex;
+  gap: 14px;
+  margin: 0;
+  padding: 6px 7px;
+  list-style: none;
+}
+
+.marqueeChip {
+  display: grid;
+  place-items: center;
+  width: 128px;
+  height: 58px;
+  padding: 10px 18px;
+  border: 1px solid var(--mb-line);
+  border-radius: 16px;
+  background: #fff;
+  overflow: hidden;
+  text-decoration: none;
+  filter: grayscale(1);
+  opacity: 0.85;
+  transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s var(--mb-spring), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.marqueeChip:hover,
+.marqueeChip:focus-visible {
+  filter: none;
+  opacity: 1;
+  transform: translateY(-3px);
+  border-color: var(--mb-brand-line);
+  box-shadow: var(--mb-glow);
+}
+
+.marqueeChip img {
+  max-width: 100%;
+  max-height: 34px;
+  object-fit: contain;
+}
+
+.marqueeName {
+  color: #0f172a;
+  font-family: var(--mb-display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@keyframes marqueeMove {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marqueeTrack {
+    animation: none;
+  }
+
+  .marquee {
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .marqueeChip {
+    width: 104px;
+    height: 50px;
+  }
+}

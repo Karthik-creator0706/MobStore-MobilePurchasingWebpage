@@ -22,6 +22,7 @@ import CompareTray from '../../Component/Compare/CompareTray';
 
 import { shopBrandUrl } from '../../Data/Products/brands';
 import { RevealOnScroll } from '../../reveal';
+import { ScrollProgress } from '../../fx';
 
 // old /Shop1 … /Shop7 pages → the shop filtered to the brands each one used to show
 const legacyShopPages = {
@@ -39,6 +40,7 @@ function Routing() {
   return (
     <div>
       <BrowserRouter>
+        <ScrollProgress />
         <Header />
         <Routes>
           <Route path="/" element={<Home />}/>

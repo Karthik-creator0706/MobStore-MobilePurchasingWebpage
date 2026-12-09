@@ -31,19 +31,30 @@
 }
 
 .sectionEyebrow {
-  display: inline-block;
-  margin-bottom: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
   color: var(--mb-brand-text);
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 1.2px;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
 }
 
+/* short orange gradient dash before the eyebrow */
+.sectionEyebrow::before {
+  content: "";
+  width: 22px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--mb-grad);
+}
+
 .sectionHead h2 {
-  font-size: clamp(24px, 3vw, 32px);
+  font-size: clamp(26px, 3.2vw, 36px);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.12;
 }
 
 .sectionHead p {
@@ -68,8 +79,14 @@
 
 .sectionLink:hover {
   gap: 10px;
-  border-color: var(--hp-purple);
-  color: var(--hp-text);
+  border-color: transparent;
+  background: var(--mb-grad);
+  color: var(--mb-on-brand);
+  box-shadow: var(--mb-glow);
+}
+
+.sectionLink {
+  transition: border-color 0.2s ease, gap 0.25s ease, background 0.2s ease, box-shadow 0.25s ease, color 0.2s ease;
 }
 
 /* ---------- banner sliders (Upcoming Launch, Exclusive Offers) ---------- */
@@ -177,12 +194,13 @@
 }
 
 .posterCard {
+  position: relative;
   display: block;
   border: 1px solid var(--hp-border);
-  border-radius: 16px;
+  border-radius: 20px;
   background: var(--hp-surface);
   overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.4s var(--mb-ease), box-shadow 0.4s ease, border-color 0.3s ease;
 }
 
 .posterCard img {
@@ -194,8 +212,27 @@
 }
 
 .posterCard:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--hp-shadow);
+  transform: translateY(-8px);
+  border-color: var(--mb-brand-line);
+  box-shadow: var(--hp-shadow), var(--mb-glow);
+}
+
+/* light sweep across the poster on hover */
+.posterCard::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.8s ease;
+  pointer-events: none;
+}
+
+.posterCard:hover::after {
+  left: 130%;
 }
 
 .posterCard:hover img {

@@ -8,6 +8,7 @@ import { productUrl } from "../../Data/Products/productUrl";
 import { addToCart } from "../../Features/cartSlice";
 import { toggleWishlist } from "../../Features/wishlistSlice";
 import { toggleCompare } from "../../Features/compareSlice";
+import { usePointerTilt } from "../../fx";
 import "./ProductCard.css";
 
 // Product card shared by the shop, search, wishlist and Top Products on the home page
@@ -15,9 +16,10 @@ function ProductCard({ product, onAdd }) {
   const dispatch = useDispatch();
   const saved = useSelector((state) => state.wishlist.ids.includes(product.id));
   const comparing = useSelector((state) => state.compare.ids.includes(product.id));
+  const tilt = usePointerTilt(5);
   const name = `${product.brand} ${product.series}`;
   return (
-    <article className="productCard">
+    <article className="productCard" {...tilt}>
       <div className="productCardMedia">
         <Link to={productUrl(product)} className="productCardImgLink" tabIndex={-1} aria-hidden="true">
           <img src={product.image} alt="" loading="lazy" />

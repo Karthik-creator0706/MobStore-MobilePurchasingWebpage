@@ -24,7 +24,9 @@
   justify-content: center;
   height: 38px;
   padding: 0 48px;
-  background: var(--mb-brand);
+  background: var(--mb-grad);
+  background-size: 200% 100%;
+  animation: promoFlow 10s ease-in-out infinite alternate;
   color: var(--mb-on-brand);
   font-size: 13px;
   font-weight: 500;
@@ -37,6 +39,10 @@
   gap: 10px;
   white-space: nowrap;
   animation: promoIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes promoFlow {
+  to { background-position: 100% 0; }
 }
 
 @keyframes promoIn {
@@ -223,9 +229,10 @@
   left: 50%;
   bottom: 2px;
   width: 0;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--nav-blue);
+  height: 3px;
+  border-radius: 3px;
+  background: var(--mb-grad);
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.7);
   transform: translateX(-50%);
   transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -460,12 +467,13 @@
   font-size: 21px;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.3s var(--mb-spring);
 }
 
 .navIcon:hover {
   background: var(--nav-hover);
   color: var(--nav-accent);
+  transform: translateY(-2px);
 }
 
 .navHeart:hover {
@@ -521,7 +529,8 @@
   padding: 0 5px;
   border: 2px solid var(--nav-surface);
   border-radius: 10px;
-  background: var(--mb-brand);
+  background: var(--mb-grad);
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.6);
   color: var(--mb-on-brand);
   font-size: 10.5px;
   font-weight: 700;
@@ -734,5 +743,11 @@
   .navbar::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promoStrip {
+    animation: none;
   }
 }

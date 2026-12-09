@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap");
 
 /* ================= MobStore design tokens — "Deal Orange" =================
    Navy header/footer, bright orange for buy buttons and highlights, neutral greys,
@@ -37,6 +37,41 @@
   --mb-shadow-lg: 0 14px 34px rgba(15, 23, 42, 0.12);
 
   --mb-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --mb-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* "upgraded" Deal Orange: warm gradients, deep navy stage, soft orange glow */
+  --mb-grad: linear-gradient(135deg, #fdba74 0%, #fb923c 35%, #f97316 65%, #ea580c 100%);
+  --mb-grad-hover: linear-gradient(135deg, #fb923c 0%, #f97316 50%, #c2410c 100%);
+  --mb-grad-text: linear-gradient(100deg, #fdba74 0%, #fb923c 40%, #f97316 100%);
+  --mb-grad-ink: linear-gradient(100deg, #ea580c 0%, #c2410c 100%);
+  --mb-stage: #0b1324;        /* dark hero / spotlight panels (same in both themes) */
+  --mb-stage-2: #16223b;
+  --mb-glow: 0 10px 30px -8px rgba(249, 115, 22, 0.55);
+  --mb-glow-lg: 0 20px 50px -12px rgba(249, 115, 22, 0.55);
+  --mb-display: "Sora", "Inter", system-ui, sans-serif;
+}
+
+h1, h2 {
+  font-family: var(--mb-display);
+  letter-spacing: -0.02em;
+}
+
+h1 *, h2 * {
+  font-family: inherit;
+}
+
+/* thin orange bar at the very top that fills as you scroll (ScrollProgress in Routing) */
+.mbProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: 3px;
+  background: var(--mb-grad);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
 }
 
 * {

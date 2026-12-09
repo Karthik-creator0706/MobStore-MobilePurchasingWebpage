@@ -29,9 +29,10 @@
 }
 
 .topTabs button.active {
-  background: var(--hp-gradient);
+  background: var(--mb-grad);
   color: var(--mb-on-brand);
-  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+  font-weight: 600;
+  box-shadow: var(--mb-glow);
 }
 
 .topTabs button:focus-visible {

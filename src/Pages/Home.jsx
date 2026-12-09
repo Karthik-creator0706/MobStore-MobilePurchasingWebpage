@@ -8,14 +8,18 @@ import FreshArrivals from "../Component/Home/FreshArrivals/FreshArrivals.jsx";
 import UpcomingLaunch from "../Component/Home/UpcomingLaunch/UpcomingLaunch.jsx";
 import HomeCategory from "../Component/Home/HomeCategory/HomeCategory.jsx";
 import Products from '../Component/Home/Products/Products.jsx'
+import BrandMarquee from '../Component/Home/BrandMarquee/BrandMarquee.jsx'
+import DailyPicks from '../Component/Home/DailyPicks/DailyPicks.jsx'
 
 function Home() {
   return (
     <main className="homePage">
       <HomeHero />
+      <BrandMarquee />
       <Service />
       <UpcomingLaunch />
       <HomeCategory />
+      <DailyPicks />
       <FreshArrivals />
       <Products />
       <ExclusiveOffer />
