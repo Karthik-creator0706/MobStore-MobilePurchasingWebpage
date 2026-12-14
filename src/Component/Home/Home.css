@@ -95,27 +95,37 @@
   margin-bottom: 0;
 }
 
-/* a little space around each slide so a sub-pixel sliver of the next slide
-   never shows as a thin line at the slider's edge */
-.homeBanner .slick-slide {
-  padding: 0 4px;
+/* one fixed rounded frame; the banners fill it edge to edge and blend into each other
+   inside it ("fade" on the sliders), so no picture edge, corner or gap is ever visible.
+   isolation keeps slick's high slide z-index below the arrows and dots */
+.homeBanner .slick-list {
+  border-radius: 30px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* the old banner stays fully visible underneath until the new one has faded in on top,
+   otherwise the white page would shine through halfway */
+.homeBanner .slick-slide:not(.slick-active) {
+  transition: opacity 0s linear 0.7s, visibility 0s linear 0.7s !important;
 }
 
 .homeBanner .slick-slide a {
   display: block;
-  border-radius: 30px;
-  overflow: hidden;
 }
 
+/* slick's inline wrapper leaves a few empty pixels under the picture */
+.homeBanner .slick-slide > div > div {
+  vertical-align: top;
+}
+
+/* wider frame than some pictures: trim them at the bottom, the brand logos sit at the top */
 .homeBanner img {
   display: block;
   width: 100%;
   aspect-ratio: 2 / 1;
   object-fit: cover;
-  border-radius: 30px;
-  /* Chrome drops border-radius on images while slick slides the track,
-     so the corners flashed square mid-slide — clip-path is kept while moving */
-  clip-path: inset(0 round 30px);
+  object-position: 50% 10%;
 }
 
 /* round arrow buttons sitting on the banner */
@@ -268,13 +278,8 @@
     gap: 12px;
   }
 
-  .homeBanner img,
-  .homeBanner .slick-slide a {
-    border-radius: 12px;
-  }
-
-  .homeBanner img {
-    clip-path: inset(0 round 18px);
+  .homeBanner .slick-list {
+    border-radius: 18px;
   }
 
   .homePage .slick-arrow.homeArrow {

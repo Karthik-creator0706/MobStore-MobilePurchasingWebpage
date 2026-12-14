@@ -18,7 +18,7 @@ function UpcomingLaunch() {
         linkTo="/Shop"
         linkLabel="Shop all"
       />
-      <Slider autoplay autoplaySpeed={4000} speed={600} dots prevArrow={<PrevArrow />} nextArrow={<NextArrow />}>
+      <Slider fade autoplay autoplaySpeed={4000} speed={700} dots prevArrow={<PrevArrow />} nextArrow={<NextArrow />}>
         {UpcomingLaunchData.map((item) => (
           <div key={item}>
             <Link to='/Shop?sort=newest'><img src={item} alt="Upcoming launch" /></Link>
