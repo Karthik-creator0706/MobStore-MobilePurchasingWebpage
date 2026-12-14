@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import productsData from "../Data/Products/products";
+import { findProduct } from "../Data/Products/catalog";
 
 export const MAX_QUANTITY = 10;
 
@@ -11,6 +11,7 @@ const initialState = {
 
 const cartItem = (product, quantity) => ({
     id: product.id,
+    type: product.type,
     brand: product.brand,
     series: product.series,
     releasedYear: product.releasedYear,
@@ -74,7 +75,7 @@ const cartSlice = createSlice({
         setCartItems(state, action) {
             state.products = action.payload
                 .map(({ id, quantity }) => {
-                    const product = productsData.find((p) => p.id === id);
+                    const product = findProduct(id);
                     const qty = Math.min(Math.max(Math.floor(quantity) || 0, 0), MAX_QUANTITY);
                     return product && qty > 0 ? cartItem(product, qty) : null;
                 })

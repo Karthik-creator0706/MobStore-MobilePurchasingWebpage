@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-// The wishlist keeps product ids only; product details come from Data/Products/products.js.
+// The wishlist keeps product ids only; product details come from Data/Products/catalog.js.
 // It is saved in this browser, so the list is still there on the next visit.
 const WISHLIST_KEY = "mobstore_wishlist";
 

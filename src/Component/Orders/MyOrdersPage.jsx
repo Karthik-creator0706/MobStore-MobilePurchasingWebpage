@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { FiPackage, FiRefreshCw, FiAlertCircle, FiArrowRight, FiMapPin, FiRotateCcw } from "react-icons/fi";
 
-import productsData from "../../Data/Products/products";
+import { findProduct } from "../../Data/Products/catalog";
 import { addToCart } from "../../Features/cartSlice";
 import { fetchAllOrders, setOrderStatus, canCancel } from "../../Features/orders";
 import { StatusBadge, OrderProgress, OrderItems, rupees, orderDate } from "./OrderParts";
@@ -40,10 +40,10 @@ function MyOrdersPage() {
     setConfirmCancel(null);
   };
 
-  // adds every phone of an old order to the cart (skips phones no longer sold)
+  // adds everything from an old order to the cart (skips products no longer sold)
   const buyAgain = (order) => {
     order.items.forEach((item) => {
-      const product = productsData.find((p) => p.id === item.id);
+      const product = findProduct(item.id);
       if (product) dispatch(addToCart(product, item.quantity));
     });
     navigate("/Cart");

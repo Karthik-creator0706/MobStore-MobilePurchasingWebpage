@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  FiX, FiHome, FiShoppingBag, FiStar, FiGrid, FiColumns, FiInfo, FiPhone, FiHeart, FiPackage, FiSun, FiMoon, FiChevronRight,
+  FiX, FiHeadphones, FiHome, FiShoppingBag, FiStar, FiGrid, FiColumns, FiInfo, FiPhone, FiHeart, FiPackage, FiSun, FiMoon, FiChevronRight,
 } from 'react-icons/fi'
 
 import { brandLabel, shopBrandUrl } from '../../Data/Products/brands'
@@ -14,6 +14,7 @@ const groups = [
     links: [
       { to: '/', label: 'Home', Icon: FiHome },
       { to: '/Shop', label: 'Shop all phones', Icon: FiShoppingBag },
+      { to: '/Accessories', label: 'Accessories', Icon: FiHeadphones },
       { to: '/Shop?sort=newest', label: 'New arrivals', Icon: FiStar },
       { to: '/Categories', label: 'All categories', Icon: FiGrid },
       { to: '/Compare', label: 'Compare phones', Icon: FiColumns },

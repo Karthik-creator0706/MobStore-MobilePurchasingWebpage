@@ -2,7 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { FiArrowRight, FiShoppingCart } from 'react-icons/fi'
 
-import { brandLabel } from '../../Data/Products/brands'
+import { companyName } from '../../Data/Products/accessories'
 import { productUrl } from '../../Data/Products/productUrl'
 
 const SHOW = 3
@@ -19,7 +19,7 @@ function MiniCart({ cart, open }) {
         <div className='miniCartEmpty'>
           <span><FiShoppingCart /></span>
           <strong>Your cart is empty</strong>
-          <p>Add a phone and it will show up here.</p>
+          <p>Add a product and it will show up here.</p>
           <Link to='/Shop' className='miniCartBtn'>Start shopping <FiArrowRight /></Link>
         </div>
       ) : (
@@ -34,7 +34,7 @@ function MiniCart({ cart, open }) {
                 <Link to={productUrl(item)}>
                   <img src={item.image} alt='' />
                   <span>
-                    <strong>{brandLabel(item.brand)} {item.series}</strong>
+                    <strong>{companyName(item.brand)} {item.series}</strong>
                     <small>{item.quantity} × {rupees(item.price)}</small>
                   </span>
                   <b>{rupees(item.totalPrice)}</b>

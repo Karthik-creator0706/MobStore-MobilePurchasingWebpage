@@ -24,6 +24,7 @@ const columns = [
         links: [
             { label: "About Us", to: "/About" },
             { label: "Categories", to: "/Categories" },
+            { label: "Accessories", to: "/Accessories" },
             { label: "Contact Us", to: "/Contact" },
             { label: "Privacy & Terms", to: "/Privacy" },
         ],
@@ -153,7 +154,7 @@ function Footer() {
             {/* bottom bar */}
             <div className='footerBottom'>
                 <p>
-                    © 2025 Mob_Store. All Rights Reserved | Made by <span className='footerMaker'>Karthikeyaan</span>
+                    © 2025 Mob_Store. All Rights Reserved | Made by <span className='footerMaker'>Karthik</span>
                 </p>
                 <div className='footerSelects'>
                     <button

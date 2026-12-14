@@ -4,6 +4,7 @@ import { FiArrowRight, FiBookOpen, FiCamera, FiBatteryCharging, FiSmartphone, Fi
 import { IoGameControllerOutline } from 'react-icons/io5'
 
 import productsData from '../../Data/Products/products'
+import { ACCESSORY_BRANDS, accessoriesUrl, accessoryCover, companyName } from '../../Data/Products/accessories'
 import { brandLabel, shopBrandUrl } from '../../Data/Products/brands'
 import { brandLogos, logoZoom } from '../../Data/Products/brandLogos'
 import { productUrl } from '../../Data/Products/productUrl'
@@ -103,6 +104,17 @@ function MegaMenu({ open, onClose }) {
             ₹{featured.price.toLocaleString('en-IN')} <i><FiArrowRight /></i>
           </span>
         </Link>
+
+        <section className='megaAcc'>
+          <h3>Accessories by company</h3>
+          <ul>
+            {ACCESSORY_BRANDS.map((b) => (
+              <li key={b}>
+                <Link to={accessoriesUrl('', b)}><img src={accessoryCover(b)} alt='' loading='lazy' /> {companyName(b)}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </div>
   )

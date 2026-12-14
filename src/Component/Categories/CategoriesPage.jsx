@@ -4,6 +4,7 @@ import { FiArrowRight, FiBookOpen, FiCamera, FiBatteryCharging, FiSmartphone, Fi
 import { IoGameControllerOutline } from "react-icons/io5";
 
 import productsData from "../../Data/Products/products";
+import AccessoryTiles from "../Accessories/AccessoryTiles";
 import { brandLabel, shopBrandUrl } from "../../Data/Products/brands";
 import { brandLogos, logoZoom } from "../../Data/Products/brandLogos";
 import { BRANDS, PRICE_RANGES, FEATURES, applyFilters, sorters, inPriceRange } from "../Shop/shopFiltering";
@@ -153,6 +154,12 @@ function CategoriesPage() {
             </Link>
           ))}
         </div>
+      </section>
+
+      {/* ---------- accessories ---------- */}
+      <section>
+        <SectionHead id="cat-accessories" title="Accessories by company" subtitle="Earphones, chargers, power banks and watches." />
+        <AccessoryTiles />
       </section>
     </div>
   );

@@ -6,6 +6,7 @@ import Footer from '../../Component/Footer/Footer'
 
 import Home from '../../Pages/Home';
 import Shop from '../../Pages/Shop';
+import Accessories from '../../Pages/Accessories';
 import Categories from '../../Pages/Categories';
 import About from '../../Pages/About';
 import Contact from '../../Pages/Contact'
@@ -45,6 +46,7 @@ function Routing() {
         <Routes>
           <Route path="/" element={<Home />}/>
           <Route path="/Shop" element={<Shop />}/>
+          <Route path="/Accessories" element={<Accessories />}/>
           <Route path="/Categories" element={<Categories />}/>
           <Route path="/About" element={<About />}/>
           <Route path="/Contact" element={<Contact />}/>

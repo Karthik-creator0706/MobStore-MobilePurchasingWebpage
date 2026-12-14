@@ -1,0 +1,260 @@
+/* Accessories: the filter row on /Accessories and the picture tiles on the home and categories pages */
+
+/* company buttons with logos */
+.accBrands {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.accBrands button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 8px;
+  border: 1px solid var(--mb-line);
+  border-radius: 16px;
+  background: var(--mb-surface);
+  color: var(--mb-ink);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.accBrands button:hover {
+  border-color: var(--mb-brand);
+}
+
+.accBrands button.active {
+  border-color: var(--mb-brand);
+  box-shadow: 0 0 0 1px var(--mb-brand);
+}
+
+.accBrandLogo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  padding: 6px;
+  border-radius: 10px;
+  background: #fff;
+  color: #0f172a;
+  font-size: 14px;
+  overflow: hidden;
+}
+
+.accBrandLogo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* one company (or one type) on the page */
+.accSection + .accSection {
+  margin-top: 40px;
+}
+
+.accSection h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.accSection h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.accSection h2 a:hover {
+  color: var(--mb-brand-text);
+}
+
+.accSection h2 small {
+  color: var(--mb-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.accBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.accTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.accTabs button {
+  flex-shrink: 0;
+  padding: 9px 16px;
+  border: 1px solid var(--mb-line);
+  border-radius: 999px;
+  background: var(--mb-surface);
+  color: var(--mb-ink);
+  font-size: 14px;
+  font-weight: 500;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.accTabs button:hover {
+  border-color: var(--mb-brand);
+}
+
+.accTabs button.active {
+  border-color: var(--mb-brand);
+  background: var(--mb-brand);
+  color: var(--mb-on-brand);
+  font-weight: 700;
+}
+
+.accBar .shopSort {
+  flex-shrink: 0;
+}
+
+/* ---------- tiles ---------- */
+
+.accTiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.accTile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--mb-line);
+  border-radius: 20px;
+  background: var(--mb-surface);
+  color: var(--mb-ink);
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.3s var(--mb-ease), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.accTile:hover {
+  border-color: var(--mb-brand);
+  box-shadow: var(--mb-shadow-lg);
+  transform: translateY(-4px);
+}
+
+.accTileMedia {
+  display: block;
+  height: 210px;
+  padding: 10px;
+  background: #fff;
+}
+
+.accTileMedia img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.5s var(--mb-ease);
+}
+
+.accTile:hover img {
+  transform: scale(1.07);
+}
+
+.accTileText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  padding: 14px 48px 16px 18px;
+  border-top: 1px solid var(--mb-line);
+}
+
+.accTileText strong {
+  font-family: var(--mb-display);
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.accTileText small {
+  color: var(--mb-muted);
+  font-size: 13px;
+}
+
+.accTileArrow {
+  position: absolute;
+  right: 18px;
+  bottom: 24px;
+  color: var(--mb-brand-text);
+  font-size: 20px;
+}
+
+@media (max-width: 1000px) {
+  .accBrands {
+    display: flex;
+    margin-inline: -16px;
+    padding: 2px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .accBrands button {
+    flex: 0 0 104px;
+  }
+
+  .accBar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .accBar .shopSort {
+    align-self: flex-end;
+  }
+
+  .accTiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  /* one row of filters that scrolls sideways, up to the screen edge */
+  .accTabs {
+    flex-wrap: nowrap;
+    margin: 0 -16px;
+    padding: 0 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .accTiles {
+    gap: 12px;
+  }
+
+  .accTileMedia {
+    height: 140px;
+  }
+
+  .accTileText {
+    padding: 12px 14px 14px;
+  }
+
+  .accTileText strong {
+    font-size: 14.5px;
+  }
+
+  .accTileText small {
+    font-size: 12px;
+  }
+
+  .accTileArrow {
+    display: none;
+  }
+}

@@ -92,7 +92,7 @@ function AdminOrdersPage() {
           <FiSearch aria-hidden="true" />
           <input
             type="search"
-            placeholder="Order #, customer or phone"
+            placeholder="Order #, customer or product"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Search orders"

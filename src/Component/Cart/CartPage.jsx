@@ -7,6 +7,8 @@ import {
 
 import productsData from "../../Data/Products/products";
 import { brandLabel } from "../../Data/Products/brands";
+import { companyName } from "../../Data/Products/accessories";
+import { isAccessory } from "../../Data/Products/catalog";
 import { productUrl } from "../../Data/Products/productUrl";
 import {
   removeFromCart, increaseQuantity, decreaseQuantity, clearCart, MAX_QUANTITY,
@@ -19,7 +21,7 @@ import "./CartPage.css";
 
 const rupees = (n) => `₹${n.toLocaleString("en-IN")}`;
 
-// matches the promise on the home page: free delivery over ₹10,000 (every phone in the store qualifies)
+// matches the promise on the home page: free delivery over ₹10,000 (every phone qualifies, most accessories don't)
 const FREE_DELIVERY_FROM = 10000;
 const DELIVERY_FEE = 99;
 
@@ -163,7 +165,7 @@ function CartPage() {
         <div className="cartEmpty">
           <span className="cartEmptyIcon"><FiShoppingCart /></span>
           <h1>Your cart is empty</h1>
-          <p>Looks like you haven't added any phones yet.</p>
+          <p>Looks like you haven't added anything yet.</p>
           <div className="cartEmptyActions">
             <Link to="/Shop" className="cartBtn cartBtnPrimary">Start shopping <FiArrowRight /></Link>
             {wishlistIds.length > 0 && (
@@ -202,7 +204,7 @@ function CartPage() {
               </Link>
 
               <div className="cartItemInfo">
-                <p className="cartItemBrand">{brandLabel(item.brand)}</p>
+                <p className="cartItemBrand">{isAccessory(item) ? companyName(item.brand) : brandLabel(item.brand)}</p>
                 <h3><Link to={productUrl(item)}>{item.series}</Link></h3>
                 <p className="cartItemMeta">
                   {item.releasedYear && <span>Released {item.releasedYear}</span>}

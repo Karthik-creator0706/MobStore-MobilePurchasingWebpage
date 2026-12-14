@@ -1,21 +1,26 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom';
 import { FiSearch, FiX, FiArrowRight } from "react-icons/fi";
-import productsData from '../../Data/Products/products';
+import catalog, { isAccessory } from '../../Data/Products/catalog';
+import { accessoryType } from '../../Data/Products/accessories';
 import { productUrl } from '../../Data/Products/productUrl';
 
-// every typed word must appear in "brand series"
-export const searchProducts = (query) => {
+// what a product can be found by: brand and name, plus words like "charger" for accessories
+const searchText = (p) =>
+  `${p.brand} ${p.series} ${isAccessory(p) ? `accessory accessories ${accessoryType(p.kind).keywords}` : ''}`.toLowerCase();
+
+// every typed word must appear in the product's search text
+export const searchProducts = (query, list = catalog) => {
   const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if (!words.length) return [];
-  return productsData.filter((product) => {
-    const text = `${product.brand} ${product.series}`.toLowerCase();
+  return list.filter((product) => {
+    const text = searchText(product);
     return words.every((word) => text.includes(word));
   });
 };
 
 // shown when the empty search box is clicked — edit freely
-const ideas = ['iPhone 17', 'Samsung S25', 'Pixel 10', 'OnePlus', 'Reno 14', 'ROG']
+const ideas = ['iPhone 17', 'Samsung S25', 'Pixel 10', 'OnePlus', 'Charger', 'Earphones']
 
 function HeaderSearch() {
   const navigate = useNavigate()
@@ -65,7 +70,7 @@ function HeaderSearch() {
     }
   }
 
-  // a picked suggestion opens that phone's page
+  // a picked suggestion opens that product's page
   const openProduct = (product) => {
     setOpen(false)
     setQuery('')
@@ -84,12 +89,12 @@ function HeaderSearch() {
       <FiSearch className='navSearchIcon' />
       <input
         type='text'
-        placeholder='Search for phones, brands and more'
+        placeholder='Search for phones, accessories and more'
         value={query}
         onChange={(e) => { setQuery(e.target.value); setOpen(true) }}
         onFocus={() => setOpen(true)}
         onKeyDown={onKeyDown}
-        aria-label='Search phones'
+        aria-label='Search products'
         role='combobox'
         aria-controls={listId}
         aria-autocomplete='list'
@@ -118,7 +123,7 @@ function HeaderSearch() {
       {open && query.trim() && (
         <div className='navSuggest' role='listbox' id={listId}>
           {matches.length === 0 ? (
-            <p className='navSuggestEmpty'>No phones match “{query.trim()}”</p>
+            <p className='navSuggestEmpty'>Nothing matches “{query.trim()}”</p>
           ) : (
             matches.map((product, i) => (
               <button
@@ -133,7 +138,7 @@ function HeaderSearch() {
                 <img src={product.image} alt='' />
                 <span className='navSuggestText'>
                   <strong>{product.brand} {product.series}</strong>
-                  <small>{product.releasedYear}</small>
+                  <small>{isAccessory(product) ? accessoryType(product.kind).label : product.releasedYear}</small>
                 </span>
                 <span className='navSuggestPrice'>₹{product.price.toLocaleString('en-IN')}</span>
               </button>

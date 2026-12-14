@@ -7,6 +7,8 @@ import {
 } from "react-icons/fi";
 
 import productsData from "../../Data/Products/products";
+import catalog, { findProduct, isAccessory } from "../../Data/Products/catalog";
+import accessories, { accessoriesUrl, accessoryType, companyName } from "../../Data/Products/accessories";
 import { brandLabel, shopBrandUrl } from "../../Data/Products/brands";
 import { productUrl } from "../../Data/Products/productUrl";
 import { specsFor, specLabels } from "../../Data/Products/specs";
@@ -75,9 +77,20 @@ function RelatedRow({ title, link, linkLabel, products, onAdd }) {
   );
 }
 
+// the photographer's name and licence, which free photos must show
+function PhotoCredit({ credit: [by, licence, photoUrl, licenceUrl] }) {
+  const external = { target: "_blank", rel: "noreferrer" };
+  return (
+    <p className="pdCredit">
+      Photo: <a href={photoUrl} {...external}>{by}</a>, <a href={licenceUrl} {...external}>{licence}</a>, background removed
+    </p>
+  );
+}
+
 function ProductDetail() {
   const { id } = useParams();
-  const product = productsData.find((p) => String(p.id) === id);
+  const product = catalog.find((p) => String(p.id) === id);
+  const accessory = isAccessory(product);
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const dispatch = useDispatch();
@@ -102,12 +115,25 @@ function ProductDetail() {
     if (!product) return;
     setRecentIds(rememberViewed(product.id));
     const previousTitle = document.title;
-    document.title = `${product.brand} ${product.series} | Mob Store`;
+    document.title = `${isAccessory(product) ? companyName(product.brand) : product.brand} ${product.series} | Mob Store`;
     return () => { document.title = previousTitle; };
   }, [product]);
 
   const related = useMemo(() => {
     if (!product) return { brand: [], price: [], recent: [] };
+    const recent = recentIds.filter((x) => x !== product.id).map(findProduct).filter(Boolean).slice(0, 4);
+    if (isAccessory(product)) {
+      const rest = accessories.filter((a) => a.id !== product.id);
+      return {
+        brand: rest.filter((a) => a.brand === product.brand).slice(0, 4),
+        // the same type from other companies, closest in price
+        price: rest
+          .filter((a) => a.brand !== product.brand && a.kind === product.kind)
+          .sort((a, b) => Math.abs(a.price - product.price) - Math.abs(b.price - product.price))
+          .slice(0, 4),
+        recent,
+      };
+    }
     const others = productsData.filter((p) => p.id !== product.id);
     return {
       brand: others.filter((p) => p.brand === product.brand).sort(sorters.newest).slice(0, 4),
@@ -116,11 +142,7 @@ function ProductDetail() {
         .filter((p) => p.brand !== product.brand)
         .sort((a, b) => Math.abs(a.price - product.price) - Math.abs(b.price - product.price))
         .slice(0, 4),
-      recent: recentIds
-        .filter((x) => x !== product.id)
-        .map((x) => productsData.find((p) => p.id === x))
-        .filter(Boolean)
-        .slice(0, 4),
+      recent,
     };
   }, [product, recentIds]);
 
@@ -129,15 +151,15 @@ function ProductDetail() {
       <div className="pdPage">
         <div className="pdMissing">
           <FiSearch />
-          <h1>Phone not found</h1>
-          <p>This phone may have been removed, or the link is incorrect.</p>
+          <h1>Product not found</h1>
+          <p>This product may have been removed, or the link is incorrect.</p>
           <Link to="/Shop" className="pdBtn pdBtnPrimary">Browse all phones</Link>
         </div>
       </div>
     );
   }
 
-  const name = `${product.brand} ${product.series}`;
+  const name = `${accessory ? companyName(product.brand) : product.brand} ${product.series}`;
 
   const add = () => {
     const qty = Math.min(quantity, canAdd);
@@ -167,8 +189,13 @@ function ProductDetail() {
     }
   };
 
-  const specs = specsFor(product.id);
-  const general = [
+  const specs = accessory ? null : specsFor(product.id);
+  const group = accessory ? accessoryType(product.kind) : null;
+  // where the brand name links to: the company's phones, or its accessories
+  const parent = accessory
+    ? { to: accessoriesUrl("", product.brand), label: companyName(product.brand) }
+    : { to: shopBrandUrl(product.brand), label: brandLabel(product.brand) };
+  const general = accessory ? [["Brand", parent.label], ...product.facts, ["Price", rupees(product.price)]] : [
     ["Brand", brandLabel(product.brand)],
     ["Model", product.series],
     ["Release year", product.releasedYear],
@@ -188,29 +215,36 @@ function ProductDetail() {
     <div className="pdPage">
       <nav className="pdCrumbs" aria-label="Breadcrumb">
         <Link to="/">Home</Link> <span>/</span>
-        <Link to="/Shop">Shop</Link> <span>/</span>
-        <Link to={shopBrandUrl(product.brand)}>{brandLabel(product.brand)}</Link> <span>/</span>
+        {accessory ? <Link to="/Accessories">Accessories</Link> : <Link to="/Shop">Shop</Link>} <span>/</span>
+        <Link to={parent.to}>{parent.label}</Link> <span>/</span>
         <span aria-current="page">{product.series}</span>
       </nav>
 
       <div className="pdMain">
         {/* ---------- image ---------- */}
         <div className="pdGallery">
-          <div className="pdBadges">
-            {product.releasedYear === newestYear && <span className="pdBadgeNew">New</span>}
-            <span>{product.releasedYear}</span>
-          </div>
-          <ZoomImage src={product.image} alt={name} />
+          {!accessory && (
+            <div className="pdBadges">
+              {product.releasedYear === newestYear && <span className="pdBadgeNew">New</span>}
+              <span>{product.releasedYear}</span>
+            </div>
+          )}
+          <ZoomImage src={product.photo || product.image} alt={name} />
           <p className="pdZoomHint">Hover over the image to zoom</p>
+          {product.credit && <PhotoCredit credit={product.credit} />}
         </div>
 
         {/* ---------- buy box ---------- */}
         <div className="pdInfo">
-          <Link to={shopBrandUrl(product.brand)} className="pdBrand">{brandLabel(product.brand)}</Link>
+          <Link to={parent.to} className="pdBrand">{parent.label}</Link>
           <h1>{name}</h1>
-          <p className="pdRating">
-            <span className="pdStars" aria-hidden="true">★★★★★</span> {product.review}
-          </p>
+          {accessory ? (
+            <p className="pdLead">{product.about}</p>
+          ) : (
+            <p className="pdRating">
+              <span className="pdStars" aria-hidden="true">★★★★★</span> {product.review}
+            </p>
+          )}
 
           {keySpecs.length > 0 && (
             <ul className="pdKeySpecs" aria-label="Key specs">
@@ -263,9 +297,11 @@ function ProductDetail() {
             <button className={saved ? "saved" : ""} onClick={() => dispatch(toggleWishlist(product.id))} aria-pressed={saved}>
               <FiHeart /> {saved ? "Saved to wishlist" : "Add to wishlist"}
             </button>
-            <button className={comparing ? "on" : ""} onClick={() => dispatch(toggleCompare(product.id))} aria-pressed={comparing}>
-              <FiColumns /> {comparing ? "Added to compare" : "Compare"}
-            </button>
+            {!accessory && (
+              <button className={comparing ? "on" : ""} onClick={() => dispatch(toggleCompare(product.id))} aria-pressed={comparing}>
+                <FiColumns /> {comparing ? "Added to compare" : "Compare"}
+              </button>
+            )}
             <button onClick={share}>
               <FiShare2 /> Share
             </button>
@@ -284,12 +320,12 @@ function ProductDetail() {
         <h2>Specifications</h2>
         <div className="pdDetailsGrid">
           <div>
-            <p className="pdAbout">
+            {!accessory && <p className="pdAbout">
               The {name} is part of {brandLabel(product.brand)}'s {product.releasedYear} line-up
               {specs && <>, with a {specs.display} display, the {specs.processor} and {specs.ram} of RAM</>}.
               It's available at Mob Store for {rupees(product.price)}, ships free and comes with a 30-day money
               back guarantee.
-            </p>
+            </p>}
             <h3 className="pdSpecsTitle">General</h3>
             <dl className="pdSpecs">
               {general.map(([label, value]) => (
@@ -318,13 +354,13 @@ function ProductDetail() {
       </section>
 
       <RelatedRow
-        title={`More from ${brandLabel(product.brand)}`}
-        link={shopBrandUrl(product.brand)}
-        linkLabel={`All ${brandLabel(product.brand)} phones`}
+        title={accessory ? `More ${parent.label} accessories` : `More from ${brandLabel(product.brand)}`}
+        link={parent.to}
+        linkLabel={accessory ? `All ${parent.label} accessories` : `All ${brandLabel(product.brand)} phones`}
         products={related.brand}
         onAdd={handleAdd}
       />
-      <RelatedRow title="Similar price, other brands" products={related.price} onAdd={handleAdd} />
+      <RelatedRow title={accessory ? `${group.label} from other companies` : "Similar price, other brands"} products={related.price} onAdd={handleAdd} />
       <RelatedRow title="Recently viewed" products={related.recent} onAdd={handleAdd} />
 
       {/* phones: price and buttons stay reachable at the bottom of the screen */}

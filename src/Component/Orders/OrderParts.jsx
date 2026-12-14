@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { FiCheck } from "react-icons/fi";
 
-import productsData from "../../Data/Products/products";
+import { findProduct } from "../../Data/Products/catalog";
 import { productUrl } from "../../Data/Products/productUrl";
 import { ORDER_STEPS, STATUS_LABELS } from "../../Features/orders";
 import "./Orders.css";
@@ -40,12 +40,12 @@ export function OrderProgress({ order }) {
   );
 }
 
-// the phones in an order, with pictures from the current product data
+// the products in an order, with pictures from the current product data
 export function OrderItems({ items }) {
   return (
     <ul className="ordItems">
       {items.map((item) => {
-        const product = productsData.find((p) => p.id === item.id);
+        const product = findProduct(item.id);
         return (
           <li key={item.id}>
             <span className="ordItemImg">{product && <img src={product.image} alt="" loading="lazy" />}</span>

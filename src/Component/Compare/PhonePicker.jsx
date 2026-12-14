@@ -43,7 +43,7 @@ function PhonePicker({ open, onClose }) {
   }, [query, brand]);
 
   const groups = useMemo(() => {
-    const found = query.trim() ? searchProducts(query) : productsData;
+    const found = query.trim() ? searchProducts(query, productsData) : productsData;
     return BRANDS.filter((b) => !brand || b === brand)
       .map((b) => ({ brand: b, phones: found.filter((p) => p.brand === b) }))
       .filter((g) => g.phones.length);

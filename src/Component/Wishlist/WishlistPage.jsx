@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { FiHeart, FiShoppingCart, FiTrash2, FiArrowRight } from "react-icons/fi";
 
 import productsData from "../../Data/Products/products";
+import { findProduct } from "../../Data/Products/catalog";
 import { addToCart } from "../../Features/cartSlice";
 import { clearWishlist } from "../../Features/wishlistSlice";
 import { sorters } from "../Shop/shopFiltering";
@@ -21,7 +22,7 @@ function WishlistPage() {
 
   // keep the saved order (newest saved first); skip ids no longer in the catalogue
   const items = useMemo(
-    () => ids.map((id) => productsData.find((p) => p.id === id)).filter(Boolean),
+    () => ids.map(findProduct).filter(Boolean),
     [ids]
   );
   const total = items.reduce((sum, p) => sum + p.price, 0);
@@ -29,7 +30,7 @@ function WishlistPage() {
   const moveAllToCart = () => {
     items.forEach((product) => dispatch(addToCart(product)));
     dispatch(clearWishlist());
-    notify(`${items.length} ${items.length === 1 ? "phone" : "phones"} moved to your cart`);
+    notify(`${items.length} ${items.length === 1 ? "item" : "items"} moved to your cart`);
   };
 
   const clearAll = () => {
@@ -48,8 +49,8 @@ function WishlistPage() {
           <h1>My Wishlist</h1>
           <p>
             {items.length > 0
-              ? `${items.length} saved ${items.length === 1 ? "phone" : "phones"} · worth ₹${total.toLocaleString("en-IN")}`
-              : "Save the phones you love and come back to them any time."}
+              ? `${items.length} saved ${items.length === 1 ? "item" : "items"} · worth ₹${total.toLocaleString("en-IN")}`
+              : "Save the things you love and come back to them any time."}
           </p>
         </div>
 
@@ -86,7 +87,7 @@ function WishlistPage() {
           <div className="wishEmpty">
             <span className="wishEmptyIcon"><FiHeart /></span>
             <h2>Your wishlist is empty</h2>
-            <p>Tap the heart on any phone to save it here.</p>
+            <p>Tap the heart on any product to save it here.</p>
             <Link to="/Shop" className="wishBtn wishBtnPrimary">
               Browse phones <FiArrowRight />
             </Link>

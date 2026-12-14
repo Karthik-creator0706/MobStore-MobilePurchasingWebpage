@@ -18,6 +18,7 @@ import MobileDrawer from './MobileDrawer';
 const links = [
   { to: "/", label: "Home" },
   { to: "/Shop", label: "Shop" },
+  { to: "/Accessories", label: "Accessories" },
   { to: "/Shop?sort=newest", label: "New Arrivals", tag: "New" },
   { to: "/Shop?price=0-30000", label: "Under ₹30,000" },
   { to: "/Compare", label: "Compare" },

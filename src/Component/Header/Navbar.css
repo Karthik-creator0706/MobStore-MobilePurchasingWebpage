@@ -1127,6 +1127,46 @@ button.navCatBtn:not(:disabled):active {
   font-size: 12px;
 }
 
+/* accessories: one full-width row under the other columns */
+.megaAcc {
+  grid-column: 1 / -1;
+  padding-top: 20px;
+  border-top: 1px solid var(--mb-line);
+}
+
+.megaAcc ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+}
+
+.megaAcc a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px 5px 6px;
+  border: 1px solid var(--mb-line);
+  border-radius: 999px;
+  color: var(--mb-ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.megaAcc a:hover {
+  border-color: var(--mb-brand);
+}
+
+.megaAcc img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fff;
+  object-fit: contain;
+}
+
 .megaCard {
   position: relative;
   display: flex;
