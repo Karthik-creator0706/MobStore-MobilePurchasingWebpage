@@ -68,7 +68,7 @@ import pixel9a from '../../Assets/Products/pixel9a.jpg'
 import pixel9pro from '../../Assets/Products/pixel9pro.png'
 import pixel10 from '../../Assets/Products/pixel10.jpg'
 
-import pixel10pro from '../../Assets/Products/pixel10pro.jpg'
+import pixel10pro from '../../Assets/Products/pixel10pro.webp'
 import pixel10profold from '../../Assets/Products/pixel10profold.png'
 
 import findx8 from '../../Assets/Products/findx8.jpg'
