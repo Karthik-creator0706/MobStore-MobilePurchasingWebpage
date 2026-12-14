@@ -221,8 +221,8 @@ html[data-theme="dark"] .navbar {
 .navLogo {
   position: relative;
   flex-shrink: 0;
-  width: 140px;
-  height: 46px;
+  width: 118px;
+  height: 40px;
   transition: opacity 0.2s ease;
 }
 
@@ -230,7 +230,7 @@ html[data-theme="dark"] .navbar {
   position: absolute;
   top: calc(50% + 2px);
   left: calc(50% + 3px);
-  width: 250px;
+  width: 210px;
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
@@ -1434,12 +1434,12 @@ button.navCatBtn:not(:disabled):active {
   }
 
   .navLogo {
-    width: 112px;
-    height: 38px;
+    width: 98px;
+    height: 34px;
   }
 
   .navLogo img {
-    width: 206px;
+    width: 178px;
   }
 
   .navActions {
