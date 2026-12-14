@@ -1,6 +1,6 @@
-# 📱 MobStore — Smartphone E-commerce Store
+# 📱 MobStore — Phone & Accessories Store
 
-A full-featured online phone store built with **React 19** and **Redux Toolkit**. It has 79 phones from 11 brands, with filters, search, a side-by-side compare tool, cart and checkout, order tracking, and an admin dashboard.
+A full-featured online phone store built with **React 19** and **Redux Toolkit**. It has **79 phones from 11 brands** and **41 accessories from 8 companies**, with filters, search, a side-by-side compare tool, cart and checkout, order tracking, and an admin dashboard.
 
 It runs **entirely in the browser**, with no backend to set up. Data is saved in `localStorage` through a small json-server-style database layer, so the site can be hosted free on any static host.
 
@@ -19,7 +19,7 @@ It runs **entirely in the browser**, with no backend to set up. Data is saved in
 
 No sign-up or login: the store opens straight on the home page.
 
-**Suggested tour:** filter the shop, compare two phones, and place an order. Then open **Store Admin** (link in the footer) and mark that order as shipped. Go to **My orders** (the box icon in the header) to see the tracking update.
+**Suggested tour:** filter the shop, compare two phones, add a charger or earphones, and place an order. Then open **Store Admin** (link in the footer) and mark that order as shipped. Go to **Orders** (the box icon in the header, or in the menu on a phone) to see the tracking update.
 
 ---
 
@@ -29,10 +29,15 @@ No sign-up or login: the store opens straight on the home page.
 - **Shop with smart filters:** brand, price range, RAM, storage, release year and features (foldable, gaming, zoom camera, big battery, compact, fast charging). Each option shows a live count of matching phones.
 - **Filters stored in the URL:** every filtered view can be shared, bookmarked and restored with the back button.
 - **Sorting and pagination**, and a slide-in filter drawer on mobile.
-- **Search with autocomplete:** keyboard navigation (↑ ↓ Enter Esc), suggestions with images and prices, and a full results page.
+- **Search with autocomplete:** keyboard navigation (↑ ↓ Enter Esc), suggestions with images and prices, and a full results page. It finds phones and accessories, by name or by everyday words like "charger" or "earphones".
 - **Product pages:** image zoom on hover, full specifications, "more from this brand", "similar price", and a recently viewed list.
-- **Compare up to 3 phones** side by side. The best value in each row is highlighted, and you can show only the rows that differ.
-- **Browse by category:** brand, budget or feature.
+- **Compare up to 3 phones** side by side. Phones are chosen in a picker window with photos, brands and search. The best value in each row is highlighted, and you can show only the rows that differ.
+- **Browse by category:** brand, budget, feature, or accessories by company.
+
+### Accessories
+- Earphones and headphones, chargers and cables, power banks, watches and bands, and trackers.
+- Filter by **company** (Apple, Samsung, OnePlus, Google, Oppo, Xiaomi, Asus, Nothing) and by **type**, and sort by price.
+- HD product photos with zoom, and a photo credit on every accessory page.
 
 ### Cart & orders
 - Cart with quantity limits, "save for later" and a saved delivery address.
@@ -48,8 +53,10 @@ No sign-up or login: the store opens straight on the home page.
 - **Customer messages:** an inbox for the Contact form, with new/read/replied status, topic filter, search, a pre-filled email reply and delete.
 
 ### UI
+- Shop menu with a categories panel, a cart preview and a slide-in menu on phones.
 - Light and dark theme, applied before the first paint so there's no flash.
-- Responsive from phone to desktop.
+- Responsive from small phones (320px) to large monitors (2560px).
+- If a page ever fails, visitors see a friendly message with "Try again" instead of a blank screen. Damaged saved data is repaired automatically.
 - Accessible: semantic HTML, ARIA labels, keyboard support and live regions.
 
 ---
@@ -59,8 +66,8 @@ No sign-up or login: the store opens straight on the home page.
 | Area       | Tools |
 | ---------- | ----- |
 | UI         | React 19, CSS (custom properties for theming) |
-| State      | Redux Toolkit (slices, `createAsyncThunk`), React Redux |
-| Routing    | React Router 7 (nested protected routes, URL search params) |
+| State      | Redux Toolkit (slices), React Redux |
+| Routing    | React Router 7 (redirects for old links, URL search params) |
 | Data       | localStorage database with a REST-style API (`src/App/api.js`) |
 | Carousels  | react-slick |
 | Icons      | react-icons |
@@ -98,7 +105,7 @@ src/
 ├── Features/               # Redux slices: cart, wishlist, compare; orders API
 ├── Component/              # pages and UI (Shop, ProductDetail, Cart, Compare, Orders, Admin, …)
 ├── Pages/                  # route-level wrappers
-├── Data/Products/          # product catalogue, specs, brands
+├── Data/Products/          # phones, accessories, specs, brands (catalog.js joins them)
 └── Assets/                 # images
 ```
 
@@ -107,7 +114,7 @@ src/
 `src/App/api.js` works like a small version of [json-server](https://github.com/typicode/json-server) that runs in the browser. The rest of the app calls it like a REST API:
 
 ```js
-request("/orders?customer.email=demo%40mobstore.com&_sort=createdAt&_order=desc");
+request("/orders?_sort=createdAt&_order=desc");
 postJson("/orders", order);
 patchJson(`/orders/${id}`, { status: "shipped" });
 ```
@@ -126,9 +133,15 @@ The project is ready for **Vercel** or **Netlify**. `vercel.json` and `public/_r
 
 ---
 
+## 📷 Photo credits
+
+The accessory photos are free-licence pictures. The photographer, licence and source of each one are listed in [`src/Assets/Accessories/SOURCES.md`](src/Assets/Accessories/SOURCES.md) and shown on the product page. Brand names and logos belong to their owners.
+
+---
+
 ## 👤 Author
 
-**Karthikeyaan**
+**Karthik**
 
 <!-- Add your links: -->
 <!-- GitHub: https://github.com/your-username · LinkedIn: https://linkedin.com/in/your-profile -->
