@@ -1199,7 +1199,7 @@ button.navCatBtn:not(:disabled):active {
   padding: 4px 10px;
   border-radius: 8px;
   background: var(--mb-grad);
-  color: #1e293b;
+  color: var(--mb-on-brand);
   font-size: 12px;
   font-weight: 700;
 }

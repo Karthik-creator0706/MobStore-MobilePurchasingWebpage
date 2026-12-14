@@ -7,7 +7,7 @@
   --ct-soft: var(--mb-soft);
   --ct-purple: var(--mb-brand);
   --ct-red: var(--mb-sale);
-  --ct-green: #16a34a;
+  --ct-green: var(--mb-ok);
   --ct-gradient: var(--mb-brand);
   --ct-shadow: var(--mb-shadow-lg);
 
@@ -664,5 +664,18 @@
 @media (prefers-reduced-motion: reduce) {
   .cartDoneIcon {
     animation: none;
+  }
+}
+
+/* touch screens: bigger tap area, same look (the padding is cancelled by the margin) */
+@media (max-width: 1024px) {
+  .cartItemLinks button,
+  .cartClear {
+    margin: -8px 0;
+    padding: 8px 0;
+  }
+
+  .cartItemLinks {
+    row-gap: 22px;
   }
 }

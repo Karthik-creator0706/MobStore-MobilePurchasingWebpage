@@ -8,8 +8,8 @@
   --od-purple: var(--mb-brand);
   --od-blue: var(--mb-brand);
   --od-red: #ef4444;
-  --od-green: #16a34a;
-  --od-amber: #d97706;
+  --od-green: var(--mb-ok);
+  --od-amber: var(--mb-warn);
   --od-gradient: var(--mb-brand);
 
   max-width: 900px;
@@ -586,5 +586,18 @@
 
   .ordTotal {
     align-items: flex-start;
+  }
+}
+
+/* the green is light in the dark theme, so its tick is dark */
+html[data-theme="dark"] .ordSteps li.done .ordStepDot {
+  color: #0f172a;
+}
+
+/* touch screens: bigger tap area, same look (the padding is cancelled by the margin) */
+@media (max-width: 1024px) {
+  .ordToggle {
+    margin: 2px 0 -8px;
+    padding: 8px 0;
   }
 }

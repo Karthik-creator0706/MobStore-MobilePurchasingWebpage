@@ -553,3 +553,11 @@
 .shopPills button.empty {
   opacity: 0.45;
 }
+
+/* touch screens: bigger tap area, same look (the padding is cancelled by the margin) */
+@media (max-width: 1024px) {
+  .shopFiltersClear {
+    margin: -8px 0;
+    padding: 8px 4px;
+  }
+}

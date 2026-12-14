@@ -103,8 +103,8 @@
 
 .abBtnOutline,
 .abBtnOutline:hover {
-  border-color: rgba(255, 255, 255, 0.6);
-  color: #fff;
+  border-color: currentColor;
+  color: var(--mb-on-brand);
 }
 
 /* ---------- hero ---------- */

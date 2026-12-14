@@ -7,7 +7,7 @@
   --ct2-soft: var(--mb-soft);
   --ct2-purple: var(--mb-brand);
   --ct2-red: #ef4444;
-  --ct2-green: #16a34a;
+  --ct2-green: var(--mb-ok);
   --ct2-gradient: var(--mb-brand);
   --ct2-shadow: var(--mb-shadow-lg);
 
@@ -369,11 +369,12 @@
 }
 
 .ctRating small {
-  color: #6b6f80;
+  color: #5b6072;
 }
 
+/* this card is white in both themes, so its colours are fixed */
 .ctPage .ctMapCard a {
-  color: var(--mb-brand-text);
+  color: #c2410c;
   font-weight: 500;
 }
 

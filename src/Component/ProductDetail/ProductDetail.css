@@ -7,7 +7,7 @@
   --pd-soft: var(--mb-soft);
   --pd-purple: var(--mb-brand);
   --pd-red: var(--mb-sale);
-  --pd-green: #16a34a;
+  --pd-green: var(--mb-ok);
   --pd-gradient: var(--mb-brand);
 
   max-width: 1240px;
@@ -685,5 +685,17 @@
 @media (max-width: 480px) {
   .pdKeySpecs {
     grid-template-columns: 1fr;
+  }
+}
+
+/* touch screens: bigger tap area, same look (the padding is cancelled by the margin) */
+@media (max-width: 1024px) {
+  .pdActions {
+    gap: 4px 20px;
+    margin-top: 10px;
+  }
+
+  .pdActions button {
+    padding: 8px 0;
   }
 }
