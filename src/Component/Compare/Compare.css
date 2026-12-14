@@ -522,16 +522,26 @@ html[data-theme="dark"] .cmpBest {
   border-left: 1px dashed var(--cp-border);
 }
 
-.cmpPicker {
-  width: 100%;
-  max-width: 240px;
-  padding: 10px 12px;
-  border: 1px solid var(--cp-border);
-  border-radius: 12px;
-  background: var(--cp-surface);
-  color: var(--cp-text);
+.cmpOpenPicker {
+  height: 48px;
+  margin-top: 8px;
+  padding: 0 26px;
+  font-size: 15px;
+}
+
+.cmpBrowse {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  color: var(--mb-brand-text);
   font-size: 14px;
-  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cmpBrowse:hover {
+  text-decoration: underline;
 }
 
 .cmpAllSame,

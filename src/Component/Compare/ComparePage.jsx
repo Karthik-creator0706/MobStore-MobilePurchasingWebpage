@@ -1,16 +1,17 @@
-import React, { useMemo, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { FiX, FiColumns, FiArrowRight, FiCheck, FiMinus, FiAward } from "react-icons/fi";
+import { FiX, FiColumns, FiArrowRight, FiCheck, FiMinus, FiPlus, FiAward } from "react-icons/fi";
 import { BsCart2 } from "react-icons/bs";
 
 import productsData from "../../Data/Products/products";
-import { brandLabel, brandNames } from "../../Data/Products/brands";
+import { brandLabel } from "../../Data/Products/brands";
 import { productUrl } from "../../Data/Products/productUrl";
 import { specsFor } from "../../Data/Products/specs";
-import { MAX_COMPARE, toggleCompare, removeFromCompare, clearCompare } from "../../Features/compareSlice";
+import { MAX_COMPARE, removeFromCompare, clearCompare } from "../../Features/compareSlice";
 import { FEATURES, hasFeature, memoryOf } from "../Shop/shopFiltering";
 import { useAddToCart, CartToast } from "../ProductCard/ProductCard";
+import PhonePicker from "./PhonePicker";
 import "./Compare.css";
 
 const rupees = (n) => `₹${n.toLocaleString("en-IN")}`;
@@ -37,15 +38,11 @@ const ROWS = [
   { key: "reviews", label: "Reviews", value: (p) => p.review },
 ];
 
-// phones grouped by brand for the "add a phone" picker
-const byBrand = Object.keys(brandNames)
-  .map((brand) => ({ brand, phones: productsData.filter((p) => p.brand === brand) }))
-  .filter((g) => g.phones.length);
-
 function ComparePage() {
   const dispatch = useDispatch();
   const ids = useSelector((state) => state.compare.ids);
   const [onlyDiff, setOnlyDiff] = useState(false);
+  const [picking, setPicking] = useState(false);
   const [handleAdd, toast] = useAddToCart();
 
   const phones = useMemo(() => ids.map((id) => productsData.find((p) => p.id === id)).filter(Boolean), [ids]);
@@ -74,14 +71,9 @@ function ComparePage() {
   }, [phones]);
 
   const shownRows = onlyDiff && phones.length > 1 ? rows.filter((r) => !r.same) : rows;
+  const closePicker = useCallback(() => setPicking(false), []);
   const slots = phones.length < MAX_COMPARE ? 1 : 0;
   const columns = phones.length + slots;
-
-  const addPhone = (e) => {
-    const id = Number(e.target.value);
-    if (id) dispatch(toggleCompare(id));
-    e.target.value = "";
-  };
 
   return (
     <div className="cmpPage">
@@ -112,15 +104,10 @@ function ComparePage() {
           <span className="cmpEmptyIcon"><FiColumns /></span>
           <h2>Pick phones to compare</h2>
           <p>Tap the compare button on any phone, or choose one here.</p>
-          <select className="cmpPicker" defaultValue="" onChange={addPhone} aria-label="Add a phone to compare">
-            <option value="" disabled>Choose a phone…</option>
-            {byBrand.map((g) => (
-              <optgroup key={g.brand} label={brandLabel(g.brand)}>
-                {g.phones.map((p) => <option key={p.id} value={p.id}>{p.series}</option>)}
-              </optgroup>
-            ))}
-          </select>
-          <Link to="/Shop" className="cmpBtn cmpBtnPrimary">Browse the shop <FiArrowRight /></Link>
+          <button type="button" className="cmpBtn cmpBtnPrimary cmpOpenPicker" onClick={() => setPicking(true)}>
+            <FiPlus /> Choose phones
+          </button>
+          <Link to="/Shop" className="cmpBrowse">or browse the shop <FiArrowRight /></Link>
         </div>
       ) : (
         <div className="cmpTable" style={{ "--cols": columns }}>
@@ -143,16 +130,7 @@ function ComparePage() {
               <div className="cmpPhone cmpSlot">
                 <span className="cmpSlotIcon"><FiColumns /></span>
                 <p>Add a phone</p>
-                <select className="cmpPicker" defaultValue="" onChange={addPhone} aria-label="Add a phone to compare">
-                  <option value="" disabled>Choose…</option>
-                  {byBrand.map((g) => (
-                    <optgroup key={g.brand} label={brandLabel(g.brand)}>
-                      {g.phones.filter((p) => !ids.includes(p.id)).map((p) => (
-                        <option key={p.id} value={p.id}>{p.series}</option>
-                      ))}
-                    </optgroup>
-                  ))}
-                </select>
+                <button type="button" className="cmpBtn" onClick={() => setPicking(true)}><FiPlus /> Choose</button>
               </div>
             )}
           </div>
@@ -194,6 +172,7 @@ function ComparePage() {
         <p className="cmpHint">Add at least one more phone to see which one comes out ahead.</p>
       )}
 
+      <PhonePicker open={picking} onClose={closePicker} />
       <CartToast message={toast} />
     </div>
   );
