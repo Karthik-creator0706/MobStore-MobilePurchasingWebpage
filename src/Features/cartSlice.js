@@ -94,7 +94,7 @@ const CART_KEY = "mobstore_cart";
 export const readCart = () => {
     try {
         const items = JSON.parse(localStorage.getItem(CART_KEY));
-        return Array.isArray(items) ? items : [];
+        return Array.isArray(items) ? items.filter((item) => item && typeof item === "object") : [];
     } catch {
         return [];
     }

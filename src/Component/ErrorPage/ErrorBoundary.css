@@ -1,0 +1,60 @@
+.appError {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 70vh;
+  padding: 60px 20px;
+  color: var(--mb-ink);
+  text-align: center;
+}
+
+.appErrorIcon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: var(--mb-brand-soft);
+  color: var(--mb-brand-text);
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.appError h1 {
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 700;
+}
+
+.appError p {
+  color: var(--mb-muted);
+}
+
+.appErrorActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.appErrorActions button,
+.appErrorActions a {
+  padding: 12px 22px;
+  border: 1px solid var(--mb-line);
+  border-radius: 10px;
+  background: var(--mb-surface);
+  color: var(--mb-ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.appErrorActions button {
+  border-color: transparent;
+  background: var(--mb-brand);
+  color: var(--mb-on-brand);
+}

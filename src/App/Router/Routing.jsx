@@ -1,5 +1,5 @@
 import React from 'react'
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 
 import Header from '../../Component/Header/Navbar'
 import Footer from '../../Component/Footer/Footer'
@@ -20,6 +20,7 @@ import MyOrders from '../../Pages/MyOrders';
 import AdminOrders from '../../Pages/AdminOrders';
 import Compare from '../../Pages/Compare';
 import CompareTray from '../../Component/Compare/CompareTray';
+import ErrorBoundary from '../../Component/ErrorPage/ErrorBoundary';
 
 import { shopBrandUrl } from '../../Data/Products/brands';
 import { RevealOnScroll } from '../../reveal';
@@ -36,6 +37,10 @@ const legacyShopPages = {
   Shop7: ['Xiaomi', 'Realme', 'Nothing'],
 };
 
+// a crash inside one page keeps the menu and footer usable
+function PageGuard({ children }) {
+  return <ErrorBoundary page={useLocation().key}>{children}</ErrorBoundary>;
+}
 
 function Routing() {
   return (
@@ -43,6 +48,7 @@ function Routing() {
       <BrowserRouter>
         <ScrollProgress />
         <Header />
+        <PageGuard>
         <Routes>
           <Route path="/" element={<Home />}/>
           <Route path="/Shop" element={<Shop />}/>
@@ -68,9 +74,10 @@ function Routing() {
             <Route key={page} path={`/${page}`} element={<Navigate to={shopBrandUrl(...brands)} replace />}/>
           ))}
 
-          {/* anything else, including the old /Login pages → home */}
+          {/* anything else, including old links → home */}
           <Route path="*" element={<Navigate to="/" replace />}/>
         </Routes>
+        </PageGuard>
         <Footer />
         <CompareTray />
         <RevealOnScroll />

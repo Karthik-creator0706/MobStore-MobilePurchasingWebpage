@@ -12,10 +12,40 @@ const seed = () => ({
     subscribers: [],
 });
 
+// Saved data can be damaged (old versions, browser tools). Unreadable records are
+// dropped and missing details filled in, so one bad record can't break a page.
+const records = (list) => (Array.isArray(list) ? list.filter((r) => r && typeof r === "object") : []);
+const text = (value) => (value == null ? "" : String(value));
+const amount = (value) => Number(value) || 0;
+
+const cleanOrder = (order) => ({
+    ...order,
+    number: text(order.number || order.id),
+    status: text(order.status) || "placed",
+    items: records(order.items),
+    itemCount: amount(order.itemCount),
+    delivery: amount(order.delivery),
+    total: amount(order.total),
+});
+
+const cleanMessage = (message) => ({
+    ...message,
+    name: text(message.name),
+    email: text(message.email),
+    phone: text(message.phone),
+    message: text(message.message),
+});
+
 const readDb = () => {
     try {
         const db = JSON.parse(localStorage.getItem(DB_KEY));
-        if (db && typeof db === "object") return { ...seed(), ...db };
+        if (db && typeof db === "object") {
+            return {
+                orders: records(db.orders).map(cleanOrder),
+                messages: records(db.messages).map(cleanMessage),
+                subscribers: records(db.subscribers),
+            };
+        }
     } catch {
         // missing or broken — start fresh
     }

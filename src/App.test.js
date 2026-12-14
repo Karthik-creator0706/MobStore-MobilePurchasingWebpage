@@ -33,6 +33,17 @@ test('in-browser database: filtering, sorting and updates', async () => {
   expect((await request(`/orders/${later.id}`)).status).toBe('shipped');
 });
 
+test('damaged saved data is repaired instead of breaking a page', async () => {
+  localStorage.setItem('mobstore_db', JSON.stringify({ orders: [null, { id: 1, items: null }], messages: [{ id: 1 }], subscribers: 5 }));
+
+  const orders = await request('/orders');
+  expect(orders).toHaveLength(1);
+  expect(orders[0]).toMatchObject({ id: 1, items: [], total: 0, status: 'placed' });
+  expect((await request('/messages'))[0].message).toBe('');
+  expect(await request('/subscribers')).toEqual([]);
+  localStorage.clear();
+});
+
 test('catalogue: every product has its own id, a price and a picture', () => {
   expect(new Set(catalog.map((p) => p.id)).size).toBe(catalog.length);
   catalog.forEach((p) => {
