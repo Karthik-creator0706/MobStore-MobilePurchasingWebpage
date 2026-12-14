@@ -64,7 +64,8 @@
 
 .shopSidebar {
   position: sticky;
-  top: 96px;
+  top: var(--nav-stick, 96px);
+  transition: top 0.3s ease;
 }
 
 .shopMain {
@@ -76,7 +77,7 @@
 .shopFilters {
   display: flex;
   flex-direction: column;
-  max-height: calc(100vh - 116px);
+  max-height: calc(100vh - var(--nav-stick, 96px) - 20px);
   border: 1px solid var(--sh-border);
   border-radius: 14px;
   background: var(--sh-surface);

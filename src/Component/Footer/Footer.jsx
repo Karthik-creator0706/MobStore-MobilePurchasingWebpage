@@ -3,7 +3,7 @@ import "./Footer.css";
 import { Link } from "react-router-dom";
 import { request, postJson } from "../../App/api";
 
-import Logo1 from "../../Assets/Logo/Logo_1.jpg"
+import Logo1 from "../../Assets/Logo/logo.webp"
 
 import { FaCcVisa, FaCcMastercard } from "react-icons/fa";
 import { BsBank } from "react-icons/bs";

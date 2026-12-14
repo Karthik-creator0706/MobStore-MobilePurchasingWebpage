@@ -275,7 +275,8 @@
 
 .cartSummary {
   position: sticky;
-  top: 96px;
+  top: var(--nav-stick, 96px);
+  transition: top 0.3s ease;
   padding: 22px;
   border: 1px solid var(--ct-border);
   border-radius: 16px;

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom';
 import { FiSearch, FiX, FiArrowRight } from "react-icons/fi";
 import productsData from '../../Data/Products/products';
@@ -14,13 +14,17 @@ export const searchProducts = (query) => {
   });
 };
 
-function HeaderSearch({ autoFocus = false, onDone }) {
+// shown when the empty search box is clicked — edit freely
+const ideas = ['iPhone 17', 'Samsung S25', 'Pixel 10', 'OnePlus', 'Reno 14', 'ROG']
+
+function HeaderSearch() {
   const navigate = useNavigate()
   const location = useLocation()
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(-1)
   const boxRef = useRef(null)
+  const listId = useId()
 
   // keep the box in sync with /Search?q=…
   useEffect(() => {
@@ -45,7 +49,6 @@ function HeaderSearch({ autoFocus = false, onDone }) {
     if (!q) return
     setOpen(false)
     navigate(`/Search?q=${encodeURIComponent(q)}`)
-    onDone?.()
   }
 
   const onKeyDown = (e) => {
@@ -67,7 +70,6 @@ function HeaderSearch({ autoFocus = false, onDone }) {
     setOpen(false)
     setQuery('')
     navigate(productUrl(product))
-    onDone?.()
   }
 
   const onSubmit = (e) => {
@@ -82,15 +84,14 @@ function HeaderSearch({ autoFocus = false, onDone }) {
       <FiSearch className='navSearchIcon' />
       <input
         type='text'
-        placeholder='Search phones, brands…'
+        placeholder='Search for phones, brands and more'
         value={query}
-        autoFocus={autoFocus}
         onChange={(e) => { setQuery(e.target.value); setOpen(true) }}
         onFocus={() => setOpen(true)}
         onKeyDown={onKeyDown}
         aria-label='Search phones'
         role='combobox'
-        aria-controls='navSuggestList'
+        aria-controls={listId}
         aria-autocomplete='list'
         aria-expanded={open && query.trim() !== ''}
       />
@@ -99,10 +100,23 @@ function HeaderSearch({ autoFocus = false, onDone }) {
           <FiX />
         </button>
       )}
-      <kbd className='navSearchKey'>Enter</kbd>
+      <button type='submit' className='navSearchBtn' aria-label='Search'>
+        <FiSearch /> <span>Search</span>
+      </button>
+
+      {open && !query.trim() && (
+        <div className='navSuggest navIdeas'>
+          <p>Try searching for</p>
+          <div>
+            {ideas.map((idea) => (
+              <button type='button' key={idea} onClick={() => { setQuery(idea); go(idea) }}><FiSearch /> {idea}</button>
+            ))}
+          </div>
+        </div>
+      )}
 
       {open && query.trim() && (
-        <div className='navSuggest' role='listbox' id='navSuggestList'>
+        <div className='navSuggest' role='listbox' id={listId}>
           {matches.length === 0 ? (
             <p className='navSuggestEmpty'>No phones match “{query.trim()}”</p>
           ) : (
