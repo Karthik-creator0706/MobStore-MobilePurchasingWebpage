@@ -10,7 +10,7 @@ import { brandLogos, logoZoom } from "../../Data/Products/brandLogos";
 import { BRANDS } from "../Shop/shopFiltering";
 import "./Aboutpage.css";
 
-import storeImage from "../../Assets/About/about_1.jpg";
+import storeImage from "../../Assets/About/storefront.webp";
 import companyImage from "../../Assets/About/manager_1.jpg";
 
 const stats = [
